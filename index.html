@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gboto Pay</title>
-<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FF6B00">
 <style>
   body{font-family:Arial;background:#f5f5f5;margin:0;padding:20px;padding-bottom:80px}
@@ -12,9 +11,9 @@
   h1{text-align:center;margin:5px} h1 .b1{color:#1E3A8A} h1 .b2{color:#FF6B00}
   .logoGB{text-align:center;font-size:48px;font-weight:900;line-height:1} .logoGB .g{color:#1E3A8A} .logoGB .b{color:#FF6B00} .swoosh{height:6px;background:linear-gradient(90deg,#1E3A8A,#FF6B00);border-radius:10px;margin:5px 60px}
   h2,h3{margin:10px 0}
-  input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
+  input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
   button{width:100%;padding:13px;margin:8px 0;border:none;border-radius:10px;background:#FF6B00;color:white;font-weight:bold;cursor:pointer}
-  button.green{background:#25D366} button.blue{background:#007bff} button.grey{background:#eee;color:#333}
+  button.green{background:#25D366} button.grey{background:#eee;color:#333}
   .tabs{display:flex;gap:5px} .tabs button{background:#eee;color:#333;padding:10px} .tabs button.active{background:#FF6B00;color:white}
   .net{display:flex;gap:5px} .net button{background:#eee;color:#333} .net button.active{background:#111;color:white}
   .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
@@ -29,6 +28,7 @@
 <div class="swoosh"></div>
 <h1><span class="b1">Gboto</span> <span class="b2">Pay</span></h1>
 <p style="text-align:center">Orange - MTN - Moov | Data - Credit - Appel</p>
+<p id="debug" style="text-align:center;color:red;font-weight:bold"></p>
 
 <div id="signupScreen" class="card">
   <h2>Create Account</h2>
@@ -83,6 +83,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
+window.onerror = function(msg){ document.getElementById("debug").innerText = "ERROR: " + msg; };
+try{
 const SUPABASE_URL = "https://zilreiiexsxswhmfpcqy.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_1eQrkTZIdEDmac122zRQjQ_qVrUTALM";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -91,50 +93,10 @@ let currentType = "Data";
 let selectedAmount = 0;
 let selectedLabel = "";
 const PRICES = {
-  "Data": [
-    {amt:100, label:"100F - 100Mo / 1 Day"},
-    {amt:200, label:"200F - 250Mo / 1 Day"},
-    {amt:500, label:"500F - 1Go / 2 Days"},
-    {amt:1000, label:"1,000F - 2.5Go / 3 Days"},
-    {amt:2000, label:"2,000F - 6Go / 7 Days"},
-    {amt:5000, label:"5,000F - 15Go / 30 Days"},
-    {amt:10000, label:"10,000F - 35Go / 30 Days"},
-    {amt:20000, label:"20,000F - 80Go / 30 Days"},
-    {amt:50000, label:"50,000F - 200Go / 30 Days"}
-  ],
-  "Credit": [
-    {amt:100, label:"100F Credit"},
-    {amt:200, label:"200F Credit"},
-    {amt:500, label:"500F Credit"},
-    {amt:1000, label:"1,000F Credit"},
-    {amt:2000, label:"2,000F Credit"},
-    {amt:5000, label:"5,000F Credit"},
-    {amt:10000, label:"10,000F Credit"},
-    {amt:20000, label:"20,000F Credit"},
-    {amt:50000, label:"50,000F Credit"}
-  ],
-  "Appel": [
-    {amt:100, label:"100F - 15min Appel / 1 Day"},
-    {amt:200, label:"200F - 35min / 1 Day"},
-    {amt:500, label:"500F - 100min / 2 Days"},
-    {amt:1000, label:"1,000F - 250min / 3 Days"},
-    {amt:2000, label:"2,000F - 600min / 7 Days"},
-    {amt:5000, label:"5,000F - 1500min / 30 Days"},
-    {amt:10000, label:"10,000F - Illimité / 30 Days"},
-    {amt:20000, label:"20,000F - Illimité + Data / 30 Days"},
-    {amt:50000, label:"50,000F - Illimité Premium / 30 Days"}
-  ],
-  "Direct": [
-    {amt:100, label:"100F Direct"},
-    {amt:200, label:"200F Direct"},
-    {amt:500, label:"500F Direct"},
-    {amt:1000, label:"1,000F Direct"},
-    {amt:2000, label:"2,000F Direct"},
-    {amt:5000, label:"5,000F Direct"},
-    {amt:10000, label:"10,000F Direct"},
-    {amt:20000, label:"20,000F Direct"},
-    {amt:50000, label:"50,000F Direct"}
-  ]
+  "Data": [{amt:100, label:"100F - 100Mo / 1 Day"},{amt:200, label:"200F - 250Mo / 1 Day"},{amt:500, label:"500F - 1Go / 2 Days"},{amt:1000, label:"1,000F - 2.5Go / 3 Days"},{amt:2000, label:"2,000F - 6Go / 7 Days"},{amt:5000, label:"5,000F - 15Go / 30 Days"},{amt:10000, label:"10,000F - 35Go / 30 Days"},{amt:20000, label:"20,000F - 80Go / 30 Days"},{amt:50000, label:"50,000F - 200Go / 30 Days"}],
+  "Credit": [{amt:100, label:"100F Credit"},{amt:200, label:"200F Credit"},{amt:500, label:"500F Credit"},{amt:1000, label:"1,000F Credit"},{amt:2000, label:"2,000F Credit"},{amt:5000, label:"5,000F Credit"},{amt:10000, label:"10,000F Credit"},{amt:20000, label:"20,000F Credit"},{amt:50000, label:"50,000F Credit"}],
+  "Appel": [{amt:100, label:"100F - 15min Appel / 1 Day"},{amt:200, label:"200F - 35min / 1 Day"},{amt:500, label:"500F - 100min / 2 Days"},{amt:1000, label:"1,000F - 250min / 3 Days"},{amt:2000, label:"2,000F - 600min / 7 Days"},{amt:5000, label:"5,000F - 1500min / 30 Days"},{amt:10000, label:"10,000F - Illimité / 30 Days"},{amt:20000, label:"20,000F - Illimité + Data / 30 Days"},{amt:50000, label:"50,000F - Illimité Premium / 30 Days"}],
+  "Direct": [{amt:100, label:"100F Direct"},{amt:200, label:"200F Direct"},{amt:500, label:"500F Direct"},{amt:1000, label:"1,000F Direct"},{amt:2000, label:"2,000F Direct"},{amt:5000, label:"5,000F Direct"},{amt:10000, label:"10,000F Direct"},{amt:20000, label:"20,000F Direct"},{amt:50000, label:"50,000F Direct"}]
 };
 function setNet(n){ currentNet=n; document.querySelectorAll(".net button").forEach(b=>b.classList.remove("active")); document.getElementById("net"+n).classList.add("active"); renderPrices(); }
 function setType(t){ currentType=t; document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active")); document.getElementById("tab"+t).classList.add("active"); renderPrices(); }
@@ -154,14 +116,14 @@ async function signUp(){
   const name=document.getElementById("suName").value.trim(); const phone=document.getElementById("suPhone").value.trim(); const email=document.getElementById("suEmail").value.trim(); const password=document.getElementById("suPass").value;
   if(!name||!phone||!email||!password) return alert("Fill all fields");
   const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name,[STRIPPED]
-  if(error) return alert(error.message);
+  if(error) return alert("SignUp Error: "+error.message);
   if(data.user){ await supabaseClient.from("profiles").insert({id:data.user.id,full_name:name,phone:phone,email:email}); }
   alert("Account created! Welcome "+name+"! Now Login."); show("loginScreen");
 }
 async function login(){
   const email=document.getElementById("liEmail").value; const password=document.getElementById("liPass").value;
   const {error}=await supabaseClient.auth.signInWithPassword({email,password});
-  if(error) return alert(error.message); showProfile();
+  if(error) return alert("Login Error: "+error.message); showProfile();
 }
 async function forgotPassword(){
   const email=document.getElementById("fpEmail").value;
@@ -192,6 +154,7 @@ async function pay(){
   showProfile();
 }
 async function logout(){ await supabaseClient.auth.signOut(); show("loginScreen"); }
+}catch(e){ document.getElementById("debug").innerText = "START ERROR: " + e.message; }
 </script>
 </body>
 </html>
