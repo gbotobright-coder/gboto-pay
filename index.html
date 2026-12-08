@@ -3,43 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GboTo Pay</title>
+<title>Gboto Pay</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#F2F3F5;margin:0;padding-bottom:80px;color:#111}
-.top{background:#fff;padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.top h2{margin:0;font-size:22px}.top small{color:#666;font-size:12px}
-.avatar{width:36px;height:36px;border-radius:50%;background:#0F7A4A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold}
-.card{background:#fff;border-radius:16px;padding:16px;margin:12px 14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-label{font-size:13px;font-weight:bold;display:block;margin:12px 0 6px}
-input, .select{width:100%;padding:14px;border-radius:10px;border:1.5px solid #E5E7EB;font-size:15px;background:#fff;outline:none;cursor:pointer}
-.payGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pay{border:1.5px solid #E5E7EB;border-radius:12px;padding:12px;cursor:pointer;background:#fff;font-size:13px}
-.pay.sel{border-color:#0F7A4A;background:#F0FDF4}
-.pay b{display:block}
-.btn{width:100%;padding:15px;border:0;border-radius:12px;background:#0F7A4A;color:#fff;font-weight:bold;font-size:16px;cursor:pointer;margin-top:14px}
-.btn:disabled{background:#D1D5DB;cursor:not-allowed}
-.btnRed{background:#F3F4F6;color:#111}
-.secure{font-size:11px;text-align:center;color:#888;margin-top:8px}
-.hint{font-size:12px;text-align:center;margin-top:8px}.hint.ok{color:#16A34A}.hint.bad{color:#DC2626;font-weight:bold}
-.hist{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #F3F4F6;font-size:13px}
-.hist small{color:#888}
-.success{color:#16A34A;background:#F0FDF4;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:bold}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0 12px;border-top:1px solid #eee}
-.bottom div{text-align:center;font-size:11px;color:#888;cursor:pointer}.bottom div.active{color:#0F7A4A;font-weight:bold}.bottom span{font-size:20px;display:block}
-.sheet{position:fixed;left:0;right:0;bottom:0;background:#111;color:#fff;border-radius:20px 20px 0 0;padding:10px 16px 24px;z-index:99;display:none;max-height:60vh;overflow-y:auto}
-.sheet.show{display:block}
-.sheetRow{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;border-bottom:1px solid #333;cursor:pointer;font-size:17px}
-.radio{width:22px;height:22px;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.radio.sel{border-color:#3B82F6}.radio.sel:after{content:'';width:12px;height:12px;background:#3B82F6;border-radius:50%;display:block}
+body{font-family:Arial,sans-serif;background:#F6F7FB;margin:0;padding-bottom:90px;color:#111}
+.top{background:#fff;padding:18px 18px 10px;position:sticky;top:0;z-index:10}
+.topRow{display:flex;justify-content:space-between;align-items:center}
+.top small{color:#666}.top h2{margin:2px 0 0;font-size:22px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#FFE8D6;display:flex;align-items:center;justify-content:center;font-size:20px}
+.wallet{background:linear-gradient(135deg,#4F46E5,#7C3AED,#FF6A00);color:#fff;border-radius:20px;padding:18px;margin:14px 16px}
+.wallet p{margin:0;opacity:.9;font-size:13px}.wallet h1{margin:6px 0;font-size:30px}
+.walletRow{display:flex;gap:8px;margin-top:14px}.walletRow button{flex:1;border:0;border-radius:10px;padding:10px;font-weight:bold;cursor:pointer}
+.wWhite{background:#fff;color:#4F46E5}.wGhost{background:rgba(255,255,255,.25);color:#fff}
+.card{background:#fff;border-radius:18px;padding:16px;margin:14px 16px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.card h3{margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;text-align:center}
+.svc{padding:12px 4px;border-radius:14px;background:#F6F7FB;cursor:pointer}.svc span{font-size:24px;display:block}.svc b{font-size:12px}.svc small{font-size:10px;color:#888}
+.list{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.chip{white-space:nowrap;padding:10px 14px;border-radius:999px;border:1.5px solid #eee;background:#fff;cursor:pointer;font-weight:bold}
+.chip.sel{border-color:#FF6A00;background:#FFF3E8;color:#FF6A00}.chip.selBlue{border-color:#4F46E5;background:#EEF2FF;color:#4F46E5}.chip.selGreen{border-color:#16A34A;background:#F0FDF4;color:#16A34A}
+.toggle{display:flex;background:#F3F4F6;border-radius:999px;padding:4px;margin:12px 0;flex-wrap:wrap}
+.toggle button{flex:1;border:0;border-radius:999px;padding:10px;font-weight:bold;cursor:pointer;background:transparent;font-size:13px;min-width:70px}
+.toggle button.sel{background:#111;color:#fff}
+.offerList{max-height:340px;overflow-y:auto}
+.offer{display:flex;justify-content:space-between;align-items:center;padding:12px;border:2px solid #eee;border-radius:14px;margin-bottom:8px;cursor:pointer;background:#fff}
+.offer.sel{border-color:#FF6A00;background:#FFF3E8}
+.offer b{font-size:14px}.offer small{color:#666;display:block}
+.offer .price{font-weight:bold;white-space:nowrap;margin-left:10px}
+input{width:100%;padding:15px;border-radius:12px;border:1.5px solid #E5E7EB;margin-top:10px;font-size:16px;outline:none}
+input:focus{border-color:#4F46E5}
+.btn{width:100%;padding:15px;border:0;border-radius:13px;background:#FF6A00;color:#fff;font-weight:bold;cursor:pointer;margin-top:12px;font-size:16px}
+.btn:disabled{background:#D1D5DB;color:#888;cursor:not-allowed}.btnBlue{background:#1DC4F2}.btnGhost{background:#F3F4F6;color:#111}
+.hint{font-size:12px;text-align:center;margin-top:8px;color:#888}.hint.ok{color:#16A34A}.hint.bad{color:#DC2626;font-weight:bold}
+.hidden{display:none}.small{color:#666;font-size:12px;text-align:center}
+.fee{background:#FFF7ED;padding:12px;border-radius:12px;font-size:14px;margin-top:10px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0 14px;border-top:1px solid #eee}
+.bottom div{text-align:center;font-size:11px;color:#888;cursor:pointer;padding:4px 10px}.bottom div.active{color:#4F46E5;font-weight:bold}.bottom span{font-size:22px;display:block}
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:98;display:none}.overlay.show{display:block}
-.hidden{display:none}
-.tabs{display:flex;gap:8px;margin:0 14px}
-.tabs button{flex:1;border:0;padding:10px;border-radius:999px;font-weight:bold;cursor:pointer;background:#fff}
-.tabs button.sel{background:#111;color:#fff}
-.callCard{background:#fff;border-radius:14px;padding:14px;margin:10px 0;border:2px solid #eee;cursor:pointer}
-.callCard.sel{border-color:#0F7A4A;background:#F0FDF4}
-/* CONFIRM MODAL */
 .confirmBox{background:#fff;border-radius:20px 20px 0 0;padding:20px;position:fixed;left:0;right:0;bottom:0;z-index:101;display:none}
 .confirmBox.show{display:block}
 .confirmRow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F3F4F6;font-size:14px}
@@ -47,73 +47,84 @@ input, .select{width:100%;padding:14px;border-radius:10px;border:1.5px solid #E5
 </style>
 </head>
 <body>
-<div class="top"><div><h2>GboTo <span style="color:#0F7A4A">Pay</span></h2><small id="topSub">0797072972 - MTN</small></div><div class="avatar">G</div></div>
+<div class="top"><div class="topRow"><div><small>Bonjour 👋</small><h2>Gboto <span style="color:#FF6A00">Pay</span> 🇨🇮</h2></div><div class="avatar">👤</div></div></div>
+<div class="wallet"><p>Solde Wallet • Gboto Pay</p><h1 id="balanceText">0 FCFA</h1><p>Envoie, Recharge, Paie. En 10 secondes.</p><div class="walletRow"><button class="wWhite" onclick="show('recharge')">+ Recharge</button><button class="wGhost" onclick="show('transfert')">⇄ Transfert</button></div></div>
 
-<div id="page-home">
-<div class="card">
-<label>Numéro à recharger</label>
-<input id="phone" type="tel" placeholder="Example: 0797072972" oninput="updateTop();updateBtn()">
-<label>Network</label>
-<div class="select" onclick="openSheet('net')"><span id="netLabel">MTN ▼</span></div>
-<label id="pkgLabelText">Package</label>
-<div class="select" onclick="openSheet('pkg')"><span id="pkgLabel">1GB - 500F - 7 days ▼</span></div>
-<label>Payment method</label>
-<div class="payGrid">
-<div class="pay sel" onclick="selectPay('Wave')">💙 <b>Wave</b><small>Mobile Money</small></div>
-<div class="pay" onclick="selectPay('Orange Money')">🟠 <b>Orange Money</b><small>Orange</small></div>
-<div class="pay" onclick="selectPay('MTN MoMo')">🟡 <b>MTN MoMo</b><small>MTN</small></div>
-<div class="pay" onclick="selectPay('Bank Card')">💳 <b>Bank Card</b><small>Visa / Mastercard</small></div>
+<div class="card" id="home">
+<h3>Services</h3>
+<div class="grid">
+<div class="svc" onclick="show('recharge')"><span>📱</span><b>Recharge</b><br><small>Orange, MTN, Moov</small></div>
+<div class="svc" onclick="show('transfert')"><span>💸</span><b>Transfert</b><br><small>OM ↔ Wave</small></div>
+<div class="svc" onclick="show('history')"><span>🧾</span><b>Historique</b><br><small>Transactions</small></div>
+<div class="svc" onclick="alert('Factures - Bientot !')"><span>💡</span><b>Factures</b><br><small>BIENTOT</small></div>
 </div>
-<p class="hint" id="hint">✅ Prêt</p>
-<button class="btn" id="buyBtn" onclick="askConfirm('data')">Buy <span id="buyType">Data</span> →</button>
-<p class="secure">Secure payment via CinetPay • 2-minute delivery</p>
-</div>
-<div class="tabs">
-<button id="tData" class="sel" onclick="setMode('Data')">🌐 Data</button>
-<button id="tCredit" onclick="setMode('Credit')">💳 Crédit</button>
-<button id="tPack" onclick="setMode('Pack')">🎁 Pack</button>
-</div>
-<p style="font-size:12px;color:#888;text-align:center;margin:8px 0 0">Tap Data / Crédit / Pack to change packages</p>
+<p class="small">Gboto Pay - Old Design + Confirmation - By Gboto Bright</p>
 </div>
 
-<div id="page-call" class="hidden">
-<div class="card"><h3 style="margin:0">📞 Appel</h3>
-<label>Network</label><div class="select" onclick="openSheet('net')"><span id="netLabel2">MTN ▼</span></div>
-<label>Numéro</label><input id="phone2" type="tel" placeholder="07..." oninput="updateTop()">
-<div id="callList" style="margin-top:12px"></div>
-<label>Payment method</label>
-<div class="payGrid">
-<div class="pay sel" onclick="selectPay('Wave')">💙 <b>Wave</b></div>
-<div class="pay" onclick="selectPay('Orange Money')">🟠 <b>Orange Money</b></div>
-<div class="pay" onclick="selectPay('MTN MoMo')">🟡 <b>MTN MoMo</b></div>
-<div class="pay" onclick="selectPay('Bank Card')">💳 <b>Bank Card</b></div>
+<div class="card hidden" id="recharge">
+<h3>📱 Recharge</h3>
+<div class="list" id="netList">
+<button class="chip" onclick="selectNet(this,'Orange')">🟠 Orange</button>
+<button class="chip" onclick="selectNet(this,'MTN')">🟡 MTN</button>
+<button class="chip" onclick="selectNet(this,'Moov')">🔵 Moov</button>
 </div>
-<button class="btn" onclick="askConfirm('call')">Buy Appel →</button>
-<p class="secure">Secure payment via CinetPay • 2-minute delivery</p>
+<div id="offres" class="hidden">
+<div class="toggle">
+<button id="tabCredit" class="sel" onclick="setType('Credit')">💳 Crédit</button>
+<button id="tabData" onclick="setType('Data')">🌐 Data</button>
+<button id="tabPack" onclick="setType('Pack')">🎁 Pack</button>
+<button id="tabAppel" onclick="setType('Appel')">📞 Appel</button>
 </div>
+<p style="font-size:12px;color:#888;margin:0 0 8px">↕ Fais défiler - TOUTE la liste officielle</p>
+<div class="offerList" id="offreList"></div>
+</div>
+<input id="phone" type="tel" placeholder="Numéro à recharger : 07..." oninput="updatePayBtn()">
+<p style="font-size:13px;font-weight:bold;margin:14px 0 6px">💳 Comment tu veux payer ?</p>
+<div class="list" id="payList">
+<button class="chip" onclick="selectPay(this,'Wave')">🔵 Wave</button>
+<button class="chip" onclick="selectPay(this,'Orange Money')">🟠 Orange Money</button>
+<button class="chip" onclick="selectPay(this,'MTN MoMo')">🟡 MTN MoMo</button>
+<button class="chip" onclick="selectPay(this,'Carte Visa')">💳 Carte Visa</button>
+</div>
+<p class="hint" id="payHint">⚠️ Choisis réseau + offre + numéro + mode de paiement</p>
+<button class="btn btnBlue" id="payBtn" disabled onclick="askConfirm()">Choisir un mode de paiement</button>
+<button class="btn btnGhost" onclick="show('home')">← Retour</button>
 </div>
 
-<div id="page-history" class="hidden">
-<div class="card"><h3 style="margin:0 0 10px">🧾 History</h3><div id="histList"><p style="color:#888;font-size:13px">Aucune transaction</p></div></div>
+<div class="card hidden" id="transfert">
+<h3>💸 Transfert d'argent</h3>
+<div class="list">
+<button class="chip" onclick="selectTrans(this,'Orange Money vers Wave')">🟠 OM → 🔵 Wave</button>
+<button class="chip" onclick="selectTrans(this,'Wave vers Orange Money')">🔵 Wave → 🟠 OM</button>
+<button class="chip" onclick="selectTrans(this,'MTN MoMo vers Wave')">🟡 MoMo → 🔵 Wave</button>
 </div>
-<div id="page-account" class="hidden">
-<div class="card"><h3 style="margin:0">👤 Account</h3><p style="font-size:14px">Gboto Bright<br><small style="color:#888">GboTo Pay - Côte d'Ivoire 🇨🇮<br>Paiement: CinetPay - Wave / OM / MoMo / Carte</small></p></div>
+<input id="tPhone" type="tel" placeholder="Numéro qui envoie">
+<input id="tPhone2" type="tel" placeholder="Numéro qui reçoit">
+<input id="tAmount" type="number" placeholder="Montant: ex 5000" oninput="calcFee()">
+<div class="fee" id="feeBox">Choisis direction et montant pour voir les frais.</div>
+<button class="btn" onclick="askConfirmTransfer()">Confirmer le Transfert</button>
+<button class="btn btnGhost" onclick="show('home')">← Retour</button>
+<p class="small">Exemple: Tu envoies 5000F Orange Money, tu reçois 4900F Wave. Frais: 100F</p>
 </div>
-<div id="page-success" class="hidden">
-<div class="card" style="text-align:center"><h1>✅ Réussi !</h1><p id="receipt"></p><button class="btn" onclick="go('home')">Nouvelle opération</button></div>
+
+<div class="card hidden" id="history">
+<h3>🧾 Historique</h3><div id="histList"><p class="small">Aucune transaction</p></div>
+<button class="btn btnGhost" onclick="show('home')">← Retour</button>
+</div>
+
+<div class="card hidden" id="success">
+<h1 style="text-align:center">✅ Réussi !</h1><p id="receipt" style="text-align:center"></p>
+<button class="btn" onclick="show('home')">Nouvelle opération</button>
 </div>
 
 <div class="bottom">
-<div id="nav-home" class="active" onclick="go('home')"><span>🏠</span>Home</div>
-<div id="nav-call" onclick="go('call')"><span>📞</span>Call</div>
-<div id="nav-history" onclick="go('history')"><span>🧾</span>History</div>
-<div id="nav-account" onclick="go('account')"><span>👤</span>Account</div>
+<div id="nav-home" class="active" onclick="show('home')"><span>🏠</span>Accueil</div>
+<div id="nav-recharge" onclick="show('recharge')"><span>📱</span>Recharge</div>
+<div id="nav-transfert" onclick="show('transfert')"><span>💸</span>Transfert</div>
+<div id="nav-history" onclick="show('history')"><span>🧾</span>Historique</div>
 </div>
 
-<div class="overlay" id="overlay" onclick="closeSheet();closeConfirm()"></div>
-<div class="sheet" id="sheet"><div id="sheetContent"></div></div>
-
-<!-- CONFIRM POPUP -->
+<div class="overlay" id="overlay" onclick="closeConfirm()"></div>
 <div class="confirmBox" id="confirmBox">
 <h3 style="margin:0;text-align:center">Confirm Payment ?</h3>
 <p style="font-size:12px;color:#888;text-align:center">Vérifie bien avant de payer</p>
@@ -121,134 +132,141 @@ input, .select{width:100%;padding:14px;border-radius:10px;border:1.5px solid #E5
 <div class="confirmRow"><span>Package</span><b id="cPkg"></b></div>
 <div class="confirmRow"><span>Numéro</span><b id="cPhone"></b></div>
 <div class="confirmRow"><span>Pay with</span><b id="cPay"></b></div>
-<div class="confirmRow total"><span>Total à payer</span><b id="cTotal" style="color:#0F7A4A"></b></div>
+<div class="confirmRow total"><span>Total à payer</span><b id="cTotal" style="color:#FF6A00"></b></div>
 <button class="btn" onclick="doPay()">✅ Confirm & Pay</button>
-<button class="btn btnRed" onclick="closeConfirm()">❌ Cancel</button>
+<button class="btn btnGhost" onclick="closeConfirm()">❌ Cancel</button>
 </div>
 
 <script>
-let net="MTN", mode="Data", payMethod="Wave", pkg="1GB - 500F - 7 days", pkgPrice=500, callPkg="", callPrice=0, pendingType="data";
-let data={
-"MTN-Data":[{n:"100MB - 200F - 1 day",p:200},{n:"300MB - 300F - 3 days",p:300},{n:"1GB - 500F - 7 days",p:500},{n:"2.5GB - 1000F - 30 days",p:1000},{n:"5GB - 2000F - 30 days",p:2000},{n:"10GB - 5000F - 30 days",p:5000},{n:"15GB - 10000F - 30 days",p:10000}],
-"MTN-Credit":[{n:"Crédit 500F",p:500},{n:"Crédit 1000F",p:1000},{n:"Crédit 2000F",p:2000},{n:"Crédit 5000F",p:5000},{n:"Crédit 10000F",p:10000}],
-"MTN-Pack":[{n:"Pack 500F - 50 min + 250 Mo - 7 jours",p:500},{n:"Pack 1000F - 100 min + 1 Go - 7 jours",p:1000},{n:"Pack 2500F - 250 min + 2.5 Go - 30 jours",p:2500},{n:"Pack 5000F - 500 min + 6.5 Go - 30 jours",p:5000}],
-"Orange-Data":[{n:"1.5 Go - 500F - 7 jours - RS",p:500},{n:"4 Go - 1000F - 7 jours",p:1000},{n:"3.5 Go - 2500F - 30 jours",p:2500},{n:"7 Go - 2500F - 7 jours - Urbain",p:2500},{n:"7.2 Go - 5000F - 30 jours",p:5000},{n:"15 Go - 10000F - 30 jours",p:10000},{n:"30 Go - 20000F - 30 jours",p:20000}],
-"Orange-Credit":[{n:"Crédit 500F",p:500},{n:"Crédit 1000F",p:1000},{n:"Crédit 2000F",p:2000},{n:"Crédit 5000F",p:5000},{n:"Crédit 10000F",p:10000}],
-"Orange-Pack":[{n:"Pack 3000F - 250 min + 2.5 Go - 15 jours",p:3000},{n:"Pack 5000F - 500 min + 5 Go - 30 jours",p:5000},{n:"Pack 10000F - 750 min + 10 Go - 30 jours",p:10000}],
-"Moov-Data":[{n:"150 Mo - 200F - 2 jours",p:200},{n:"340 Mo - 350F - 3 jours",p:350},{n:"750 Mo - 550F - 3 jours",p:550},{n:"1.5 Go - 1100F - 5 jours",p:1100},{n:"2.5 Go - 1600F - 10 jours",p:1600},{n:"3 Go - 2100F - 30 jours",p:2100},{n:"7.2 Go - 5000F - 30 jours",p:5000},{n:"20 Go - 10000F - 30 jours",p:10000}],
-"Moov-Credit":[{n:"Crédit 500F",p:500},{n:"Crédit 1000F",p:1000},{n:"Crédit 2000F",p:2000},{n:"Crédit 5000F",p:5000},{n:"Crédit 10000F",p:10000}],
-"Moov-Pack":[{n:"Folie Hebdo 700F - 2 Go + 60 min - 7 jours",p:700},{n:"Folie Hebdo 1500F - 6 Go - 7 jours",p:1500},{n:"Pack 2500F - 2.5 Go - 10 jours",p:2500},{n:"Pack 5000F - 7.2 Go - 30 jours",p:5000}],
-"MTN-Appel":[{n:"Appel 300F - 30 min MTN - 2 jours",p:300},{n:"Appel 500F - 90 min MTN - 3 jours",p:500},{n:"Appel 1000F - 200 min - 7 jours",p:1000},{n:"Appel 2500F - 500 min - 15 jours",p:2500},{n:"Appel 5000F - 1000 min - 30 jours",p:5000}],
-"Orange-Appel":[{n:"Appel 300F - 30 min Orange - 2 jours",p:300},{n:"Appel 500F - 100 min Orange - 3 jours",p:500},{n:"Appel 1000F - 250 min - 7 jours",p:1000},{n:"Appel 2000F - 600 min - 15 jours",p:2000},{n:"Appel 5000F - 1200 min - 30 jours",p:5000}],
-"Moov-Appel":[{n:"Appel 300F - 30 min Moov - 2 jours",p:300},{n:"Appel 500F - 100 min Moov - 3 jours",p:500},{n:"Appel 1000F - 220 min - 7 jours",p:1000},{n:"Appel 2000F - 500 min - 15 jours",p:2000},{n:"Appel 5000F - 1100 min - 30 jours",p:5000}]
+let net="", offre="", price=0, trans="", type="Credit", payMethod="", pending="recharge";
+let prefixes={Orange:["07","08","09"],MTN:["05","06"],Moov:["01","02","03"]};
+let offers={
+"Orange-Credit":[{n:"Crédit 200",d:"Appels + SMS",p:200},{n:"Crédit 500",d:"Appels + SMS",p:500},{n:"Crédit 1000",d:"Appels + SMS",p:1000},{n:"Crédit 2000",d:"Appels + SMS",p:2000},{n:"Crédit 3000",d:"Appels + SMS",p:3000},{n:"Crédit 5000",d:"Appels + SMS",p:5000},{n:"Crédit 7000",d:"Appels + SMS",p:7000},{n:"Crédit 10000",d:"Appels + SMS",p:10000},{n:"Crédit 12500",d:"Appels + SMS",p:12500},{n:"Crédit 20000",d:"Appels + SMS",p:20000},{n:"Crédit 30000",d:"Appels + SMS",p:30000}],
+"Orange-Data":[{n:"Pass RS 500F",d:"1.5 Go • 7 jours • Réseaux sociaux",p:500},{n:"Pass Max it 1000F",d:"4 Go • 7 jours",p:1000},{n:"Pass Internet 2500F",d:"3.5 Go • 30 jours",p:2500},{n:"Pass Urbain 2500F",d:"7 Go + 200 min • 7 jours",p:2500},{n:"Pass Internet 5000F",d:"7.2 Go • 30 jours",p:5000},{n:"Pass Internet 10000F",d:"15 Go • 30 jours",p:10000},{n:"Pass Internet 20000F",d:"30 Go • 30 jours",p:20000}],
+"Orange-Pack":[{n:"Pack 3000F",d:"250 min + 200 SMS + 2.5 Go • 15 jours",p:3000},{n:"Pack 5000F",d:"500 min + 500 SMS + 5 Go • 30 jours",p:5000},{n:"Pack 10000F",d:"750 min + 350 SMS + 10 Go • 30 jours",p:10000}],
+"Orange-Appel":[{n:"Appel 300F",d:"30 min Orange + 50 SMS • 2 jours",p:300},{n:"Appel 500F",d:"100 min Orange + 100 SMS • 3 jours",p:500},{n:"Appel 1000F",d:"250 min tous réseaux + 100 SMS • 7 jours",p:1000},{n:"Appel 2000F",d:"600 min tous réseaux • 15 jours",p:2000},{n:"Appel 5000F",d:"1200 min tous réseaux • 30 jours",p:5000},{n:"Appel 10000F",d:"Illimité Orange + 2000 min autres • 30 jours",p:10000}],
+"MTN-Credit":[{n:"Crédit 500",d:"Appels + SMS",p:500},{n:"Crédit 1000",d:"Appels + SMS",p:1000},{n:"Crédit 1500",d:"Appels + SMS",p:1500},{n:"Crédit 2000",d:"Appels + SMS",p:2000},{n:"Crédit 2500",d:"Appels + SMS",p:2500},{n:"Crédit 5000",d:"Appels + SMS",p:5000},{n:"Crédit 7500",d:"Appels + SMS",p:7500},{n:"Crédit 10000",d:"Appels + SMS",p:10000}],
+"MTN-Data":[{n:"Data 150F",d:"150 Mo • 2 jours",p:150},{n:"Data 200F",d:"220 Mo",p:200},{n:"Data 300F",d:"340 Mo",p:300},{n:"Data 400F",d:"450 Mo",p:400},{n:"Data 500F",d:"750 Mo • 3 jours",p:500},{n:"Data 1000F",d:"1.2 Go",p:1000},{n:"Data 1000F",d:"1.5 Go • 5 jours",p:1000},{n:"Data 1500F",d:"2.2 Go • 10 jours",p:1500},{n:"Data 1800F",d:"2 Go",p:1800},{n:"Data 2500F",d:"3.5 Go • 30 jours",p:2500},{n:"Data 5000F",d:"7.2 Go • 30 jours",p:5000},{n:"Data 10000F",d:"15 Go • 30 jours • FB + WhatsApp inclus",p:10000},{n:"Data 10000F",d:"20 Go • 30 jours",p:10000}],
+"MTN-Pack":[{n:"Pack 300F",d:"27 min + 100 SMS + 100 Mo • 1 jour",p:300},{n:"Pack 500F",d:"50 min + 100 SMS + 250 Mo • 7 jours",p:500},{n:"Pack 1000F",d:"100 min + 100 SMS + 1 Go • 7 jours",p:1000},{n:"Pack 2500F",d:"250 min + 250 SMS + 2.5 Go • 30 jours",p:2500},{n:"Pack 5000F",d:"500 min + 500 SMS + 6.5 Go • 30 jours",p:5000}],
+"MTN-Appel":[{n:"Appel 300F",d:"30 min MTN + 50 SMS • 2 jours",p:300},{n:"Appel 500F",d:"90 min MTN + 100 SMS • 3 jours",p:500},{n:"Appel 1000F",d:"200 min tous réseaux + 100 SMS • 7 jours",p:1000},{n:"Appel 2500F",d:"500 min tous réseaux • 15 jours",p:2500},{n:"Appel 5000F",d:"1000 min tous réseaux • 30 jours",p:5000}],
+"Moov-Credit":[{n:"Crédit 500",d:"Appels + SMS",p:500},{n:"Crédit 1000",d:"Appels + SMS",p:1000},{n:"Crédit 1500",d:"Appels + SMS",p:1500},{n:"Crédit 2000",d:"Appels + SMS",p:2000},{n:"Crédit 2500",d:"Appels + SMS",p:2500},{n:"Crédit 5000",d:"Appels + SMS",p:5000},{n:"Crédit 7500",d:"Appels + SMS",p:7500},{n:"Crédit 10000",d:"Appels + SMS",p:10000}],
+"Moov-Data":[{n:"Data 200F",d:"150 Mo • 2 jours",p:200},{n:"Data 350F",d:"340 Mo • 3 jours",p:350},{n:"Data 550F",d:"750 Mo • 3 jours",p:550},{n:"Data 1100F",d:"1.5 Go • 5 jours",p:1100},{n:"Data 1600F",d:"2.5 Go • 10 jours",p:1600},{n:"Data 2100F",d:"3 Go • 30 jours",p:2100},{n:"Data 5000F",d:"7.2 Go • 30 jours",p:5000},{n:"Data 10000F",d:"20 Go • 30 jours",p:10000},{n:"Data 15000F",d:"30 Go • 30 jours",p:15000},{n:"Data 20000F",d:"45 Go • 30 jours",p:20000}],
+"Moov-Pack":[{n:"Folie Hebdo 700F",d:"2 Go + 60 min • 7 jours",p:700},{n:"Folie Hebdo 1500F",d:"6 Go • 7 jours",p:1500},{n:"Pack 2500F",d:"2.5 Go • 10 jours",p:2500},{n:"Pack 5000F",d:"7.2 Go • 30 jours",p:5000}],
+"Moov-Appel":[{n:"Appel 300F",d:"30 min Moov + 50 SMS • 2 jours",p:300},{n:"Appel 500F",d:"100 min Moov + 100 SMS • 3 jours",p:500},{n:"Appel 1000F",d:"220 min tous réseaux • 7 jours",p:1000},{n:"Appel 2000F",d:"500 min tous réseaux • 15 jours",p:2000},{n:"Appel 5000F",d:"1100 min tous réseaux • 30 jours",p:5000}]
 };
-let prefixes={Orange:["07","08","09"],MTN:["05","06","07"],Moov:["01","02","03"]};
-function go(p){
-  ['home','call','history','account','success'].forEach(x=>document.getElementById('page-'+x).classList.add('hidden'));
-  document.getElementById('page-'+p).classList.remove('hidden');
+function show(id){
+  ['home','recharge','transfert','history','success'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
   document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('active'));
-  let n=document.getElementById('nav-'+p); if(n) n.classList.add('active');
-  window.scrollTo(0,0);
+  let n=document.getElementById('nav-'+id); if(n) n.classList.add('active');
+  window.scrollTo(0,0); updatePayBtn();
 }
-function setMode(m){
-  mode=m;
-  document.getElementById('tData').classList.toggle('sel',m==='Data');
-  document.getElementById('tCredit').classList.toggle('sel',m==='Credit');
-  document.getElementById('tPack').classList.toggle('sel',m==='Pack');
-  document.getElementById('buyType').innerText=m;
-  document.getElementById('pkgLabelText').innerText = m==='Data' ? 'Package' : m;
-  let list=data[net+"-"+mode]||[];
-  if(list.length){ pkg=list[0].n; pkgPrice=list[0].p; document.getElementById('pkgLabel').innerText=pkg+" ▼"; }
-  renderCall(); updateBtn();
+function selectNet(el,n){
+  document.querySelectorAll('#netList .chip').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel'); net=n; offre=""; price=0;
+  document.getElementById('offres').classList.remove('hidden');
+  renderOffers(); updatePayBtn();
 }
-function openSheet(kind){
-  let c=document.getElementById('sheetContent'); let html='';
-  if(kind==='net'){
-    ['MTN','Orange','Moov'].forEach(n=>{ html+='<div class="sheetRow" onclick="pickNet(\''+n+'\')"><span>'+n+'</span><div class="radio '+(n===net?'sel':'')+'"></div></div>'; });
-  } else {
-    let list=data[net+"-"+mode]||[];
-    list.forEach(o=>{ html+='<div class="sheetRow" onclick="pickPkg(\''+o.n.replace(/'/g,"")+'\','+o.p+')"><span>'+o.n+'</span><div class="radio '+(o.n===pkg?'sel':'')+'"></div></div>'; });
-  }
-  c.innerHTML=html;
-  document.getElementById('sheet').classList.add('show');
-  document.getElementById('overlay').classList.add('show');
+function setType(t){
+  type=t;
+  document.getElementById('tabCredit').classList.toggle('sel',t==='Credit');
+  document.getElementById('tabData').classList.toggle('sel',t==='Data');
+  document.getElementById('tabPack').classList.toggle('sel',t==='Pack');
+  document.getElementById('tabAppel').classList.toggle('sel',t==='Appel');
+  offre=""; price=0; renderOffers(); updatePayBtn();
 }
-function closeSheet(){ document.getElementById('sheet').classList.remove('show'); document.getElementById('overlay').classList.remove('show'); }
-function pickNet(n){
-  net=n; document.getElementById('netLabel').innerText=n+" ▼"; document.getElementById('netLabel2').innerText=n+" ▼";
-  let list=data[net+"-"+mode]||[]; if(list.length){ pkg=list[0].n; pkgPrice=list[0].p; document.getElementById('pkgLabel').innerText=pkg+" ▼"; }
-  renderCall(); closeSheet(); updateTop(); updateBtn();
+function renderOffers(){
+  let list=offers[net+"-"+type]||[];
+  let box=document.getElementById('offreList');
+  box.innerHTML=list.map(o=>'<div class="offer" onclick="selectOffre(this,\''+o.n+' - '+o.d+'\','+o.p+')"><div><b>'+o.n+'</b><small>'+o.d+'</small></div><div class="price">'+o.p+' FCFA</div></div>').join('');
 }
-function pickPkg(n,p){ pkg=n; pkgPrice=p; document.getElementById('pkgLabel').innerText=n+" ▼"; closeSheet(); updateBtn(); }
-function selectPay(m){
-  payMethod=m;
-  document.querySelectorAll('.pay').forEach(e=>e.classList.remove('sel'));
-  document.querySelectorAll('.pay').forEach(e=>{ if(e.innerText.includes(m)) e.classList.add('sel'); });
-  updateBtn();
+function selectOffre(el,o,p){
+  document.querySelectorAll('#offreList .offer').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel'); offre=o; price=p; updatePayBtn();
 }
-function updateTop(){
-  let ph=document.getElementById('phone').value||document.getElementById('phone2').value||"0797072972";
-  document.getElementById('topSub').innerText=ph+" - "+net;
+function selectPay(el,m){
+  document.querySelectorAll('#payList .chip').forEach(b=>b.classList.remove('selGreen'));
+  el.classList.add('selGreen'); payMethod=m; updatePayBtn();
 }
-function detect(ph){
+function detectNetFromNumber(ph){
   let pre=ph.substring(0,2);
   for(let k in prefixes){ if(prefixes[k].includes(pre)) return k; }
   return null;
 }
-function updateBtn(){
+function updatePayBtn(){
   let ph=document.getElementById('phone').value.replace(/\D/g,'');
-  let h=document.getElementById('hint'); let b=document.getElementById('buyBtn');
-  b.innerText="Buy "+mode+" - "+pkgPrice+"F →";
-  if(ph.length<10){ h.className="hint"; h.innerText="⚠️ Entre un numéro de 10 chiffres"; b.disabled=true; return; }
-  let rn=detect(ph);
-  if(rn && rn!==net && !(net==="MTN" && ph.startsWith("07"))){ h.className="hint bad"; h.innerText="❌ Ce numéro est "+rn+", pas "+net; b.disabled=true; return; }
-  h.className="hint ok"; h.innerText="✅ Prêt ! "+net+" - "+pkg+" - "+pkgPrice+"F - Payé par "+payMethod; b.disabled=false;
+  let hint=document.getElementById('payHint');
+  let btn=document.getElementById('payBtn');
+  btn.innerText = payMethod ? "Payer avec "+payMethod+" - "+price+" FCFA" : "Choisir un mode de paiement";
+  if(!net){ hint.className="hint"; hint.innerText="⚠️ Choisis d'abord le réseau"; btn.disabled=true; return; }
+  if(!offre){ hint.className="hint"; hint.innerText="⚠️ Choisis une offre de la liste"; btn.disabled=true; return; }
+  if(ph.length<10){ hint.className="hint"; hint.innerText="⚠️ Entre un numéro de 10 chiffres"; btn.disabled=true; return; }
+  let realNet=detectNetFromNumber(ph);
+  if(realNet && realNet!==net){ hint.className="hint bad"; hint.innerText="❌ Ce numéro "+ph.substring(0,2)+"... est "+realNet+", pas "+net+"."; btn.disabled=true; return; }
+  if(!realNet){ hint.className="hint bad"; hint.innerText="❌ Préfixe inconnu. Orange=07/08/09, MTN=05/06, Moov=01/02/03"; btn.disabled=true; return; }
+  if(!payMethod){ hint.className="hint"; hint.innerText="⚠️ Choisis comment payer : Wave / Orange Money / MTN MoMo / Carte"; btn.disabled=true; return; }
+  hint.className="hint ok"; hint.innerText="✅ Prêt ! "+net+" - "+offre+" - "+price+" FCFA - Payé par "+payMethod;
+  btn.disabled=false;
 }
-function renderCall(){
-  let list=data[net+"-Appel"]||[];
-  callPkg=list[0]?.n||""; callPrice=list[0]?.p||0;
-  document.getElementById('callList').innerHTML=list.map(o=>'<div class="callCard '+(o.n===callPkg?'sel':'')+'" onclick="pickCall(this,\''+o.n+'\','+o.p+')"><b>'+o.n+'</b><div style="font-size:13px;color:#666">'+o.p+' FCFA</div></div>').join('');
+function selectTrans(el,t){
+  document.querySelectorAll('#transfert .chip').forEach(b=>b.classList.remove('selBlue'));
+  el.classList.add('selBlue'); trans=t; calcFee();
 }
-function pickCall(el,n,p){ callPkg=n; callPrice=p; document.querySelectorAll('.callCard').forEach(c=>c.classList.remove('sel')); el.classList.add('sel'); }
-function addHist(price){
+function calcFee(){
+  let a=document.getElementById('tAmount').value;
+  if(!a||!trans){return;}
+  let fee=Math.round(a*0.02); let receive=a-fee;
+  document.getElementById('feeBox').innerHTML='<b>'+trans+'</b><br>Tu envoies: <b>'+a+' FCFA</b><br>Frais (2%): '+fee+' FCFA<br>Le receveur reçoit: <b>'+receive+' FCFA</b>';
+}
+function addHist(txt){
   let h=document.getElementById('histList');
   if(h.innerText.includes('Aucune')) h.innerHTML='';
-  let ph=document.getElementById('phone').value||"0797072972";
-  h.innerHTML='<div class="hist"><div><b>REFILL BALANCE - '+payMethod+'</b><br><small>'+ph+' - '+new Date().toLocaleString('fr-FR')+'</small></div><div style="text-align:right"><b>'+price+'F</b><br><span class="success">Success</span></div></div>'+h.innerHTML;
+  h.innerHTML='<div style="font-size:14px;border-bottom:1px solid #eee;padding:10px 0">✅ '+txt+'<br><small>'+new Date().toLocaleString()+'</small></div>'+h.innerHTML;
 }
-// --- CONFIRMATION ---
-function askConfirm(type){
-  pendingType=type;
-  if(type==='data' && document.getElementById('buyBtn').disabled) return;
-  let ph=document.getElementById('phone').value||document.getElementById('phone2').value;
-  if(!ph || ph.length<10){ alert("Entre d'abord un numéro"); return; }
+function askConfirm(){
+  if(document.getElementById('payBtn').disabled) return;
+  pending="recharge";
+  let ph=document.getElementById('phone').value;
   document.getElementById('cNet').innerText=net;
-  if(type==='data'){
-    document.getElementById('cPkg').innerText=mode+" - "+pkg;
-    document.getElementById('cTotal').innerText=pkgPrice+" FCFA";
-  } else {
-    document.getElementById('cPkg').innerText="Appel - "+callPkg;
-    document.getElementById('cTotal').innerText=callPrice+" FCFA";
-  }
+  document.getElementById('cPkg').innerText=type+" - "+offre;
   document.getElementById('cPhone').innerText=ph;
   document.getElementById('cPay').innerText=payMethod;
+  document.getElementById('cTotal').innerText=price+" FCFA";
+  document.getElementById('confirmBox').classList.add('show');
+  document.getElementById('overlay').classList.add('show');
+}
+function askConfirmTransfer(){
+  let a=document.getElementById('tAmount').value;
+  let p1=document.getElementById('tPhone').value;
+  if(!trans){alert('Choisis direction');return;}
+  if(!a||a<100){alert('Montant minimum 100 FCFA');return;}
+  if(p1.length<10){alert('Bon numéro');return;}
+  pending="transfer";
+  let fee=Math.round(a*0.02); let rec=a-fee;
+  document.getElementById('cNet').innerText=trans;
+  document.getElementById('cPkg').innerText="Transfert - Reçu: "+rec+" FCFA (Frais "+fee+"F)";
+  document.getElementById('cPhone').innerText=p1+" → "+document.getElementById('tPhone2').value;
+  document.getElementById('cPay').innerText=trans;
+  document.getElementById('cTotal').innerText=a+" FCFA";
   document.getElementById('confirmBox').classList.add('show');
   document.getElementById('overlay').classList.add('show');
 }
 function closeConfirm(){ document.getElementById('confirmBox').classList.remove('show'); document.getElementById('overlay').classList.remove('show'); }
 function doPay(){
   closeConfirm();
-  let ph=document.getElementById('phone').value||document.getElementById('phone2').value;
-  if(pendingType==='data'){
-    addHist(pkgPrice);
-    document.getElementById('receipt').innerText=net+" - "+mode+" - "+pkg+" - "+pkgPrice+"F pour "+ph+"\nPayé par "+payMethod+"\nVia CinetPay";
+  if(pending==="recharge"){
+    let ph=document.getElementById('phone').value;
+    addHist(net+' - '+type+' - '+offre+' - '+price+' FCFA pour '+ph+' - Payé par '+payMethod);
+    document.getElementById('receipt').innerText=net+' - '+type+' - '+offre+' - '+price+' FCFA pour '+ph+'\nPayé par '+payMethod;
+    show('success');
   } else {
-    addHist(callPrice);
-    document.getElementById('receipt').innerText=net+" - Appel - "+callPkg+" - "+callPrice+"F pour "+ph+"\nPayé par "+payMethod;
+    let a=document.getElementById('tAmount').value;
+    let fee=Math.round(a*0.02); let rec=a-fee;
+    addHist(trans+' - '+a+' FCFA, Reçu: '+rec+' FCFA');
+    document.getElementById('receipt').innerText=trans+' - '+a+' FCFA envoyé, '+rec+' FCFA reçu. Frais: '+fee+' FCFA';
+    show('success');
   }
-  go('success');
 }
-renderCall(); updateBtn();
 </script>
 </body>
 </html>
