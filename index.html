@@ -9,64 +9,40 @@
 body{font-family:Arial,sans-serif;background:#F6F7FB;margin:0;padding-bottom:90px;color:#111}
 .top{background:#fff;padding:18px 18px 10px;position:sticky;top:0;z-index:10}
 .topRow{display:flex;justify-content:space-between;align-items:center}
-.top small{color:#666}
-.top h2{margin:2px 0 0;font-size:22px}
+.top small{color:#666}.top h2{margin:2px 0 0;font-size:22px}
 .avatar{width:42px;height:42px;border-radius:50%;background:#FFE8D6;display:flex;align-items:center;justify-content:center;font-size:20px}
 .wallet{background:linear-gradient(135deg,#4F46E5,#7C3AED,#FF6A00);color:#fff;border-radius:20px;padding:18px;margin:14px 16px}
-.wallet p{margin:0;opacity:.9;font-size:13px}
-.wallet h1{margin:6px 0;font-size:30px}
-.walletRow{display:flex;gap:8px;margin-top:14px}
-.walletRow button{flex:1;border:0;border-radius:10px;padding:10px;font-weight:bold;cursor:pointer}
-.wWhite{background:#fff;color:#4F46E5}
-.wGhost{background:rgba(255,255,255,.25);color:#fff}
+.wallet p{margin:0;opacity:.9;font-size:13px}.wallet h1{margin:6px 0;font-size:30px}
+.walletRow{display:flex;gap:8px;margin-top:14px}.walletRow button{flex:1;border:0;border-radius:10px;padding:10px;font-weight:bold;cursor:pointer}
+.wWhite{background:#fff;color:#4F46E5}.wGhost{background:rgba(255,255,255,.25);color:#fff}
 .card{background:#fff;border-radius:18px;padding:16px;margin:14px 16px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
 .card h3{margin:0 0 12px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;text-align:center}
-.svc{padding:12px 4px;border-radius:14px;background:#F6F7FB;cursor:pointer}
-.svc span{font-size:24px;display:block}
-.svc b{font-size:12px}
-.svc small{font-size:10px;color:#888}
+.svc{padding:12px 4px;border-radius:14px;background:#F6F7FB;cursor:pointer}.svc span{font-size:24px;display:block}.svc b{font-size:12px}.svc small{font-size:10px;color:#888}
 .list{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
 .chip{white-space:nowrap;padding:10px 14px;border-radius:999px;border:1.5px solid #eee;background:#fff;cursor:pointer;font-weight:bold}
-.chip.sel{border-color:#FF6A00;background:#FFF3E8;color:#FF6A00}
-.chip.selBlue{border-color:#4F46E5;background:#EEF2FF;color:#4F46E5}
+.chip.sel{border-color:#FF6A00;background:#FFF3E8;color:#FF6A00}.chip.selBlue{border-color:#4F46E5;background:#EEF2FF;color:#4F46E5}
+.toggle{display:flex;background:#F3F4F6;border-radius:999px;padding:4px;margin:12px 0}
+.toggle button{flex:1;border:0;border-radius:999px;padding:10px;font-weight:bold;cursor:pointer;background:transparent}
+.toggle button.sel{background:#111;color:#fff}
 .optRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .opt{padding:14px 6px;border-radius:14px;text-align:center;cursor:pointer;border:2px solid #eee;background:#fff;font-weight:bold}
-.opt.sel{border-color:#FF6A00;background:#FFF3E8}
-.opt small{display:block;color:#666;font-weight:normal;margin-top:4px}
+.opt.sel{border-color:#FF6A00;background:#FFF3E8}.opt small{display:block;color:#666;font-weight:normal;margin-top:4px}
 input{width:100%;padding:15px;border-radius:12px;border:1.5px solid #E5E7EB;margin-top:10px;font-size:16px;outline:none}
 input:focus{border-color:#4F46E5}
 .btn{width:100%;padding:15px;border:0;border-radius:13px;background:#FF6A00;color:#fff;font-weight:bold;cursor:pointer;margin-top:12px;font-size:16px}
-.btn:disabled{background:#D1D5DB;color:#888;cursor:not-allowed}
-.btnBlue{background:#1DC4F2}
-.btnGhost{background:#F3F4F6;color:#111}
-.hint{font-size:12px;color:#888;text-align:center;margin-top:8px}
-.hidden{display:none}
-.small{color:#666;font-size:12px;text-align:center}
+.btn:disabled{background:#D1D5DB;color:#888;cursor:not-allowed}.btnBlue{background:#1DC4F2}.btnGhost{background:#F3F4F6;color:#111}
+.hint{font-size:12px;text-align:center;margin-top:8px;color:#888}.hint.ok{color:#16A34A}.hint.bad{color:#DC2626;font-weight:bold}
+.hidden{display:none}.small{color:#666;font-size:12px;text-align:center}
 .fee{background:#FFF7ED;padding:12px;border-radius:12px;font-size:14px;margin-top:10px}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0 14px;border-top:1px solid #eee}
-.bottom div{text-align:center;font-size:11px;color:#888;cursor:pointer;padding:4px 10px}
-.bottom div.active{color:#4F46E5;font-weight:bold}
-.bottom span{font-size:22px;display:block}
+.bottom div{text-align:center;font-size:11px;color:#888;cursor:pointer;padding:4px 10px}.bottom div.active{color:#4F46E5;font-weight:bold}.bottom span{font-size:22px;display:block}
 </style>
 </head>
 <body>
+<div class="top"><div class="topRow"><div><small>Bonjour 👋</small><h2>Gboto <span style="color:#FF6A00">Pay</span> 🇨🇮</h2></div><div class="avatar">👤</div></div></div>
+<div class="wallet"><p>Solde Wallet • Gboto Pay</p><h1>0 FCFA</h1><p>Envoie, Recharge, Paie. En 10 secondes.</p><div class="walletRow"><button class="wWhite" onclick="show('recharge')">+ Recharge</button><button class="wGhost" onclick="show('transfert')">⇄ Transfert</button></div></div>
 
-<div class="top">
-<div class="topRow"><div><small>Bonjour 👋</small><h2>Gboto <span style="color:#FF6A00">Pay</span> 🇨🇮</h2></div><div class="avatar">👤</div></div>
-</div>
-
-<div class="wallet">
-<p>Solde Wallet • Gboto Pay</p>
-<h1>0 FCFA</h1>
-<p>Envoie, Recharge, Paie. En 10 secondes.</p>
-<div class="walletRow">
-<button class="wWhite" onclick="show('recharge')">+ Recharge</button>
-<button class="wGhost" onclick="show('transfert')">⇄ Transfert</button>
-</div>
-</div>
-
-<!-- HOME -->
 <div class="card" id="home">
 <h3>Services</h3>
 <div class="grid">
@@ -75,39 +51,29 @@ input:focus{border-color:#4F46E5}
 <div class="svc" onclick="show('history')"><span>🧾</span><b>Historique</b><br><small>Transactions</small></div>
 <div class="svc" onclick="alert('Factures - Bientot !')"><span>💡</span><b>Factures</b><br><small>BIENTOT</small></div>
 </div>
-<h3 style="margin-top:18px">Recharge rapide</h3>
-<div class="list">
-<div class="chip" onclick="quickRecharge('Orange')">🟠 Orange</div>
-<div class="chip" onclick="quickRecharge('MTN')">🟡 MTN</div>
-<div class="chip" onclick="quickRecharge('Moov')">🔵 Moov</div>
-</div>
-<p class="small">Gboto Pay v3 - BillPoint Style - By Gboto Bright</p>
+<p class="small">Gboto Pay v4 - By Gboto Bright</p>
 </div>
 
-<!-- RECHARGE -->
 <div class="card hidden" id="recharge">
 <h3>📱 Recharge</h3>
-<p style="font-size:13px;color:#666;margin-top:-8px">Choisis le réseau, l'offre, puis le numéro</p>
 <div class="list" id="netList">
 <button class="chip" onclick="selectNet(this,'Orange')">🟠 Orange</button>
 <button class="chip" onclick="selectNet(this,'MTN')">🟡 MTN</button>
 <button class="chip" onclick="selectNet(this,'Moov')">🔵 Moov</button>
 </div>
-<div id="offres" class="hidden" style="margin-top:14px">
-<p style="font-size:13px;font-weight:bold;margin:0 0 8px">Choisis une offre</p>
-<div class="optRow">
-<div class="opt" onclick="selectOffre(this,'Credit 500',500)">500<small>FCFA</small></div>
-<div class="opt" onclick="selectOffre(this,'Credit 1000',1000)">1000<small>FCFA</small></div>
-<div class="opt" onclick="selectOffre(this,'Credit 2000',2000)">2000<small>FCFA</small></div>
+<div id="offres" class="hidden">
+<div class="toggle">
+<button id="tabCredit" class="sel" onclick="setType('Credit')">💳 Crédit</button>
+<button id="tabData" onclick="setType('Data')">🌐 Data / Internet</button>
 </div>
+<div class="optRow" id="offreList"></div>
 </div>
 <input id="phone" type="tel" placeholder="Numéro à recharger : 07..." oninput="updatePayBtn()">
-<p class="hint" id="payHint">⚠️ Choisis réseau + offre + numéro pour débloquer le paiement</p>
+<p class="hint" id="payHint">⚠️ Choisis réseau + offre + numéro pour débloquer</p>
 <button class="btn btnBlue" id="payBtn" disabled onclick="pay()">Payer avec Wave</button>
 <button class="btn btnGhost" onclick="show('home')">← Retour</button>
 </div>
 
-<!-- TRANSFERT -->
 <div class="card hidden" id="transfert">
 <h3>💸 Transfert d'argent</h3>
 <div class="list">
@@ -124,13 +90,11 @@ input:focus{border-color:#4F46E5}
 <p class="small">Exemple: Tu envoies 5000F Orange Money, tu reçois 4900F Wave. Frais: 100F</p>
 </div>
 
-<!-- HISTORY -->
 <div class="card hidden" id="history">
 <h3>🧾 Historique</h3><div id="histList"><p class="small">Aucune transaction</p></div>
 <button class="btn btnGhost" onclick="show('home')">← Retour</button>
 </div>
 
-<!-- SUCCESS -->
 <div class="card hidden" id="success">
 <h1 style="text-align:center">✅ Réussi !</h1><p id="receipt" style="text-align:center"></p>
 <button class="btn" onclick="show('home')">Nouvelle opération</button>
@@ -144,7 +108,17 @@ input:focus{border-color:#4F46E5}
 </div>
 
 <script>
-let net="", offre="", price=0, trans="";
+let net="", offre="", price=0, trans="", type="Credit";
+// Prefixes Côte d'Ivoire
+let prefixes={Orange:["07","08","09"],MTN:["05","06"],Moov:["01","02","03"]};
+let offers={
+  "Orange-Credit":[{n:"Crédit 500",p:500},{n:"Crédit 1000",p:1000},{n:"Crédit 2000",p:2000},{n:"Crédit 5000",p:5000}],
+  "Orange-Data":[{n:"Data 1 Go",p:1000},{n:"Data 2.5 Go",p:2000},{n:"Data 5 Go",p:5000},{n:"Data 10 Go",p:10000}],
+  "MTN-Credit":[{n:"Crédit 500",p:500},{n:"Crédit 1000",p:1000},{n:"Crédit 2000",p:2000},{n:"Crédit 5000",p:5000}],
+  "MTN-Data":[{n:"Data 1 Go",p:1000},{n:"Data 3 Go",p:2000},{n:"Data 6 Go",p:5000}],
+  "Moov-Credit":[{n:"Crédit 500",p:500},{n:"Crédit 1000",p:1000},{n:"Crédit 2000",p:2000},{n:"Crédit 5000",p:5000}],
+  "Moov-Data":[{n:"Data 1 Go",p:1000},{n:"Data 2 Go",p:2000},{n:"Data 5 Go",p:4900}]
+};
 function show(id){
   ['home','recharge','transfert','history','success'].forEach(x=>document.getElementById(x).classList.add('hidden'));
   document.getElementById(id).classList.remove('hidden');
@@ -152,28 +126,51 @@ function show(id){
   let n=document.getElementById('nav-'+id); if(n) n.classList.add('active');
   window.scrollTo(0,0); updatePayBtn();
 }
-function quickRecharge(n){
-  show('recharge');
-  let btns=document.querySelectorAll('#netList .chip');
-  btns.forEach(b=>{ if(b.textContent.includes(n)) selectNet(b,n); });
-}
 function selectNet(el,n){
   document.querySelectorAll('#netList .chip').forEach(b=>b.classList.remove('sel'));
-  el.classList.add('sel'); net=n;
+  el.classList.add('sel'); net=n; offre=""; price=0;
   document.getElementById('offres').classList.remove('hidden');
-  updatePayBtn();
+  renderOffers(); updatePayBtn();
+}
+function setType(t){
+  type=t;
+  document.getElementById('tabCredit').classList.toggle('sel',t==='Credit');
+  document.getElementById('tabData').classList.toggle('sel',t==='Data');
+  offre=""; price=0; renderOffers(); updatePayBtn();
+}
+function renderOffers(){
+  let key=net+"-"+type;
+  let list=offers[key]||[];
+  let box=document.getElementById('offreList');
+  box.innerHTML=list.map((o,i)=>'<div class="opt" onclick="selectOffre(this,\''+o.n+'\','+o.p+')">'+o.n+'<small>'+o.p+' FCFA</small></div>').join('');
 }
 function selectOffre(el,o,p){
-  document.querySelectorAll('#offres .opt').forEach(b=>b.classList.remove('sel'));
+  document.querySelectorAll('#offreList .opt').forEach(b=>b.classList.remove('sel'));
   el.classList.add('sel'); offre=o; price=p; updatePayBtn();
+}
+function detectNetFromNumber(ph){
+  let pre=ph.substring(0,2);
+  for(let k in prefixes){ if(prefixes[k].includes(pre)) return k; }
+  return null;
 }
 function updatePayBtn(){
   let ph=document.getElementById('phone').value.replace(/\D/g,'');
-  let ok = net && offre && ph.length>=10;
+  let hint=document.getElementById('payHint');
   let btn=document.getElementById('payBtn');
-  btn.disabled = !ok;
-  document.getElementById('payHint').innerText = ok ? '✅ Prêt ! Appuie sur Payer avec Wave' : '⚠️ Choisis réseau + offre + numéro (10 chiffres) pour débloquer';
-  document.getElementById('payHint').style.color = ok ? '#16A34A' : '#888';
+  if(!net){ hint.className="hint"; hint.innerText="⚠️ Choisis d'abord le réseau"; btn.disabled=true; return; }
+  if(!offre){ hint.className="hint"; hint.innerText="⚠️ Choisis une offre de la liste - prix fixe: "+net+" "+type; btn.disabled=true; return; }
+  if(ph.length<10){ hint.className="hint"; hint.innerText="⚠️ Entre un numéro de 10 chiffres"; btn.disabled=true; return; }
+  let realNet=detectNetFromNumber(ph);
+  if(realNet && realNet!==net){
+    hint.className="hint bad"; hint.innerText="❌ Ce numéro "+ph.substring(0,2)+"... est "+realNet+", pas "+net+". Change de réseau ou de numéro.";
+    btn.disabled=true; return;
+  }
+  if(!realNet){
+    hint.className="hint bad"; hint.innerText="❌ Préfixe inconnu. Orange=07/08/09, MTN=05/06, Moov=01/02/03";
+    btn.disabled=true; return;
+  }
+  hint.className="hint ok"; hint.innerText="✅ Prêt ! "+net+" - "+offre+" - "+price+" FCFA pour "+ph;
+  btn.disabled=false;
 }
 function selectTrans(el,t){
   document.querySelectorAll('#transfert .chip').forEach(b=>b.classList.remove('selBlue'));
@@ -192,9 +189,9 @@ function addHist(txt){
 }
 function pay(){
   let ph=document.getElementById('phone').value;
-  if(!net||!offre||ph.replace(/\D/g,'').length<10){return;}
-  addHist(net+' - '+offre+' - '+price+' FCFA pour '+ph);
-  document.getElementById('receipt').innerText=net+' - '+offre+' - '+price+' FCFA pour '+ph;
+  if(document.getElementById('payBtn').disabled) return;
+  addHist(net+' - '+type+' - '+offre+' - '+price+' FCFA pour '+ph);
+  document.getElementById('receipt').innerText=net+' - '+type+' - '+offre+' - '+price+' FCFA pour '+ph;
   show('success');
 }
 function doTransfer(){
