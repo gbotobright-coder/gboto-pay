@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Check Gboto Pay</title>
+<style>body{font-family:Arial;padding:20px;background:#f5f5f5} .card{background:white;padding:20px;border-radius:15px;max-width:500px;margin:auto} button{width:100%;padding:13px;margin:8px 0;border:none;border-radius:10px;background:#FF6B00;color:white;font-weight:bold} input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box} .ok{color:green} .bad{color:red} pre{background:#eee;padding:10px;border-radius:10px;white-space:pre-wrap}</style>
+</head>
+<body>
+<div class="card">
+<h2>🔍 Gboto Pay - Check App</h2>
+<p id="status">Checking...</p>
+<pre id="log">Starting check...</pre>
+<input id="testEmail" placeholder="Test Email - e.g. test123@gmail.com">
+<input id="testPass" type="password" placeholder="Test Password - e.g. 12345678">
+<button onclick="testSignUp()">1. Test Sign Up</button>
+<button onclick="testLogin()">2. Test Login</button>
+<button onclick="testTables()">3. Test Tables (profiles / orders)</button>
+<button onclick="clearLog()">Clear Log</button>
+<p><a href="index.html">Back to App</a></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+const SUPABASE_URL = "https://zilreiiexsxswhmfpcqy.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_1eQrkTZIdEDmac122zRQjQ_qVrUTALM";
+let logEl = document.getElementById("log");
+function log(msg){ logEl.innerText += "\n" + msg; }
+function clearLog(){ logEl.innerText = "Cleared"; }
+let client;
+try{
+  client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  log("✅ Supabase library loaded OK");
+  document.getElementById("status").innerHTML = "<span class='ok'>✅ Supabase library loaded</span>";
+}catch(e){
+  log("❌ Supabase library FAILED: " + e.message);
+  document.getElementById("status").innerHTML = "<span class='bad'>❌ Library failed - check internet</span>";
+}
+async function testSignUp(){
+  const email = document.getElementById("testEmail").value.trim();
+  const pass = document.getElementById("testPass").value;
+  if(!email||!pass) return alert("Enter test email + password first");
+  log("\n--- Testing SignUp: " + email + " ---");
+  const {data,error} = await client.auth.signUp({email, password:pass, options:{data:{full_name:"Test User", phone:"0797072972"}}});
+  if(error){ log("❌ SignUp ERROR: " + error.message); alert("SignUp Error: " + error.message); }
+  else{ log("✅ SignUp OK! User ID: " + data.user?.id); log("Session? " + (data.session ? "YES - can login now" : "NO SESSION - Email Confirmation is ON! You must turn OFF Confirm Email or confirm in Gmail")); alert("SignUp OK! Check log below."); }
+}
+async function testLogin(){
+  const email = document.getElementById("testEmail").value.trim();
+  const pass = document.getElementById("testPass").value;
+  if(!email||!pass) return alert("Enter test email + password first");
+  log("\n--- Testing Login: " + email + " ---");
+  const {data,error} = await client.auth.signInWithPassword({email, password:pass});
+  if(error){ log("❌ Login ERROR: " + error.message); alert("Login Error: " + error.message); }
+  else{ log("✅ Login OK! Welcome " + (data.user?.user_metadata?.full_name || data.user?.email)); alert("Login OK! Welcome!"); }
+}
+async function testTables(){
+  log("\n--- Testing Tables ---");
+  const {data:p, error:pe} = await client.from("profiles").select("*").limit(1);
+  if(pe) log("❌ profiles table ERROR: " + pe.message);
+  else log("✅ profiles table OK - found " + p.length + " rows");
+  const {data:o, error:oe} = await client.from("orders").select("*").limit(1);
+  if(oe) log("❌ orders table ERROR: " + oe.message);
+  else log("✅ orders table OK - found " + o.length + " rows");
+}
+</script>
+</body>
+</html>
