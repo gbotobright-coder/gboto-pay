@@ -25,7 +25,6 @@
 <h1>🧡 Gboto Pay</h1>
 <p style="text-align:center">Orange - MTN - Moov | Data - Credit - Appel</p>
 
-<!-- SIGN UP -->
 <div id="signupScreen" class="card">
   <h2>Create Account</h2>
   <input id="suName" placeholder="Full Name">
@@ -36,7 +35,6 @@
   <p>Already have account? <a onclick="show('loginScreen')">Login</a></p>
 </div>
 
-<!-- LOGIN -->
 <div id="loginScreen" class="card hidden">
   <h2>Login</h2>
   <input id="liEmail" placeholder="Email">
@@ -46,7 +44,6 @@
   <p>No account? <a onclick="show('signupScreen')">Sign Up</a></p>
 </div>
 
-<!-- FORGOT -->
 <div id="forgotScreen" class="card hidden">
   <h2>Forgot Password</h2>
   <p>Enter email you used to register. We will send reset email.</p>
@@ -55,17 +52,14 @@
   <p><a onclick="show('loginScreen')">Back to Login</a></p>
 </div>
 
-<!-- SHOP + PROFILE -->
 <div id="profileScreen" class="card hidden">
   <div id="profile"></div>
-
   <h3>1. Choose Network</h3>
   <div class="net">
     <button id="netOrange" class="active" onclick="setNet('Orange')">Orange</button>
     <button id="netMTN" onclick="setNet('MTN')">MTN</button>
     <button id="netMoov" onclick="setNet('Moov')">Moov</button>
   </div>
-
   <h3>2. Choose Type</h3>
   <div class="tabs">
     <button id="tabData" class="active" onclick="setType('Data')">Data</button>
@@ -73,10 +67,8 @@
     <button id="tabAppel" onclick="setType('Appel')">Appel / Sub.</button>
     <button id="tabDirect" onclick="setType('Direct')">Direct Credit</button>
   </div>
-
   <h3>3. Choose Price - <span id="selLabel">Orange - Data</span></h3>
   <div id="priceGrid" class="price-grid"></div>
-
   <input id="receiverPhone" placeholder="Receiver Phone - e.g. 0700000000">
   <p>Selected: <b id="selectedText">None - Tap a price</b></p>
   <button onclick="pay()">Pay with Wave / Orange / MTN</button>
@@ -88,15 +80,12 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://zilreiiexsxswhmfpcqy.supabase.co";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_PUBLISHABLE_KEY_HERE";
+const SUPABASE_ANON_KEY = "sb_publishable_1eQrkTZIdEDmac122zRQjQ_qVrUTALM";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
 let currentNet = "Orange";
 let currentType = "Data";
 let selectedAmount = 0;
 let selectedLabel = "";
-
-// ALL PRICES - You can change any price here later
 const PRICES = {
   "Data": [
     {amt:100, label:"100F - 100Mo / 1 Day"},
@@ -143,7 +132,6 @@ const PRICES = {
     {amt:50000, label:"50,000F Direct"}
   ]
 };
-
 function setNet(n){ currentNet=n; document.querySelectorAll(".net button").forEach(b=>b.classList.remove("active")); document.getElementById("net"+n).classList.add("active"); renderPrices(); }
 function setType(t){ currentType=t; document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active")); document.getElementById("tab"+t).classList.add("active"); renderPrices(); }
 function renderPrices(){
@@ -157,9 +145,7 @@ function renderPrices(){
   selectedAmount=0; document.getElementById("selectedText").innerText="None - Tap a price";
 }
 renderPrices();
-
 function show(id){ ["signupScreen","loginScreen","forgotScreen","profileScreen"].forEach(s=>document.getElementById(s).classList.add("hidden")); document.getElementById(id).classList.remove("hidden"); }
-
 async function signUp(){
   const name=document.getElementById("suName").value; const phone=document.getElementById("suPhone").value; const email=document.getElementById("suEmail").value; const password=document.getElementById("suPass").value;
   if(!name||!phone||!email||!password) return alert("Fill all fields");
@@ -175,7 +161,7 @@ async function login(){
 }
 async function forgotPassword(){
   const email=document.getElementById("fpEmail").value;
-  const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:"https://gboto-pay.github.io/reset.html"});
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:"https://gbotobright-coder.github.io/gboto-pay/reset.html"});
   if(error) return alert(error.message); alert("Reset email sent to "+email);
 }
 async function showProfile(){
