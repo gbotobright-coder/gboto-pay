@@ -22,8 +22,8 @@ body{font-family:Arial,sans-serif;background:#F6F7FB;margin:0;padding-bottom:90p
 .list{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
 .chip{white-space:nowrap;padding:10px 14px;border-radius:999px;border:1.5px solid #eee;background:#fff;cursor:pointer;font-weight:bold}
 .chip.sel{border-color:#FF6A00;background:#FFF3E8;color:#FF6A00}.chip.selBlue{border-color:#4F46E5;background:#EEF2FF;color:#4F46E5}
-.toggle{display:flex;background:#F3F4F6;border-radius:999px;padding:4px;margin:12px 0}
-.toggle button{flex:1;border:0;border-radius:999px;padding:10px;font-weight:bold;cursor:pointer;background:transparent;font-size:13px}
+.toggle{display:flex;background:#F3F4F6;border-radius:999px;padding:4px;margin:12px 0;flex-wrap:wrap}
+.toggle button{flex:1;border:0;border-radius:999px;padding:10px;font-weight:bold;cursor:pointer;background:transparent;font-size:13px;min-width:70px}
 .toggle button.sel{background:#111;color:#fff}
 .offerList{max-height:340px;overflow-y:auto}
 .offer{display:flex;justify-content:space-between;align-items:center;padding:12px;border:2px solid #eee;border-radius:14px;margin-bottom:8px;cursor:pointer;background:#fff}
@@ -53,7 +53,7 @@ input:focus{border-color:#4F46E5}
 <div class="svc" onclick="show('history')"><span>🧾</span><b>Historique</b><br><small>Transactions</small></div>
 <div class="svc" onclick="alert('Factures - Bientot !')"><span>💡</span><b>Factures</b><br><small>BIENTOT</small></div>
 </div>
-<p class="small">Gboto Pay v5 - Liste complète - By Gboto Bright</p>
+<p class="small">Gboto Pay v6 - Liste complète + Appel - By Gboto Bright</p>
 </div>
 
 <div class="card hidden" id="recharge">
@@ -68,6 +68,7 @@ input:focus{border-color:#4F46E5}
 <button id="tabCredit" class="sel" onclick="setType('Credit')">💳 Crédit</button>
 <button id="tabData" onclick="setType('Data')">🌐 Data</button>
 <button id="tabPack" onclick="setType('Pack')">🎁 Pack</button>
+<button id="tabAppel" onclick="setType('Appel')">📞 Appel</button>
 </div>
 <p style="font-size:12px;color:#888;margin:0 0 8px">↕ Fais défiler - toute la liste officielle. Le prix vient de la liste, tu ne tapes pas de prix.</p>
 <div class="offerList" id="offreList"></div>
@@ -114,7 +115,6 @@ input:focus{border-color:#4F46E5}
 <script>
 let net="", offre="", price=0, trans="", type="Credit";
 let prefixes={Orange:["07","08","09"],MTN:["05","06"],Moov:["01","02","03"]};
-// FULL PRICE LIST - CI - price comes from here ONLY
 let offers={
 "Orange-Credit":[
 {n:"Crédit 200",d:"Appels + SMS",p:200},{n:"Crédit 500",d:"Appels + SMS",p:500},{n:"Crédit 1000",d:"Appels + SMS",p:1000},{n:"Crédit 2000",d:"Appels + SMS",p:2000},{n:"Crédit 3000",d:"Appels + SMS",p:3000},{n:"Crédit 5000",d:"Appels + SMS",p:5000},{n:"Crédit 7000",d:"Appels + SMS",p:7000},{n:"Crédit 10000",d:"Appels + SMS",p:10000},{n:"Crédit 12500",d:"Appels + SMS",p:12500},{n:"Crédit 20000",d:"Appels + SMS",p:20000},{n:"Crédit 30000",d:"Appels + SMS",p:30000}],
@@ -130,6 +130,13 @@ let offers={
 {n:"Pack 3000F",d:"250 min + 200 SMS + 2.5 Go • 15 jours",p:3000},
 {n:"Pack 5000F",d:"500 min + 500 SMS + 5 Go • 30 jours",p:5000},
 {n:"Pack 10000F",d:"750 min + 350 SMS + 10 Go • 30 jours",p:10000}],
+"Orange-Appel":[
+{n:"Appel 300F",d:"30 min Orange + 50 SMS • 2 jours",p:300},
+{n:"Appel 500F",d:"100 min Orange + 100 SMS • 3 jours",p:500},
+{n:"Appel 1000F",d:"250 min tous réseaux + 100 SMS • 7 jours",p:1000},
+{n:"Appel 2000F",d:"600 min tous réseaux • 15 jours",p:2000},
+{n:"Appel 5000F",d:"1200 min tous réseaux • 30 jours",p:5000},
+{n:"Appel 10000F",d:"Illimité Orange + 2000 min autres • 30 jours",p:10000}],
 "MTN-Credit":[
 {n:"Crédit 500",d:"Appels + SMS",p:500},{n:"Crédit 1000",d:"Appels + SMS",p:1000},{n:"Crédit 1500",d:"Appels + SMS",p:1500},{n:"Crédit 2000",d:"Appels + SMS",p:2000},{n:"Crédit 2500",d:"Appels + SMS",p:2500},{n:"Crédit 5000",d:"Appels + SMS",p:5000},{n:"Crédit 7500",d:"Appels + SMS",p:7500},{n:"Crédit 10000",d:"Appels + SMS",p:10000}],
 "MTN-Data":[
@@ -140,6 +147,12 @@ let offers={
 {n:"Pack 1000F",d:"100 min + 100 SMS + 1 Go • 7 jours",p:1000},
 {n:"Pack 2500F",d:"250 min + 250 SMS + 2.5 Go • 30 jours",p:2500},
 {n:"Pack 5000F",d:"500 min + 500 SMS + 6.5 Go • 30 jours",p:5000}],
+"MTN-Appel":[
+{n:"Appel 300F",d:"30 min MTN + 50 SMS • 2 jours",p:300},
+{n:"Appel 500F",d:"90 min MTN + 100 SMS • 3 jours",p:500},
+{n:"Appel 1000F",d:"200 min tous réseaux + 100 SMS • 7 jours",p:1000},
+{n:"Appel 2500F",d:"500 min tous réseaux • 15 jours",p:2500},
+{n:"Appel 5000F",d:"1000 min tous réseaux • 30 jours",p:5000}],
 "Moov-Credit":[
 {n:"Crédit 500",d:"Appels + SMS",p:500},{n:"Crédit 1000",d:"Appels + SMS",p:1000},{n:"Crédit 1500",d:"Appels + SMS",p:1500},{n:"Crédit 2000",d:"Appels + SMS",p:2000},{n:"Crédit 2500",d:"Appels + SMS",p:2500},{n:"Crédit 5000",d:"Appels + SMS",p:5000},{n:"Crédit 7500",d:"Appels + SMS",p:7500},{n:"Crédit 10000",d:"Appels + SMS",p:10000}],
 "Moov-Data":[
@@ -148,7 +161,13 @@ let offers={
 {n:"Folie Hebdo 700F",d:"2 Go + 60 min • 7 jours",p:700},
 {n:"Folie Hebdo 1500F",d:"6 Go • 7 jours",p:1500},
 {n:"Pack 2500F",d:"2.5 Go • 10 jours",p:2500},
-{n:"Pack 5000F",d:"7.2 Go • 30 jours",p:5000}]
+{n:"Pack 5000F",d:"7.2 Go • 30 jours",p:5000}],
+"Moov-Appel":[
+{n:"Appel 300F",d:"30 min Moov + 50 SMS • 2 jours",p:300},
+{n:"Appel 500F",d:"100 min Moov + 100 SMS • 3 jours",p:500},
+{n:"Appel 1000F",d:"220 min tous réseaux • 7 jours",p:1000},
+{n:"Appel 2000F",d:"500 min tous réseaux • 15 jours",p:2000},
+{n:"Appel 5000F",d:"1100 min tous réseaux • 30 jours",p:5000}]
 };
 function show(id){
   ['home','recharge','transfert','history','success'].forEach(x=>document.getElementById(x).classList.add('hidden'));
@@ -168,6 +187,7 @@ function setType(t){
   document.getElementById('tabCredit').classList.toggle('sel',t==='Credit');
   document.getElementById('tabData').classList.toggle('sel',t==='Data');
   document.getElementById('tabPack').classList.toggle('sel',t==='Pack');
+  document.getElementById('tabAppel').classList.toggle('sel',t==='Appel');
   offre=""; price=0; renderOffers(); updatePayBtn();
 }
 function renderOffers(){
