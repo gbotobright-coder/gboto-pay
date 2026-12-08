@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gboto Pay</title>
+<style>
+body{font-family:Arial;background:#f2f2f2;margin:0}
+.top{background:#111;color:#fff;padding:20px;text-align:center}
+.top h1{margin:0}
+.top h1 span{color:#FF6A00}
+.card{background:#fff;border-radius:15px;padding:20px;max-width:420px;margin:15px auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{padding:20px;border-radius:12px;text-align:center;cursor:pointer;border:1px solid #eee}
+.btn{width:100%;padding:15px;border:0;border-radius:12px;background:#FF6A00;color:#fff;font-weight:bold;cursor:pointer;margin-top:10px}
+input,select{width:100%;padding:14px;border-radius:10px;border:1px solid #ddd;box-sizing:border-box;margin-top:8px}
+.hidden{display:none}
+.small{color:#666;font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="top"><h1>Gboto <span>Pay</span> 🇨🇮</h1><p>Envoie, Recharge, Paie. En 10 secondes.</p></div>
+<div class="card" id="home">
+<div class="grid">
+<div class="opt" style="background:#FFF3E8" onclick="show('recharge')">📱<br><b>Recharge</b><br><small>Orange, MTN, Moov</small></div>
+<div class="opt" onclick="show('transfert')">💸<br><b>Transfert</b><br><small>OM ↔ Wave</small></div>
+<div class="opt" onclick="show('history')">🧾<br><b>Historique</b><br><small>Transactions</small></div>
+<div class="opt" onclick="alert('Factures - Bientot !')">💡<br><b>Factures</b><br><small>BIENTOT</small></div>
+</div><p class="small">Gboto Pay v2 - By Gboto Bright</p>
+</div>
+
+<div class="card hidden" id="recharge">
+<h3>Recharge</h3>
+<button class="btn" style="background:#fff;color:#000;border:2px solid #eee" onclick="selectNet(this,'Orange')">🟠 <b>Orange</b></button>
+<button class="btn" style="background:#fff;color:#000;border:2px solid #eee" onclick="selectNet(this,'MTN')">🟡 <b>MTN</b></button>
+<button class="btn" style="background:#fff;color:#000;border:2px solid #eee" onclick="selectNet(this,'Moov')">🔵 <b>Moov</b></button>
+<div id="offres" class="hidden">
+<button class="btn" style="background:#fff;color:#000;border:2px solid #eee" onclick="selectOffre(this,'Credit 500',500)">Credit 500 FCFA</button>
+<button class="btn" style="background:#fff;color:#000;border:2px solid #eee" onclick="selectOffre(this,'Credit 1000',1000)">Credit 1000 FCFA</button>
+<button class="btn" style="background:#fff;color:#000;border:2px solid #eee" onclick="selectOffre(this,'Credit 2000',2000)">Credit 2000 FCFA</button>
+</div>
+<input id="phone" type="tel" placeholder="Entrez le numero: 07...">
+<button class="btn" style="background:#1DC4F2" onclick="pay()">Payer avec Wave</button>
+<button class="btn" style="background:#eee;color:#000" onclick="show('home')">← Retour</button>
+  </div>
+  <div class="card hidden" id="transfert">
+<h3>💸 Transfert d'argent</h3>
+<button class="btn" style="background:#fff;color:#000;border:2px solid #eee" onclick="selectTrans(this,'Orange Money vers Wave')">🟠 Orange Money vers 🔵 Wave</button>
+<button class="btn" style="background:#fff;color:#000;border:2px solid #eee" onclick="selectTrans(this,'Wave vers Orange Money')">🔵 Wave vers 🟠 Orange Money</button>
+<button class="btn" style="background:#fff;color:#000;border:2px solid #eee" onclick="selectTrans(this,'MTN MoMo vers Wave')">🟡 MTN MoMo vers 🔵 Wave</button>
+<input id="tPhone" type="tel" placeholder="Numero qui envoie">
+<input id="tPhone2" type="tel" placeholder="Numero qui recoit">
+<input id="tAmount" type="number" placeholder="Montant: ex 5000" oninput="calcFee()">
+<div id="feeBox" style="background:#FFF3E8;padding:12px;border-radius:10px;font-size:14px;margin-top:10px">Choisissez direction et montant pour voir les frais.</div>
+<button class="btn" onclick="doTransfer()">Confirmer le Transfert</button>
+<button class="btn" style="background:#eee;color:#000" onclick="show('home')">← Retour</button>
+<p class="small">Exemple: Tu envoies 5000F Orange Money, tu recois 4900F Wave. Frais: 100F</p>
+</div>
+
+<div class="card hidden" id="history">
+<h3>Historique</h3><div id="histList"><p class="small">Aucune transaction</p></div>
+<button class="btn" style="background:#eee;color:#000" onclick="show('home')">← Retour</button>
+</div>
+
+<div class="card hidden" id="success">
+<h1 style="text-align:center">✅ Reussi !</h1><p id="receipt" style="text-align:center"></p>
+<button class="btn" onclick="show('home')">Nouvelle operation</button>
+</div>
+<script>
+let net="", offre="", price=0, trans="";
+function show(id){ ['home','recharge','transfert','history','success'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); }
+function selectNet(el,n){ document.querySelectorAll('.card#recharge .btn').forEach(b=>b.style.borderColor='#eee'); el.style.borderColor='#FF6A00'; net=n; document.getElementById('offres').classList.remove('hidden'); }
+function selectOffre(el,o,p){ offre=o; price=p; }
+function selectTrans(el,t){ trans=t; calcFee(); }
+function calcFee(){ let a=document.getElementById('tAmount').value; if(!a||!trans){return;} let fee=Math.round(a*0.02); let receive=a-fee; document.getElementById('feeBox').innerHTML='<b>'+trans+'</b><br>Tu envoies: <b>'+a+' FCFA</b><br>Frais (2%): '+fee+' FCFA<br>Le receveur recoit: <b>'+receive+' FCFA</b>'; }
+function addHist(txt){ let h=document.getElementById('histList'); if(h.innerText.includes('Aucune')) h.innerHTML=''; h.innerHTML='<div style="font-size:14px;border-bottom:1px solid #eee;padding:10px 0">✅ '+txt+'<br><small>'+new Date().toLocaleString()+'</small></div>'+h.innerHTML; }
+function pay(){ let ph=document.getElementById('phone').value; if(!net){alert('Choisissez reseau');return;} if(!offre){alert('Choisissez offre');return;} if(ph.length<10){alert('Mettez un bon numero, ex: 0797072972');return;} addHist(net+' - '+offre+' - '+price+' FCFA pour '+ph); document.getElementById('receipt').innerText=net+' - '+offre+' - '+price+' FCFA pour '+ph; show('success'); }
+function doTransfer(){ let a=document.getElementById('tAmount').value; let p1=document.getElementById('tPhone').value; if(!trans){alert('Choisissez direction');return;} if(!a||a<100){alert('Montant minimum 100 FCFA');return;} if(p1.length<10){alert('Bon numero');return;} let fee=Math.round(a*0.02); let rec=a-fee; addHist(trans+' - '+a+' FCFA, Recu: '+rec+' FCFA'); document.getElementById('receipt').innerText=trans+' - '+a+' FCFA envoye, '+rec+' FCFA recu. Frais: '+fee+' FCFA'; show('success'); }
+</script>
+</body>
+</html>
