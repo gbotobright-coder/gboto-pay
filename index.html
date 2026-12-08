@@ -36,7 +36,7 @@
   <input id="suPhone" placeholder="Phone - e.g. 0797072972">
   <input id="suEmail" placeholder="Email">
   <input id="suPass" type="password" placeholder="Password">
-  <button onclick="signUp()">Sign Up</button>
+  <button type="button" onclick="signUp()">Sign Up</button>
   <p>Already have account? <a onclick="show('loginScreen')">Login</a></p>
 </div>
 
@@ -44,7 +44,7 @@
   <h2>Login</h2>
   <input id="liEmail" placeholder="Email">
   <input id="liPass" type="password" placeholder="Password">
-  <button onclick="login()">Login</button>
+  <button type="button" onclick="login()">Login</button>
   <p><a onclick="show('forgotScreen')">Forgot Password?</a></p>
   <p>No account? <a onclick="show('signupScreen')">Sign Up</a></p>
 </div>
@@ -52,7 +52,7 @@
 <div id="forgotScreen" class="card hidden">
   <h2>Forgot Password</h2>
   <input id="fpEmail" placeholder="Your Email">
-  <button onclick="forgotPassword()">Send Reset Email</button>
+  <button type="button" onclick="forgotPassword()">Send Reset Email</button>
   <p><a onclick="show('loginScreen')">Back to Login</a></p>
 </div>
 
@@ -60,28 +60,28 @@
   <div id="profile"></div>
   <h3>1. Choose Network</h3>
   <div class="net">
-    <button id="netOrange" class="active" onclick="setNet('Orange')">Orange</button>
-    <button id="netMTN" onclick="setNet('MTN')">MTN</button>
-    <button id="netMoov" onclick="setNet('Moov')">Moov</button>
+    <button type="button" id="netOrange" class="active" onclick="setNet('Orange')">Orange</button>
+    <button type="button" id="netMTN" onclick="setNet('MTN')">MTN</button>
+    <button type="button" id="netMoov" onclick="setNet('Moov')">Moov</button>
   </div>
   <h3>2. Choose Type</h3>
   <div class="tabs">
-    <button id="tabData" class="active" onclick="setType('Data')">Data</button>
-    <button id="tabCredit" onclick="setType('Credit')">Call Credit</button>
-    <button id="tabAppel" onclick="setType('Appel')">Appel / Sub.</button>
-    <button id="tabDirect" onclick="setType('Direct')">Direct Credit</button>
+    <button type="button" id="tabData" class="active" onclick="setType('Data')">Data</button>
+    <button type="button" id="tabCredit" onclick="setType('Credit')">Call Credit</button>
+    <button type="button" id="tabAppel" onclick="setType('Appel')">Appel / Sub.</button>
+    <button type="button" id="tabDirect" onclick="setType('Direct')">Direct Credit</button>
   </div>
   <h3>3. Choose Price - <span id="selLabel">Orange - Data</span></h3>
   <div id="priceGrid" class="price-grid"></div>
   <input id="receiverPhone" placeholder="Receiver Phone - e.g. 0700000000">
   <p>Selected: <b id="selectedText">None - Tap a price</b></p>
-  <button class="green" onclick="pay()">Pay with WhatsApp - Wave / Orange / MTN</button>
-  <button class="grey" onclick="logout()">Logout</button>
+  <button type="button" class="green" onclick="pay()">Pay with WhatsApp - Wave / Orange / MTN</button>
+  <button type="button" class="grey" onclick="logout()">Logout</button>
 </div>
 
 <a class="wa" href="https://wa.me/225797072972" target="_blank">💬 Support</a>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 const SUPABASE_URL = "https://zilreiiexsxswhmfpcqy.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_1eQrkTZIdEDmac122zRQjQ_qVrUTALM";
@@ -142,7 +142,7 @@ function renderPrices(){
   document.getElementById("selLabel").innerText = currentNet+" - "+currentType;
   const grid=document.getElementById("priceGrid"); grid.innerHTML="";
   PRICES[currentType].forEach(p=>{
-    const b=document.createElement("button"); b.innerText=p.label;
+    const b=document.createElement("button"); b.type="button"; b.innerText=p.label;
     b.onclick=()=>{ selectedAmount=p.amt; selectedLabel=currentNet+" "+currentType+" - "+p.label; document.getElementById("selectedText").innerText=selectedLabel+" = "+p.amt+" FCFA"; document.querySelectorAll("#priceGrid button").forEach(x=>x.classList.remove("selected")); b.classList.add("selected"); };
     grid.appendChild(b);
   });
