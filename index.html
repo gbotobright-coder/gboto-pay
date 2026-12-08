@@ -4,10 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gboto Pay</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FF6B00">
 <style>
   body{font-family:Arial;background:#f5f5f5;margin:0;padding:20px;padding-bottom:80px}
   .card{background:white;padding:20px;border-radius:15px;max-width:450px;margin:10px auto;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
-  h1{text-align:center;color:#FF6B00;margin:5px}
+  h1{text-align:center;margin:5px} h1 .b1{color:#1E3A8A} h1 .b2{color:#FF6B00}
+  .logoGB{text-align:center;font-size:48px;font-weight:900;line-height:1} .logoGB .g{color:#1E3A8A} .logoGB .b{color:#FF6B00} .swoosh{height:6px;background:linear-gradient(90deg,#1E3A8A,#FF6B00);border-radius:10px;margin:5px 60px}
   h2,h3{margin:10px 0}
   input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
   button{width:100%;padding:13px;margin:8px 0;border:none;border-radius:10px;background:#FF6B00;color:white;font-weight:bold;cursor:pointer}
@@ -22,7 +25,9 @@
 </head>
 <body>
 
-<h1>🧡 Gboto Pay</h1>
+<div class="logoGB"><span class="g">G</span><span class="b">B</span></div>
+<div class="swoosh"></div>
+<h1><span class="b1">Gboto</span> <span class="b2">Pay</span></h1>
 <p style="text-align:center">Orange - MTN - Moov | Data - Credit - Appel</p>
 
 <div id="signupScreen" class="card">
@@ -46,7 +51,6 @@
 
 <div id="forgotScreen" class="card hidden">
   <h2>Forgot Password</h2>
-  <p>Enter email you used to register. We will send reset email.</p>
   <input id="fpEmail" placeholder="Your Email">
   <button onclick="forgotPassword()">Send Reset Email</button>
   <p><a onclick="show('loginScreen')">Back to Login</a></p>
@@ -71,11 +75,11 @@
   <div id="priceGrid" class="price-grid"></div>
   <input id="receiverPhone" placeholder="Receiver Phone - e.g. 0700000000">
   <p>Selected: <b id="selectedText">None - Tap a price</b></p>
-  <button onclick="pay()">Pay with Wave / Orange / MTN</button>
+  <button class="green" onclick="pay()">Pay with WhatsApp - Wave / Orange / MTN</button>
   <button class="grey" onclick="logout()">Logout</button>
 </div>
 
-<a class="wa" href="https://wa.me/225797072972" target="_blank">💬 WhatsApp: 0797072972</a>
+<a class="wa" href="https://wa.me/225797072972" target="_blank">💬 Support</a>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -147,12 +151,12 @@ function renderPrices(){
 renderPrices();
 function show(id){ ["signupScreen","loginScreen","forgotScreen","profileScreen"].forEach(s=>document.getElementById(s).classList.add("hidden")); document.getElementById(id).classList.remove("hidden"); }
 async function signUp(){
-  const name=document.getElementById("suName").value; const phone=document.getElementById("suPhone").value; const email=document.getElementById("suEmail").value; const password=document.getElementById("suPass").value;
+  const name=document.getElementById("suName").value.trim(); const phone=document.getElementById("suPhone").value.trim(); const email=document.getElementById("suEmail").value.trim(); const password=document.getElementById("suPass").value;
   if(!name||!phone||!email||!password) return alert("Fill all fields");
-  const {data,error}=await supabaseClient.auth.signUp({email,password});
+  const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name,[STRIPPED]
   if(error) return alert(error.message);
   if(data.user){ await supabaseClient.from("profiles").insert({id:data.user.id,full_name:name,phone:phone,email:email}); }
-  alert("Check your Email for verification code! Then Login."); show("loginScreen");
+  alert("Account created! Welcome "+name+"! Now Login."); show("loginScreen");
 }
 async function login(){
   const email=document.getElementById("liEmail").value; const password=document.getElementById("liPass").value;
@@ -169,16 +173,23 @@ async function showProfile(){
   const {data:profile}=await supabaseClient.from("profiles").select("*").eq("id",user.id).single();
   const {data:orders}=await supabaseClient.from("orders").select("*").eq("user_id",user.id).order("created_at",{ascending:false});
   show("profileScreen");
-  document.getElementById("profile").innerHTML=`<h2>Welcome, ${profile?profile.full_name:"Customer"}</h2><p>📞 ${profile?profile.phone:""}<br>✉️ ${profile?profile.email:""}</p><h4>Your Recharges</h4>${(orders&&orders.length)?orders.map(o=>`<p>${o.amount} FCFA - ${o.status}</p>`).join(""):"<p>No recharges yet</p>"}`;
+  const displayName = profile?.full_name || user.user_metadata?.full_name || user.email;
+  const displayPhone = profile?.phone || user.user_metadata?.phone || "";
+  const displayEmail = profile?.email || user.email;
+  document.getElementById("profile").innerHTML=`<h2>Welcome, ${displayName} 👋</h2><p>📞 ${displayPhone}<br>✉️ ${displayEmail}</p><h4>Your Recharges</h4>${(orders&&orders.length)?orders.map(o=>`<p>${o.amount} FCFA - ${o.status}</p>`).join(""):"<p>No recharges yet</p>"}`;
 }
 async function pay(){
   if(!selectedAmount) return alert("Tap a price first");
   const receiver=document.getElementById("receiverPhone").value; if(!receiver) return alert("Enter receiver phone");
   const {data:{user}}=await supabaseClient.auth.getUser();
   const {data:profile}=await supabaseClient.from("profiles").select("*").eq("id",user.id).single();
-  const res=await fetch(SUPABASE_URL+"/functions/v1/create-payment",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+SUPABASE_ANON_KEY},body:JSON.stringify({amount:selectedAmount,customer_name:profile.full_name,customer_phone:receiver,network:currentNet,type:currentType,plan:selectedLabel})});
-  const result=await res.json();
-  if(result.payment_url){ window.location.href=result.payment_url; } else alert("Payment failed: "+JSON.stringify(result));
+  const custName = profile?.full_name || user.user_metadata?.full_name || "";
+  const custPhone = profile?.phone || user.user_metadata?.phone || "";
+  await supabaseClient.from("orders").insert({user_id:user.id, amount:selectedAmount, status:"pending", receiver_phone:receiver, network:currentNet, type:currentType});
+  const msg = encodeURIComponent(`Hello Gboto Pay! I want to buy:\n\nNetwork: ${currentNet}\nType: ${currentType}\nPlan: ${selectedLabel}\nAmount: ${selectedAmount} FCFA\nReceiver: ${receiver}\nMy Name: ${custName}\nMy Phone: ${custPhone}\n\nI will pay with Wave / Orange Money.`);
+  window.open(`https://wa.me/225797072972?text=${msg}`, "_blank");
+  alert("Order saved! WhatsApp opened - send the message to complete payment.");
+  showProfile();
 }
 async function logout(){ await supabaseClient.auth.signOut(); show("loginScreen"); }
 </script>
