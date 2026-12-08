@@ -22,6 +22,7 @@ body{font-family:Arial,sans-serif;background:#F6F7FB;margin:0;padding-bottom:90p
 .list{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
 .chip{white-space:nowrap;padding:10px 14px;border-radius:999px;border:1.5px solid #eee;background:#fff;cursor:pointer;font-weight:bold}
 .chip.sel{border-color:#FF6A00;background:#FFF3E8;color:#FF6A00}.chip.selBlue{border-color:#4F46E5;background:#EEF2FF;color:#4F46E5}
+.chip.selGreen{border-color:#16A34A;background:#F0FDF4;color:#16A34A}
 .toggle{display:flex;background:#F3F4F6;border-radius:999px;padding:4px;margin:12px 0;flex-wrap:wrap}
 .toggle button{flex:1;border:0;border-radius:999px;padding:10px;font-weight:bold;cursor:pointer;background:transparent;font-size:13px;min-width:70px}
 .toggle button.sel{background:#111;color:#fff}
@@ -53,7 +54,7 @@ input:focus{border-color:#4F46E5}
 <div class="svc" onclick="show('history')"><span>🧾</span><b>Historique</b><br><small>Transactions</small></div>
 <div class="svc" onclick="alert('Factures - Bientot !')"><span>💡</span><b>Factures</b><br><small>BIENTOT</small></div>
 </div>
-<p class="small">Gboto Pay v6 - Liste complète + Appel - By Gboto Bright</p>
+<p class="small">Gboto Pay v7 - Paiement Wave / OM / MoMo / Carte - By Gboto Bright</p>
 </div>
 
 <div class="card hidden" id="recharge">
@@ -70,12 +71,19 @@ input:focus{border-color:#4F46E5}
 <button id="tabPack" onclick="setType('Pack')">🎁 Pack</button>
 <button id="tabAppel" onclick="setType('Appel')">📞 Appel</button>
 </div>
-<p style="font-size:12px;color:#888;margin:0 0 8px">↕ Fais défiler - toute la liste officielle. Le prix vient de la liste, tu ne tapes pas de prix.</p>
+<p style="font-size:12px;color:#888;margin:0 0 8px">↕ Fais défiler - toute la liste officielle. Le prix vient de la liste.</p>
 <div class="offerList" id="offreList"></div>
 </div>
 <input id="phone" type="tel" placeholder="Numéro à recharger : 07..." oninput="updatePayBtn()">
-<p class="hint" id="payHint">⚠️ Choisis réseau + offre + numéro pour débloquer</p>
-<button class="btn btnBlue" id="payBtn" disabled onclick="pay()">Payer avec Wave</button>
+<p style="font-size:13px;font-weight:bold;margin:14px 0 6px">💳 Comment tu veux payer ?</p>
+<div class="list" id="payList">
+<button class="chip" onclick="selectPay(this,'Wave')">🔵 Wave</button>
+<button class="chip" onclick="selectPay(this,'Orange Money')">🟠 Orange Money</button>
+<button class="chip" onclick="selectPay(this,'MTN MoMo')">🟡 MTN MoMo</button>
+<button class="chip" onclick="selectPay(this,'Carte Visa')">💳 Carte Visa</button>
+</div>
+<p class="hint" id="payHint">⚠️ Choisis réseau + offre + numéro + mode de paiement</p>
+<button class="btn btnBlue" id="payBtn" disabled onclick="pay()">Choisir un mode de paiement</button>
 <button class="btn btnGhost" onclick="show('home')">← Retour</button>
 </div>
 
@@ -113,7 +121,7 @@ input:focus{border-color:#4F46E5}
 </div>
 
 <script>
-let net="", offre="", price=0, trans="", type="Credit";
+let net="", offre="", price=0, trans="", type="Credit", payMethod="";
 let prefixes={Orange:["07","08","09"],MTN:["05","06"],Moov:["01","02","03"]};
 let offers={
 "Orange-Credit":[
@@ -199,6 +207,10 @@ function selectOffre(el,o,p){
   document.querySelectorAll('#offreList .offer').forEach(b=>b.classList.remove('sel'));
   el.classList.add('sel'); offre=o; price=p; updatePayBtn();
 }
+function selectPay(el,m){
+  document.querySelectorAll('#payList .chip').forEach(b=>b.classList.remove('selGreen'));
+  el.classList.add('selGreen'); payMethod=m; updatePayBtn();
+}
 function detectNetFromNumber(ph){
   let pre=ph.substring(0,2);
   for(let k in prefixes){ if(prefixes[k].includes(pre)) return k; }
@@ -208,13 +220,15 @@ function updatePayBtn(){
   let ph=document.getElementById('phone').value.replace(/\D/g,'');
   let hint=document.getElementById('payHint');
   let btn=document.getElementById('payBtn');
+  btn.innerText = payMethod ? "Payer avec "+payMethod+" - "+price+" FCFA" : "Choisir un mode de paiement";
   if(!net){ hint.className="hint"; hint.innerText="⚠️ Choisis d'abord le réseau"; btn.disabled=true; return; }
-  if(!offre){ hint.className="hint"; hint.innerText="⚠️ Choisis une offre de la liste - prix fixe: "+net+" "+type; btn.disabled=true; return; }
+  if(!offre){ hint.className="hint"; hint.innerText="⚠️ Choisis une offre de la liste"; btn.disabled=true; return; }
   if(ph.length<10){ hint.className="hint"; hint.innerText="⚠️ Entre un numéro de 10 chiffres"; btn.disabled=true; return; }
   let realNet=detectNetFromNumber(ph);
-  if(realNet && realNet!==net){ hint.className="hint bad"; hint.innerText="❌ Ce numéro "+ph.substring(0,2)+"... est "+realNet+", pas "+net+". Change de réseau ou de numéro."; btn.disabled=true; return; }
+  if(realNet && realNet!==net){ hint.className="hint bad"; hint.innerText="❌ Ce numéro "+ph.substring(0,2)+"... est "+realNet+", pas "+net+"."; btn.disabled=true; return; }
   if(!realNet){ hint.className="hint bad"; hint.innerText="❌ Préfixe inconnu. Orange=07/08/09, MTN=05/06, Moov=01/02/03"; btn.disabled=true; return; }
-  hint.className="hint ok"; hint.innerText="✅ Prêt ! "+net+" - "+offre+" - "+price+" FCFA pour "+ph;
+  if(!payMethod){ hint.className="hint"; hint.innerText="⚠️ Choisis comment payer : Wave / Orange Money / MTN MoMo / Carte"; btn.disabled=true; return; }
+  hint.className="hint ok"; hint.innerText="✅ Prêt ! "+net+" - "+offre+" - "+price+" FCFA - Payé par "+payMethod;
   btn.disabled=false;
 }
 function selectTrans(el,t){
@@ -235,8 +249,8 @@ function addHist(txt){
 function pay(){
   let ph=document.getElementById('phone').value;
   if(document.getElementById('payBtn').disabled) return;
-  addHist(net+' - '+type+' - '+offre+' - '+price+' FCFA pour '+ph);
-  document.getElementById('receipt').innerText=net+' - '+type+' - '+offre+' - '+price+' FCFA pour '+ph;
+  addHist(net+' - '+type+' - '+offre+' - '+price+' FCFA pour '+ph+' - Payé par '+payMethod);
+  document.getElementById('receipt').innerText=net+' - '+type+' - '+offre+' - '+price+' FCFA pour '+ph+'\nPayé par '+payMethod;
   show('success');
 }
 function doTransfer(){
