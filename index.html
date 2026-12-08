@@ -5,77 +5,209 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gboto Pay</title>
 <style>
-body{font-family:Arial;background:#f2f2f2;margin:0}
-.top{background:#111;color:#fff;padding:20px;text-align:center}
-.top h1{margin:0}
-.top h1 span{color:#FF6A00}
-.card{background:#fff;border-radius:15px;padding:20px;max-width:420px;margin:15px auto}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opt{padding:20px;border-radius:12px;text-align:center;cursor:pointer;border:1px solid #eee}
-.btn{width:100%;padding:15px;border:0;border-radius:12px;background:#FF6A00;color:#fff;font-weight:bold;cursor:pointer;margin-top:10px}
-input,select{width:100%;padding:14px;border-radius:10px;border:1px solid #ddd;box-sizing:border-box;margin-top:8px}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#F6F7FB;margin:0;padding-bottom:90px;color:#111}
+.top{background:#fff;padding:18px 18px 10px;position:sticky;top:0;z-index:10}
+.topRow{display:flex;justify-content:space-between;align-items:center}
+.top small{color:#666}
+.top h2{margin:2px 0 0;font-size:22px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#FFE8D6;display:flex;align-items:center;justify-content:center;font-size:20px}
+.wallet{background:linear-gradient(135deg,#4F46E5,#7C3AED,#FF6A00);color:#fff;border-radius:20px;padding:18px;margin:14px 16px}
+.wallet p{margin:0;opacity:.9;font-size:13px}
+.wallet h1{margin:6px 0;font-size:30px}
+.walletRow{display:flex;gap:8px;margin-top:14px}
+.walletRow button{flex:1;border:0;border-radius:10px;padding:10px;font-weight:bold;cursor:pointer}
+.wWhite{background:#fff;color:#4F46E5}
+.wGhost{background:rgba(255,255,255,.25);color:#fff}
+.card{background:#fff;border-radius:18px;padding:16px;margin:14px 16px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.card h3{margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;text-align:center}
+.svc{padding:12px 4px;border-radius:14px;background:#F6F7FB;cursor:pointer}
+.svc span{font-size:24px;display:block}
+.svc b{font-size:12px}
+.svc small{font-size:10px;color:#888}
+.list{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.chip{white-space:nowrap;padding:10px 14px;border-radius:999px;border:1.5px solid #eee;background:#fff;cursor:pointer;font-weight:bold}
+.chip.sel{border-color:#FF6A00;background:#FFF3E8;color:#FF6A00}
+.chip.selBlue{border-color:#4F46E5;background:#EEF2FF;color:#4F46E5}
+.optRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.opt{padding:14px 6px;border-radius:14px;text-align:center;cursor:pointer;border:2px solid #eee;background:#fff;font-weight:bold}
+.opt.sel{border-color:#FF6A00;background:#FFF3E8}
+.opt small{display:block;color:#666;font-weight:normal;margin-top:4px}
+input{width:100%;padding:15px;border-radius:12px;border:1.5px solid #E5E7EB;margin-top:10px;font-size:16px;outline:none}
+input:focus{border-color:#4F46E5}
+.btn{width:100%;padding:15px;border:0;border-radius:13px;background:#FF6A00;color:#fff;font-weight:bold;cursor:pointer;margin-top:12px;font-size:16px}
+.btn:disabled{background:#D1D5DB;color:#888;cursor:not-allowed}
+.btnBlue{background:#1DC4F2}
+.btnGhost{background:#F3F4F6;color:#111}
+.hint{font-size:12px;color:#888;text-align:center;margin-top:8px}
 .hidden{display:none}
 .small{color:#666;font-size:12px;text-align:center}
+.fee{background:#FFF7ED;padding:12px;border-radius:12px;font-size:14px;margin-top:10px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0 14px;border-top:1px solid #eee}
+.bottom div{text-align:center;font-size:11px;color:#888;cursor:pointer;padding:4px 10px}
+.bottom div.active{color:#4F46E5;font-weight:bold}
+.bottom span{font-size:22px;display:block}
 </style>
 </head>
 <body>
-<div class="top"><h1>Gboto <span>Pay</span> 🇨🇮</h1><p>Envoie, Recharge, Paie. En 10 secondes.</p></div>
+
+<div class="top">
+<div class="topRow"><div><small>Bonjour 👋</small><h2>Gboto <span style="color:#FF6A00">Pay</span> 🇨🇮</h2></div><div class="avatar">👤</div></div>
+</div>
+
+<div class="wallet">
+<p>Solde Wallet • Gboto Pay</p>
+<h1>0 FCFA</h1>
+<p>Envoie, Recharge, Paie. En 10 secondes.</p>
+<div class="walletRow">
+<button class="wWhite" onclick="show('recharge')">+ Recharge</button>
+<button class="wGhost" onclick="show('transfert')">⇄ Transfert</button>
+</div>
+</div>
+
+<!-- HOME -->
 <div class="card" id="home">
+<h3>Services</h3>
 <div class="grid">
-<div class="opt" style="background:#FFF3E8" onclick="show('recharge')">📱<br><b>Recharge</b><br><small>Orange, MTN, Moov</small></div>
-<div class="opt" onclick="show('transfert')">💸<br><b>Transfert</b><br><small>OM ↔ Wave</small></div>
-<div class="opt" onclick="show('history')">🧾<br><b>Historique</b><br><small>Transactions</small></div>
-<div class="opt" onclick="alert('Factures - Bientot !')">💡<br><b>Factures</b><br><small>BIENTOT</small></div>
-</div><p class="small">Gboto Pay v2 - By Gboto Bright</p>
+<div class="svc" onclick="show('recharge')"><span>📱</span><b>Recharge</b><br><small>Orange, MTN, Moov</small></div>
+<div class="svc" onclick="show('transfert')"><span>💸</span><b>Transfert</b><br><small>OM ↔ Wave</small></div>
+<div class="svc" onclick="show('history')"><span>🧾</span><b>Historique</b><br><small>Transactions</small></div>
+<div class="svc" onclick="alert('Factures - Bientot !')"><span>💡</span><b>Factures</b><br><small>BIENTOT</small></div>
+</div>
+<h3 style="margin-top:18px">Recharge rapide</h3>
+<div class="list">
+<div class="chip" onclick="quickRecharge('Orange')">🟠 Orange</div>
+<div class="chip" onclick="quickRecharge('MTN')">🟡 MTN</div>
+<div class="chip" onclick="quickRecharge('Moov')">🔵 Moov</div>
+</div>
+<p class="small">Gboto Pay v3 - BillPoint Style - By Gboto Bright</p>
 </div>
 
+<!-- RECHARGE -->
 <div class="card hidden" id="recharge">
-<h3>Recharge</h3>
-<button class="btn" style="background:#fff;color:#000;border:2px solid #eee" onclick="selectNet(this,'Orange')">🟠 <b>Orange</b></button>
-<button class="btn" style="background:#fff;color:#000;border:2px solid #eee" onclick="selectNet(this,'MTN')">🟡 <b>MTN</b></button>
-<button class="btn" style="background:#fff;color:#000;border:2px solid #eee" onclick="selectNet(this,'Moov')">🔵 <b>Moov</b></button>
-<div id="offres" class="hidden">
-<button class="btn" style="background:#fff;color:#000;border:2px solid #eee" onclick="selectOffre(this,'Credit 500',500)">Credit 500 FCFA</button>
-<button class="btn" style="background:#fff;color:#000;border:2px solid #eee" onclick="selectOffre(this,'Credit 1000',1000)">Credit 1000 FCFA</button>
-<button class="btn" style="background:#fff;color:#000;border:2px solid #eee" onclick="selectOffre(this,'Credit 2000',2000)">Credit 2000 FCFA</button>
+<h3>📱 Recharge</h3>
+<p style="font-size:13px;color:#666;margin-top:-8px">Choisis le réseau, l'offre, puis le numéro</p>
+<div class="list" id="netList">
+<button class="chip" onclick="selectNet(this,'Orange')">🟠 Orange</button>
+<button class="chip" onclick="selectNet(this,'MTN')">🟡 MTN</button>
+<button class="chip" onclick="selectNet(this,'Moov')">🔵 Moov</button>
 </div>
-<input id="phone" type="tel" placeholder="Entrez le numero: 07...">
-<button class="btn" style="background:#1DC4F2" onclick="pay()">Payer avec Wave</button>
-<button class="btn" style="background:#eee;color:#000" onclick="show('home')">← Retour</button>
-  </div>
-  <div class="card hidden" id="transfert">
+<div id="offres" class="hidden" style="margin-top:14px">
+<p style="font-size:13px;font-weight:bold;margin:0 0 8px">Choisis une offre</p>
+<div class="optRow">
+<div class="opt" onclick="selectOffre(this,'Credit 500',500)">500<small>FCFA</small></div>
+<div class="opt" onclick="selectOffre(this,'Credit 1000',1000)">1000<small>FCFA</small></div>
+<div class="opt" onclick="selectOffre(this,'Credit 2000',2000)">2000<small>FCFA</small></div>
+</div>
+</div>
+<input id="phone" type="tel" placeholder="Numéro à recharger : 07..." oninput="updatePayBtn()">
+<p class="hint" id="payHint">⚠️ Choisis réseau + offre + numéro pour débloquer le paiement</p>
+<button class="btn btnBlue" id="payBtn" disabled onclick="pay()">Payer avec Wave</button>
+<button class="btn btnGhost" onclick="show('home')">← Retour</button>
+</div>
+
+<!-- TRANSFERT -->
+<div class="card hidden" id="transfert">
 <h3>💸 Transfert d'argent</h3>
-<button class="btn" style="background:#fff;color:#000;border:2px solid #eee" onclick="selectTrans(this,'Orange Money vers Wave')">🟠 Orange Money vers 🔵 Wave</button>
-<button class="btn" style="background:#fff;color:#000;border:2px solid #eee" onclick="selectTrans(this,'Wave vers Orange Money')">🔵 Wave vers 🟠 Orange Money</button>
-<button class="btn" style="background:#fff;color:#000;border:2px solid #eee" onclick="selectTrans(this,'MTN MoMo vers Wave')">🟡 MTN MoMo vers 🔵 Wave</button>
-<input id="tPhone" type="tel" placeholder="Numero qui envoie">
-<input id="tPhone2" type="tel" placeholder="Numero qui recoit">
+<div class="list">
+<button class="chip" onclick="selectTrans(this,'Orange Money vers Wave')">🟠 OM → 🔵 Wave</button>
+<button class="chip" onclick="selectTrans(this,'Wave vers Orange Money')">🔵 Wave → 🟠 OM</button>
+<button class="chip" onclick="selectTrans(this,'MTN MoMo vers Wave')">🟡 MoMo → 🔵 Wave</button>
+</div>
+<input id="tPhone" type="tel" placeholder="Numéro qui envoie">
+<input id="tPhone2" type="tel" placeholder="Numéro qui reçoit">
 <input id="tAmount" type="number" placeholder="Montant: ex 5000" oninput="calcFee()">
-<div id="feeBox" style="background:#FFF3E8;padding:12px;border-radius:10px;font-size:14px;margin-top:10px">Choisissez direction et montant pour voir les frais.</div>
+<div class="fee" id="feeBox">Choisis direction et montant pour voir les frais.</div>
 <button class="btn" onclick="doTransfer()">Confirmer le Transfert</button>
-<button class="btn" style="background:#eee;color:#000" onclick="show('home')">← Retour</button>
-<p class="small">Exemple: Tu envoies 5000F Orange Money, tu recois 4900F Wave. Frais: 100F</p>
+<button class="btn btnGhost" onclick="show('home')">← Retour</button>
+<p class="small">Exemple: Tu envoies 5000F Orange Money, tu reçois 4900F Wave. Frais: 100F</p>
 </div>
 
+<!-- HISTORY -->
 <div class="card hidden" id="history">
-<h3>Historique</h3><div id="histList"><p class="small">Aucune transaction</p></div>
-<button class="btn" style="background:#eee;color:#000" onclick="show('home')">← Retour</button>
+<h3>🧾 Historique</h3><div id="histList"><p class="small">Aucune transaction</p></div>
+<button class="btn btnGhost" onclick="show('home')">← Retour</button>
 </div>
 
+<!-- SUCCESS -->
 <div class="card hidden" id="success">
-<h1 style="text-align:center">✅ Reussi !</h1><p id="receipt" style="text-align:center"></p>
-<button class="btn" onclick="show('home')">Nouvelle operation</button>
+<h1 style="text-align:center">✅ Réussi !</h1><p id="receipt" style="text-align:center"></p>
+<button class="btn" onclick="show('home')">Nouvelle opération</button>
 </div>
+
+<div class="bottom">
+<div id="nav-home" class="active" onclick="show('home')"><span>🏠</span>Accueil</div>
+<div id="nav-recharge" onclick="show('recharge')"><span>📱</span>Recharge</div>
+<div id="nav-transfert" onclick="show('transfert')"><span>💸</span>Transfert</div>
+<div id="nav-history" onclick="show('history')"><span>🧾</span>Historique</div>
+</div>
+
 <script>
 let net="", offre="", price=0, trans="";
-function show(id){ ['home','recharge','transfert','history','success'].forEach(x=>document.getElementById(x).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); }
-function selectNet(el,n){ document.querySelectorAll('.card#recharge .btn').forEach(b=>b.style.borderColor='#eee'); el.style.borderColor='#FF6A00'; net=n; document.getElementById('offres').classList.remove('hidden'); }
-function selectOffre(el,o,p){ offre=o; price=p; }
-function selectTrans(el,t){ trans=t; calcFee(); }
-function calcFee(){ let a=document.getElementById('tAmount').value; if(!a||!trans){return;} let fee=Math.round(a*0.02); let receive=a-fee; document.getElementById('feeBox').innerHTML='<b>'+trans+'</b><br>Tu envoies: <b>'+a+' FCFA</b><br>Frais (2%): '+fee+' FCFA<br>Le receveur recoit: <b>'+receive+' FCFA</b>'; }
-function addHist(txt){ let h=document.getElementById('histList'); if(h.innerText.includes('Aucune')) h.innerHTML=''; h.innerHTML='<div style="font-size:14px;border-bottom:1px solid #eee;padding:10px 0">✅ '+txt+'<br><small>'+new Date().toLocaleString()+'</small></div>'+h.innerHTML; }
-function pay(){ let ph=document.getElementById('phone').value; if(!net){alert('Choisissez reseau');return;} if(!offre){alert('Choisissez offre');return;} if(ph.length<10){alert('Mettez un bon numero, ex: 0797072972');return;} addHist(net+' - '+offre+' - '+price+' FCFA pour '+ph); document.getElementById('receipt').innerText=net+' - '+offre+' - '+price+' FCFA pour '+ph; show('success'); }
-function doTransfer(){ let a=document.getElementById('tAmount').value; let p1=document.getElementById('tPhone').value; if(!trans){alert('Choisissez direction');return;} if(!a||a<100){alert('Montant minimum 100 FCFA');return;} if(p1.length<10){alert('Bon numero');return;} let fee=Math.round(a*0.02); let rec=a-fee; addHist(trans+' - '+a+' FCFA, Recu: '+rec+' FCFA'); document.getElementById('receipt').innerText=trans+' - '+a+' FCFA envoye, '+rec+' FCFA recu. Frais: '+fee+' FCFA'; show('success'); }
+function show(id){
+  ['home','recharge','transfert','history','success'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('.bottom div').forEach(d=>d.classList.remove('active'));
+  let n=document.getElementById('nav-'+id); if(n) n.classList.add('active');
+  window.scrollTo(0,0); updatePayBtn();
+}
+function quickRecharge(n){
+  show('recharge');
+  let btns=document.querySelectorAll('#netList .chip');
+  btns.forEach(b=>{ if(b.textContent.includes(n)) selectNet(b,n); });
+}
+function selectNet(el,n){
+  document.querySelectorAll('#netList .chip').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel'); net=n;
+  document.getElementById('offres').classList.remove('hidden');
+  updatePayBtn();
+}
+function selectOffre(el,o,p){
+  document.querySelectorAll('#offres .opt').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel'); offre=o; price=p; updatePayBtn();
+}
+function updatePayBtn(){
+  let ph=document.getElementById('phone').value.replace(/\D/g,'');
+  let ok = net && offre && ph.length>=10;
+  let btn=document.getElementById('payBtn');
+  btn.disabled = !ok;
+  document.getElementById('payHint').innerText = ok ? '✅ Prêt ! Appuie sur Payer avec Wave' : '⚠️ Choisis réseau + offre + numéro (10 chiffres) pour débloquer';
+  document.getElementById('payHint').style.color = ok ? '#16A34A' : '#888';
+}
+function selectTrans(el,t){
+  document.querySelectorAll('#transfert .chip').forEach(b=>b.classList.remove('selBlue'));
+  el.classList.add('selBlue'); trans=t; calcFee();
+}
+function calcFee(){
+  let a=document.getElementById('tAmount').value;
+  if(!a||!trans){return;}
+  let fee=Math.round(a*0.02); let receive=a-fee;
+  document.getElementById('feeBox').innerHTML='<b>'+trans+'</b><br>Tu envoies: <b>'+a+' FCFA</b><br>Frais (2%): '+fee+' FCFA<br>Le receveur reçoit: <b>'+receive+' FCFA</b>';
+}
+function addHist(txt){
+  let h=document.getElementById('histList');
+  if(h.innerText.includes('Aucune')) h.innerHTML='';
+  h.innerHTML='<div style="font-size:14px;border-bottom:1px solid #eee;padding:10px 0">✅ '+txt+'<br><small>'+new Date().toLocaleString()+'</small></div>'+h.innerHTML;
+}
+function pay(){
+  let ph=document.getElementById('phone').value;
+  if(!net||!offre||ph.replace(/\D/g,'').length<10){return;}
+  addHist(net+' - '+offre+' - '+price+' FCFA pour '+ph);
+  document.getElementById('receipt').innerText=net+' - '+offre+' - '+price+' FCFA pour '+ph;
+  show('success');
+}
+function doTransfer(){
+  let a=document.getElementById('tAmount').value;
+  let p1=document.getElementById('tPhone').value;
+  if(!trans){alert('Choisis direction');return;}
+  if(!a||a<100){alert('Montant minimum 100 FCFA');return;}
+  if(p1.length<10){alert('Bon numéro');return;}
+  let fee=Math.round(a*0.02); let rec=a-fee;
+  addHist(trans+' - '+a+' FCFA, Reçu: '+rec+' FCFA');
+  document.getElementById('receipt').innerText=trans+' - '+a+' FCFA envoyé, '+rec+' FCFA reçu. Frais: '+fee+' FCFA';
+  show('success');
+}
 </script>
 </body>
 </html>
