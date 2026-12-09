@@ -1,10 +1,15 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Gboto Pay</title>
-<style>body{font-family:Arial;background:#f0f2f5;text-align:center;padding:20px}.box{background:white;padding:20px;border-radius:15px}input{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:1px solid #ddd}button{width:100%;padding:13px;background:#1877f2;color:white;border:none;border-radius:10px;font-weight:bold}.link{color:#1877f2;display:block;margin-top:12px;cursor:pointer}.hidden{display:none}</style></head>
+<style>body{font-family:Arial;background:#f0f2f5;text-align:center;padding:20px}.box{background:white;padding:20px;border-radius:15px}input{width:100%;padding:12px;margin:7px 0;border-radius:8px;border:1px solid #ddd;box-sizing:border-box}button{width:100%;padding:13px;background:#1877f2;color:white;border:none;border-radius:10px;font-weight:bold;cursor:pointer}.link{color:#1877f2;display:block;margin-top:12px;cursor:pointer}.hidden{display:none}.bal{font-size:32px;font-weight:bold}.svc{background:#f0f2f5;padding:14px;border-radius:10px;margin:8px 0;text-align:left}</style></head>
 <body><h1>G💰BOTO PAY</h1><p id="msg"></p>
-<div class="box" id="signupBox"><h2>Create Account</h2><input placeholder="Full Name"><input placeholder="Email"><input placeholder="Password" type="password"><button onclick="alert('Sign Up Clicked!')">Sign Up</button><span class="link" onclick="showLogin()">Already have account? Login</span></div>
-<div class="box hidden" id="loginBox"><h2>Welcome Back</h2><input placeholder="Email"><input placeholder="Password" type="password"><button onclick="alert('Login Clicked!')">Login</button><span class="link" onclick="showSignup()">No account? Sign Up</span></div>
+<div class="box" id="signupBox"><h2>Create Account</h2><input id="suName" placeholder="Full Name"><input id="suEmail" placeholder="Email"><input id="suPass" type="password" placeholder="Password"><button onclick="doSignup()">Sign Up</button><span class="link" onclick="showLogin()">Already have account? Login</span></div>
+<div class="box hidden" id="loginBox"><h2>Welcome Back</h2><input id="liEmail" placeholder="Email"><input id="liPass" type="password" placeholder="Password"><button onclick="doLogin()">Login</button><span class="link" onclick="showSignup()">No account? Sign Up</span></div>
+<div class="box hidden" id="dashBox"><h2>Welcome, <span id="uName"></span></h2><p>Balance</p><div class="bal">0 FCFA</div><div class="svc">📱 Orange Money</div><div class="svc">📱 MTN MoMo</div><div class="svc">📱 Moov Money</div><div class="svc">📶 Airtime / Data</div><button onclick="doLogout()" style="background:#ff4444;margin-top:10px">Logout</button></div>
 <script>
-function showLogin(){document.getElementById('signupBox').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');}
-function showSignup(){document.getElementById('loginBox').classList.add('hidden');document.getElementById('signupBox').classList.remove('hidden');}
+function showLogin(){signupBox.classList.add('hidden');loginBox.classList.remove('hidden');dashBox.classList.add('hidden');}
+function showSignup(){loginBox.classList.add('hidden');signupBox.classList.remove('hidden');dashBox.classList.add('hidden');}
+function showDash(n){signupBox.classList.add('hidden');loginBox.classList.add('hidden');dashBox.classList.remove('hidden');uName.textContent=n;msg.textContent='';}
+function doSignup(){var n=suName.value,e=suEmail.value,p=suPass.value;if(!n||!e||!p){msg.textContent='Fill all fields';return}localStorage.setItem('gboto_'+e,JSON.stringify({name:n,pass:p}));msg.textContent='Account created! Now Login';showLogin();}
+function doLogin(){var e=liEmail.value,p=liPass.value;var u=JSON.parse(localStorage.getItem('gboto_'+e)||'null');if(!u||u.pass!==p){msg.textContent='Wrong email or password';return}showDash(u.name);}
+function doLogout(){showSignup();}
 </script></body></html>
