@@ -1,54 +1,230 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gboto Pay</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>Gboto Pay 🇨🇮 - V3.1</title>
 <style>
-*{box-sizing:border-box} body{font-family:Arial;background:#f0f2f5;margin:0;padding:0}
-.top{background:#1877f2;color:white;padding:15px;text-align:center}
-.logo{font-size:28px;font-weight:900} .logo span{color:#FFD700}
-.box{background:white;margin:12px;border-radius:15px;padding:18px}
-input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
-button{width:100%;padding:13px;background:#1877f2;color:white;border:none;border-radius:10px;font-size:16px;font-weight:bold;margin-top:8px}
-button.green{background:#00a651} button.orange{background:#ff7900} button.dark{background:#222}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{background:#f8f9ff;border:1px solid #e0e0ff;padding:15px;border-radius:12px;text-align:center;font-weight:bold;cursor:pointer}
-.link{color:#1877f2;text-align:center;display:block;margin-top:12px;cursor:pointer}
-#msg{color:red;text-align:center} #debug{color:orange;font-size:12px;text-align:center}
-.hidden{display:none} .bal{font-size:32px;color:#1877f2;font-weight:900}
-.price{border-bottom:1px solid #eee;padding:10px 0;display:flex;justify-content:space-between}
-.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;border-top:1px solid #ddd;padding:8px}
-.nav div{flex:1;text-align:center;cursor:pointer;font-size:13px}
-.pad{padding-bottom:70px}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f5f5f5;padding-bottom:20px}
+.header{background:#111;color:#fff;text-align:center;padding:20px 10px;position:sticky;top:0;z-index:10}
+.header h1{margin:0;font-size:26px}
+.header h1 span{color:#ff7a00}
+.header p{margin:5px 0 0;font-size:13px;color:#ccc}
+.version{font-size:11px;color:#ff7a00;background:#222;padding:3px 8px;border-radius:20px;display:inline-block;margin-top:6px}
+.card{background:#fff;margin:12px;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{border:2px solid #eee;border-radius:14px;padding:18px 8px;text-align:center;cursor:pointer;background:#fff}
+.btn:active{transform:scale(.97)}
+.btn.active{border-color:#ff7a00;background:#fff4e8}
+.btn b{display:block;font-size:16px;margin-top:4px}
+.btn small{color:#666;font-size:12px}
+input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:12px;font-size:15px}
+.pay{width:100%;padding:15px;border:0;border-radius:12px;background:#009ee3;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+.confirm{width:100%;padding:15px;border:0;border-radius:12px;background:#ff7a00;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+.back{width:100%;padding:12px;border:0;border-radius:12px;background:#eee;margin-top:10px;cursor:pointer}
+.fee{background:#fff8ec;padding:12px;border-radius:12px;font-size:14px;margin:10px 0;line-height:1.6}
+.success{text-align:center;padding:20px}
+.success h2{color:#0a9d4e;font-size:24px}
+.hidden{display:none}
+.loading{text-align:center;padding:40px 20px}
+.spinner{width:50px;height:50px;border:5px solid #eee;border-top:5px solid #ff7a00;border-radius:50%;margin:0 auto 15px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hist-item{padding:10px;border-bottom:1px solid #eee;font-size:14px;line-height:1.5}
+.hist-item b{color:#111}
+.footer{text-align:center;font-size:12px;color:#888;padding:12px}
+.badge{background:#e6ffe6;color:#0a9d4e;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:bold}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">G<span>💰</span>BOTO PAY</div><div style="font-size:12px">Send Money • Data • Recharge • Bills - Côte d'Ivoire</div></div>
-<div id="msg"></div><div id="debug">Loading...</div>
-<div id="authBox" class="pad">
-<div class="box" id="signupBox"><h2>Create Account</h2>
-<input id="suName" placeholder="Full Name">
-<input id="suEmail" placeholder="Email" type="email">
-<input id="suPass" placeholder="Password" type="password">
-<button onclick="doSignup()">Sign Up</button>
-<span class="link" onclick="showLogin()">Already have account? Login</span></div>
-<div class="box hidden" id="loginBox"><h2>Welcome Back</h2>
-<input id="liEmail" placeholder="Email" type="email">
-<input id="liPass" placeholder="Password" type="password">
-<button onclick="doLogin()">Login</button>
-<span class="link" onclick="showSignup()">No account? Sign Up</span></div>
+
+<div class="header">
+  <h1>Gboto <span>Pay</span> 🇨🇮</h1>
+  <p>Envoie, Recharge, Paie. En 10 secondes.</p>
+  <div class="version">V3.1 - Nouvelle Version - Tous Problèmes Corrigés</div>
 </div>
-<div id="appBox" class="hidden pad">
-<div class="box"><div>👋 <span id="welcomeText">Welcome</span></div><div>Wallet Balance</div><div class="bal"><span id="bal">0</span> FCFA</div><div class="grid"><button class="green" onclick="showPage('send')">Send Money</button><button class="orange" onclick="showPage('recharge')">Recharge</button></div></div>
-<div id="page-home" class="box"><h2>All Services</h2><div class="grid">
-<div class="card" onclick="showPage('send')">💸 Send Money<small>To any number</small></div>
-<div class="card" onclick="showPage('recharge')">📱 Recharge<small>Airtime / Data</small></div>
-<div class="card" onclick="showPage('data')">🌐 Data Bundle<small>MTN Orange Moov</small></div>
-<div class="card" onclick="showPage('card')">💳 Card Subscription<small>Netflix, Canal+</small></div>
-<div class="card" onclick="showPage('appel')">📞 Appel Direct<small>Call credit</small></div>
-<div class="card" onclick="showPage('prices')">💰 Price List<small>All tariffs</small></div>
-</div></div>
-<div id="page-send" class="box hidden"><h2>💸 Send Money</h2><input placeholder="Receiver Phone e.g 0700000000"><input placeholder="Amount FCFA" type="number"><select><option>MTN MoMo</option><option>Orange Money</option><option>Moov Money</option><option>Gboto Pay</option></select><button onclick="fakePay('Send Money')">Send Now</button></div>
-<div id="page-recharge" class="box hidden"><h2>📱 Recharge Airtime</h2><input placeholder="Phone Number"><select><option>MTN</option><option>Orange</option><option>Moov</option></select><select><option>500 FCFA</option><option>1000 FCFA</option><option>2000 FCFA</option><option>5000 FCFA</option><option>10000 FCFA</option></select><button class="green" onclick="fakePay('Recharge')">Recharge Now</button></div>
+
+<!-- ACCUEIL -->
+<div id="home" class="card">
+  <div class="grid">
+    <div class="btn" onclick="show('recharge')">📱<b>Recharge</b><small>Orange, MTN, Moov</small></div>
+    <div class="btn" onclick="show('transfert')">💸<b>Transfert</b><small>Wave, OM, MoMo</small></div>
+    <div class="btn" onclick="show('factures')">📺<b>Factures</b><small>Canal+, CIE</small></div>
+    <div class="btn" onclick="show('historique')">🧾<b>Historique</b><small>Mes transactions</small></div>
+  </div>
+  <div class="fee">💰 <b>Solde Démo:</b> 10,000 FCFA<br><small>Mode Démo - Aucun vrai argent - Aucun vrai numéro</small></div>
+  <p style="font-size:12px;color:#888;text-align:center">Gboto Pay V3.1 - Par Gboto Bright - Abidjan</p>
+</div>
+
+<!-- RECHARGE -->
+<div id="recharge" class="card hidden">
+  <h3>📱 Recharge - Tous Réseaux</h3>
+  <label>Réseau</label>
+  <select id="reseau">
+    <option value="Orange">🟠 Orange Côte d'Ivoire</option>
+    <option value="MTN">🟡 MTN Côte d'Ivoire</option>
+    <option value="Moov">🔵 Moov Côte d'Ivoire</option>
+  </select>
+  <label>Choisissez l'offre</label>
+  <select id="offre">
+    <option value="Crédit 500 - 500 FCFA">Crédit 500 FCFA</option>
+    <option value="Crédit 1000 - 1000 FCFA">Crédit 1000 FCFA</option>
+    <option value="Crédit 2000 - 2000 FCFA">Crédit 2000 FCFA</option>
+    <option value="Pass Internet 1Go - 1000 FCFA">Pass Internet 1Go - 1000 FCFA</option>
+    <option value="Pass Internet 3Go - 2500 FCFA">Pass Internet 3Go - 2500 FCFA</option>
+    <option value="Pass Internet 5Go - 5000 FCFA">Pass Internet 5Go - 5000 FCFA</option>
+  </select>
+  <label>Numéro à recharger</label>
+  <input id="numRecharge" placeholder="Ex: 07XXXXXXXX" type="tel" maxlength="10">
+  <label>Payer avec</label>
+  <select id="payRecharge">
+    <option value="Wave">Wave</option>
+    <option value="Orange Money">Orange Money</option>
+    <option value="MTN MoMo">MTN MoMo</option>
+  </select>
+  <button class="pay" onclick="payerRecharge()">Payer Maintenant</button>
+  <button class="back" onclick="show('home')">← Retour à l'accueil</button>
+</div>
+
+<!-- TRANSFERT -->
+<div id="transfert" class="card hidden">
+  <h3>💸 Transfert d'argent</h3>
+  <label>Direction</label>
+  <select id="direction" onchange="calcFrais()">
+    <option value="Wave -> Orange Money">Wave → Orange Money</option>
+    <option value="Orange Money -> Wave">Orange Money → Wave</option>
+    <option value="Wave -> MTN MoMo">Wave → MTN MoMo</option>
+    <option value="MTN MoMo -> Wave">MTN MoMo → Wave</option>
+  </select>
+  <label>Numéro qui envoie</label>
+  <input id="numEnvoi" placeholder="Ex: 07XXXXXXXX" type="tel" maxlength="10">
+  <label>Numéro qui reçoit</label>
+  <input id="numRecoit" placeholder="Ex: 07XXXXXXXX" type="tel" maxlength="10">
+  <label>Montant</label>
+  <input id="montant" placeholder="Ex: 5000" type="number" oninput="calcFrais()">
+  <div class="fee" id="feeBox">Entrez le montant pour voir les frais (2%)</div>
+  <button class="confirm" onclick="payerTransfert()">Confirmer le Transfert</button>
+  <button class="back" onclick="show('home')">← Retour à l'accueil</button>
+</div>
+
+<!-- FACTURES -->
+<div id="factures" class="card hidden">
+  <h3>📺 Factures - Canal+</h3>
+  <label>Choisissez votre bouquet</label>
+  <select id="canal">
+    <option value="Access - 5000 FCFA">Canal+ Access - 5000 FCFA</option>
+    <option value="Evasion - 10000 FCFA">Canal+ Evasion - 10000 FCFA</option>
+    <option value="Essentiel - 15000 FCFA">Canal+ Essentiel - 15000 FCFA</option>
+    <option value="Tout Canal+ - 25000 FCFA">Canal+ Tout Canal - 25000 FCFA</option>
+  </select>
+  <label>Numéro décodeur / Carte</label>
+  <input id="decoder" placeholder="Ex: 200XXXXXXX" type="tel">
+  <button class="pay" onclick="payerCanal()">Payer Canal+</button>
+  <button class="back" onclick="show('home')">← Retour à l'accueil</button>
+</div>
+
+<!-- HISTORIQUE -->
+<div id="historique" class="card hidden">
+  <h3>🧾 Historique</h3>
+  <div id="listeHist">Aucune transaction pour le moment.</div>
+  <button class="back" onclick="show('home')">← Retour à l'accueil</button>
+</div>
+
+<!-- LOADING - FIXED NO WHITE SCREEN -->
+<div id="loading" class="card hidden">
+  <div class="loading">
+    <div class="spinner"></div>
+    <b>Traitement en cours...</b><br>
+    <small>Patientez 2 secondes, ne fermez pas l'application</small>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div id="success" class="card hidden">
+  <div class="success">
+    <h2>✅ Réussi !</h2>
+    <p id="successText" style="font-size:15px;line-height:1.6"></p>
+    <span class="badge">Transaction Enregistrée</span><br><br>
+    <button class="confirm" onclick="show('home')">Nouvelle opération</button>
+    <button class="back" onclick="show('historique')">Voir Historique</button>
+  </div>
+</div>
+
+<div class="footer">Gboto Pay V3.1 - Envoie, Recharge, Paie. En 10 secondes. 🇨🇮</div>
+
+<script>
+let hist = [];
+function show(id){
+  ['home','recharge','transfert','factures','historique','loading','success'].forEach(x=>{
+    document.getElementById(x).classList.add('hidden');
+  });
+  document.getElementById(id).classList.remove('hidden');
+  if(id==='historique') renderHist();
+  window.scrollTo(0,0);
+}
+function maskNum(n){
+  if(!n || n.length<4) return n;
+  return n.substring(0,4) + '****' + n.substring(n.length-2);
+}
+function calcFrais(){
+  let m = parseInt(document.getElementById('montant').value||0);
+  let dir = document.getElementById('direction').value;
+  if(m>0){
+    let frais = Math.round(m*0.02);
+    let recu = m - frais;
+    document.getElementById('feeBox').innerHTML = `<b>${dir}</b><br>Tu envoies: <b>${m} FCFA</b><br>Frais Gboto Pay (2%): <b>${frais} FCFA</b><br>Le receveur reçoit: <b>${recu} FCFA</b>`;
+  } else {
+    document.getElementById('feeBox').innerHTML = 'Entrez le montant pour voir les frais (2%)';
+  }
+}
+function doLoading(cb){
+  show('loading');
+  setTimeout(cb, 2000);
+}
+function payerRecharge(){
+  let r = document.getElementById('reseau').value;
+  let o = document.getElementById('offre').value;
+  let n = document.getElementById('numRecharge').value;
+  let pay = document.getElementById('payRecharge').value;
+  if(!n || n.length<10){ alert('Entrez un numéro valide - 10 chiffres'); return; }
+  doLoading(()=>{
+    let txt = `${r} - ${o} pour ${maskNum(n)} - Payé avec ${pay}`;
+    hist.unshift(txt + ' | ' + new Date().toLocaleString());
+    document.getElementById('successText').innerText = txt;
+    show('success');
+  });
+}
+function payerTransfert(){
+  let dir = document.getElementById('direction').value;
+  let m = parseInt(document.getElementById('montant').value||0);
+  let e = document.getElementById('numEnvoi').value;
+  let r = document.getElementById('numRecoit').value;
+  if(!e || e.length<10 || !r || r.length<10 || m<=0){ alert('Remplissez tous les champs correctement - 10 chiffres pour les numéros'); return; }
+  let frais = Math.round(m*0.02);
+  let recu = m - frais;
+  doLoading(()=>{
+    let txt = `${dir} - ${m} FCFA envoyé, ${recu} FCFA reçu. Frais: ${frais} FCFA. De ${maskNum(e)} vers ${maskNum(r)}`;
+    hist.unshift(txt + ' | ' + new Date().toLocaleString());
+    document.getElementById('successText').innerText = txt;
+    show('success');
+  });
+}
+function payerCanal(){
+  let c = document.getElementById('canal').value;
+  let d = document.getElementById('decoder').value;
+  if(!d || d.length<5){ alert('Entrez numéro décodeur valide'); return; }
+  doLoading(()=>{
+    let txt = `Canal+ ${c} pour décodeur ${maskNum(d)}`;
+    hist.unshift(txt + ' | ' + new Date().toLocaleString());
+    document.getElementById('successText').innerText = txt;
+    show('success');
+  });
+}
+function renderHist(){
+  let el = document.getElementById('listeHist');
+  if(hist.length===0) el.innerHTML='Aucune transaction pour le moment.';
+  else el.innerHTML = hist.map(h=>`<div class="hist-item">✅ ${h}</div>`).join('');
+}
+</script>
+</body>
+</html>
