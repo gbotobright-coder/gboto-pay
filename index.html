@@ -11,9 +11,9 @@ body{background:#f8f9ff;padding-bottom:85px}
 .auth{max-width:420px;margin:0 auto;padding:20px;min-height:100vh;background:#fff}
 .logo{text-align:center;padding:20px 0 10px}.logo b{font-size:42px;color:#0a9e4a}.logo b i{color:#0a7a42;font-style:normal}.logo p{color:#777;font-size:13px;margin-top:6px}
 .logoIcon{width:85px;height:85px;background:#0a9e4a;border-radius:22px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:52px;font-weight:900;position:relative}
-.logoIcon span{font-size:22px;position:absolute;top:6px;right:10px}
+.logoIcon span{font-size:28px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff}
 .topIcon{width:34px;height:34px;background:#fff;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:#0a9e4a;font-size:20px;font-weight:900;position:relative}
-.topIcon span{font-size:9px;position:absolute;top:1px;right:2px}
+.topIcon span{font-size:11px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff}
 .tabs{display:flex;background:#eee;border-radius:25px;padding:4px;margin:20px 0}.tabs span{flex:1;text-align:center;padding:12px;border-radius:20px;font-weight:900;cursor:pointer}.tabs span.active{background:#0a9e4a;color:#fff}
 input{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #ddd;font-size:16px;text-align:center}
 input.left{text-align:left}
@@ -54,7 +54,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 4px;bord
 .successBox{background:#fff;width:90%;max-width:380px;border-radius:20px;padding:26px;text-align:center;margin:auto}
 </style></head><body>
 <div id="authScreen" class="auth">
-<div class="logo"><div class="logoIcon">G<span>👑</span></div><b>Gboto<i>Pay</i></b><p>Recharge, Data, Appel &amp; Direct - 🇨🇮 Cote d'Ivoire<br>Rapide - Securise - Moins cher</p></div>
+<div class="logo"><div class="logoIcon">G<span>♛</span></div><b>Gboto<i>Pay</i></b><p>Recharge, Data, Appel &amp; Direct - 🇨🇮 Cote d'Ivoire<br>Rapide - Securise - Moins cher</p></div>
 <div class="tabs"><span class="active" id="tabLogin" onclick="switchTab('login')">Connexion</span><span id="tabReg" onclick="switchTab('reg')">Inscription</span></div>
 <div id="loginForm">
 <small>Numero de Telephone</small><input id="loginPhone" class="left" placeholder="+225 07 08 12 34 56">
@@ -73,7 +73,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 4px;bord
 </div>
 </div>
 <div id="otpScreen" class="auth" style="display:none">
-<div class="logo"><div class="logoIcon">G<span>👑</span></div><b>Gboto<i>Pay</i></b><p>Verification</p></div>
+<div class="logo"><div class="logoIcon">G<span>♛</span></div><b>Gboto<i>Pay</i></b><p>Verification</p></div>
 <h2 style="text-align:center">Code de Verification</h2>
 <p style="text-align:center;color:#777;margin:10px 0">Nous avons envoye un code SMS au <b id="otpPhoneShow"></b><br>Entre le code a 6 chiffres</p>
 <div class="otpbox"><input id="o1" maxlength="1" inputmode="numeric" oninput="autoNext(this,'o2')" onkeydown="goBack(event,'o1',null)"><input id="o2" maxlength="1" inputmode="numeric" oninput="autoNext(this,'o3')" onkeydown="goBack(event,'o2','o1')"><input id="o3" maxlength="1" inputmode="numeric" oninput="autoNext(this,'o4')" onkeydown="goBack(event,'o3','o2')"><input id="o4" maxlength="1" inputmode="numeric" oninput="autoNext(this,'o5')" onkeydown="goBack(event,'o4','o3')"><input id="o5" maxlength="1" inputmode="numeric" oninput="autoNext(this,'o6')" onkeydown="goBack(event,'o5','o4')"><input id="o6" maxlength="1" inputmode="numeric" oninput="autoNext(this,'')" onkeydown="goBack(event,'o6','o5')"></div>
@@ -83,7 +83,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 4px;bord
 <p id="otpMsg" style="text-align:center;margin-top:10px;font-weight:bold;color:#e65100"></p>
 </div>
 <div id="appScreen" style="display:none">
-<div class="top"><b><span class="topIcon">G<span>👑</span></span>Gboto<i>Pay</i> <small style="font-size:18px">🇨🇮</small></b><button onclick="doLogout()">Deconnexion</button></div>
+<div class="top"><b><span class="topIcon">G<span>♛</span></span>Gboto<i>Pay</i> <small style="font-size:18px">🇨🇮</small></b><button onclick="doLogout()">Deconnexion</button></div>
 <div id="homeView">
 <div class="hello"><span id="greeting">Bonjour</span>, <span id="userName">Bright</span><small id="dateLine"></small></div>
 <div class="wallet"><div><small>Solde Portefeuille</small><br><b id="bal">5 000 F</b><br><small>Wave - Orange Money - MTN MoMo</small></div><button onclick="fund()">+ Recharger</button></div>
