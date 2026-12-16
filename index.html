@@ -1,7 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gboto Pay - Abidjan</title>
+<title>Gboto Pay - Cote d'Ivoire</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a9e4a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gboto Pay">
+<link rel="apple-touch-icon" href="icon.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
 body{background:#f8f9ff;padding-bottom:85px}
@@ -49,7 +56,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 4px;bord
 .successBox{background:#fff;width:90%;max-width:380px;border-radius:20px;padding:26px;text-align:center;margin:auto}
 </style></head><body>
 <div id="authScreen" class="auth">
-<div class="logo"><b>Gboto<i>Pay</i></b><p>Recharge, Data, Appel &amp; Direct - Abidjan<br>Rapide - Securise - Moins cher</p></div>
+<div class="logo"><b>Gboto<i>Pay</i></b><p>Recharge, Data, Appel &amp; Direct - 🇨🇮 Cote d'Ivoire<br>Rapide - Securise - Moins cher</p></div>
 <div class="tabs"><span class="active" id="tabLogin" onclick="switchTab('login')">Connexion</span><span id="tabReg" onclick="switchTab('reg')">Inscription</span></div>
 <div id="loginForm">
 <small>Numero de Telephone</small><input id="loginPhone" class="left" placeholder="+225 07 08 12 34 56">
@@ -78,7 +85,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 4px;bord
 <p id="otpMsg" style="text-align:center;margin-top:10px;font-weight:bold;color:#e65100"></p>
 </div>
 <div id="appScreen" style="display:none">
-<div class="top"><b>Gboto<i>Pay</i> <small style="font-size:12px">ABIDJAN</small></b><button onclick="doLogout()">Deconnexion</button></div>
+<div class="top"><b>Gboto<i>Pay</i> <small style="font-size:18px">🇨🇮</small></b><button onclick="doLogout()">Deconnexion</button></div>
 <div id="homeView">
 <div class="hello"><span id="greeting">Bonjour</span>, <span id="userName">Bright</span><small id="dateLine"></small></div>
 <div class="wallet"><div><small>Solde Portefeuille</small><br><b id="bal">5 000 F</b><br><small>Wave - Orange Money - MTN MoMo</small></div><button onclick="fund()">+ Recharger</button></div>
@@ -112,7 +119,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 4px;bord
 </div>
 <div id="profileView" style="display:none">
 <div class="hello">Mon Profil</div>
-<div class="profileHead"><div class="avatar" id="profileAvatar">B</div><h2 id="profileName">Bright</h2><p id="profilePhone">0708123456</p><p style="font-size:12px;margin-top:6px">Compte Verifie - Abidjan, Cote d'Ivoire</p></div>
+<div class="profileHead"><div class="avatar" id="profileAvatar">B</div><h2 id="profileName">Bright</h2><p id="profilePhone">0708123456</p><p style="font-size:12px;margin-top:6px">Compte Verifie - 🇨🇮 Cote d'Ivoire</p></div>
 <div class="prow"><span>Solde Portefeuille</span><b id="profileBal">5 000 F</b></div>
 <div class="prow"><span>Nombre de Transactions</span><b id="profileCount">0</b></div>
 <div class="prow"><span>Membre Depuis</span><b>Dec 2026</b></div>
@@ -169,7 +176,7 @@ function saveBal(){try{localStorage.setItem('gboto_bal',String(bal));}catch(e){}
 var users = loadUsers();
 loadBal();
 function getGreeting(){var h=new Date().getHours();if(h>=5 && h<12){return 'Bonjour ☀️';}if(h>=12 && h<18){return 'Bon après-midi 🌤️';}return 'Bonsoir 🌙';}
-function updateGreeting(){document.getElementById('greeting').innerText=getGreeting();var d=new Date();var days=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];var months=['Janvier','Fevrier','Mars','Avril','Mai','Juin','Juillet','Aout','Septembre','Octobre','Novembre','Decembre'];document.getElementById('dateLine').innerText=days[d.getDay()]+' '+d.getDate()+' '+months[d.getMonth()]+' - Abidjan';}
+function updateGreeting(){document.getElementById('greeting').innerText=getGreeting();var d=new Date();var days=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];var months=['Janvier','Fevrier','Mars','Avril','Mai','Juin','Juillet','Aout','Septembre','Octobre','Novembre','Decembre'];document.getElementById('dateLine').innerText=days[d.getDay()]+' '+d.getDate()+' '+months[d.getMonth()]+' - 🇨🇮 Cote d\'Ivoire';}
 var DATA = {};
 DATA['Orange'] = [{n:'100 Mo - 1J',p:200},{n:'500 Mo - 7J',p:700},{n:'1 Go - 30J',p:1200},{n:'2.5 Go - 30J',p:2300}];
 DATA['MTN'] = [{n:'100 Mo - 1J',p:200},{n:'1 Go - 30J',p:1100},{n:'2.5 Go - 30J',p:2100}];
