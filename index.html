@@ -13,7 +13,7 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
 body{background:#f8f9ff;padding-bottom:85px}
 .auth{max-width:420px;margin:0 auto;padding:20px;min-height:100vh;background:#fff}
-.logo{text-align:center;padding:30px 0 10px}.logo b{font-size:42px;color:#0a9e4a}.logo b i{color:#0a7a42;font-style:normal}.logo p{color:#777;font-size:13px;margin-top:6px}
+.logo{text-align:center;padding:20px 0 10px}.logo img{width:85px;height:85px;border-radius:22px;margin:0 auto 8px;display:block}.logo b{font-size:42px;color:#0a9e4a}.logo b i{color:#0a7a42;font-style:normal}.logo p{color:#777;font-size:13px;margin-top:6px}
 .tabs{display:flex;background:#eee;border-radius:25px;padding:4px;margin:20px 0}.tabs span{flex:1;text-align:center;padding:12px;border-radius:20px;font-weight:900;cursor:pointer}.tabs span.active{background:#0a9e4a;color:#fff}
 input{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #ddd;font-size:16px;text-align:center}
 input.left{text-align:left}
@@ -24,8 +24,8 @@ input.left{text-align:left}
 .otpbox{display:flex;gap:8px;justify-content:center;margin:16px 0}.otpbox input{width:50px;height:55px;font-size:24px;font-weight:900}
 .profileHead{text-align:center;padding:20px;background:#0a9e4a;color:#fff;border-radius:16px;margin:0 16px}.profileHead .avatar{width:80px;height:80px;background:#fff;color:#0a9e4a;border-radius:50%;font-size:40px;line-height:80px;margin:0 auto 10px}
 .prow{display:flex;justify-content:space-between;background:#fff;margin:10px 16px;padding:14px;border-radius:12px}
-.top{background:#0a9e4a;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center}
-.top b{font-size:24px}.top b i{color:#b7ffce;font-style:normal}
+.top{background:#0a9e4a;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:24px;display:flex;align-items:center;gap:8px}.top b i{color:#b7ffce;font-style:normal}.top b img{width:34px;height:34px;border-radius:9px}
 .top button{background:#fff;color:#0a9e4a;border:0;padding:8px 12px;border-radius:20px;font-weight:900;font-size:12px}
 .hello{padding:16px;font-size:26px;font-weight:900}.hello small{display:block;font-size:13px;color:#777;font-weight:400;margin-top:4px}
 .wallet{background:#0a7a42;color:#fff;margin:0 16px;border-radius:16px;padding:18px;display:flex;justify-content:space-between;align-items:center}
@@ -56,7 +56,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 4px;bord
 .successBox{background:#fff;width:90%;max-width:380px;border-radius:20px;padding:26px;text-align:center;margin:auto}
 </style></head><body>
 <div id="authScreen" class="auth">
-<div class="logo"><b>Gboto<i>Pay</i></b><p>Recharge, Data, Appel &amp; Direct - 🇨🇮 Cote d'Ivoire<br>Rapide - Securise - Moins cher</p></div>
+<div class="logo"><img src="icon.png"><b>Gboto<i>Pay</i></b><p>Recharge, Data, Appel &amp; Direct - 🇨🇮 Cote d'Ivoire<br>Rapide - Securise - Moins cher</p></div>
 <div class="tabs"><span class="active" id="tabLogin" onclick="switchTab('login')">Connexion</span><span id="tabReg" onclick="switchTab('reg')">Inscription</span></div>
 <div id="loginForm">
 <small>Numero de Telephone</small><input id="loginPhone" class="left" placeholder="+225 07 08 12 34 56">
@@ -75,7 +75,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 4px;bord
 </div>
 </div>
 <div id="otpScreen" class="auth" style="display:none">
-<div class="logo"><b>Gboto<i>Pay</i></b><p>Verification</p></div>
+<div class="logo"><img src="icon.png"><b>Gboto<i>Pay</i></b><p>Verification</p></div>
 <h2 style="text-align:center">Code de Verification</h2>
 <p style="text-align:center;color:#777;margin:10px 0">Nous avons envoye un code SMS au <b id="otpPhoneShow"></b><br>Entre le code a 6 chiffres</p>
 <div class="otpbox"><input id="o1" maxlength="1" inputmode="numeric" oninput="autoNext(this,'o2')" onkeydown="goBack(event,'o1',null)"><input id="o2" maxlength="1" inputmode="numeric" oninput="autoNext(this,'o3')" onkeydown="goBack(event,'o2','o1')"><input id="o3" maxlength="1" inputmode="numeric" oninput="autoNext(this,'o4')" onkeydown="goBack(event,'o3','o2')"><input id="o4" maxlength="1" inputmode="numeric" oninput="autoNext(this,'o5')" onkeydown="goBack(event,'o4','o3')"><input id="o5" maxlength="1" inputmode="numeric" oninput="autoNext(this,'o6')" onkeydown="goBack(event,'o5','o4')"><input id="o6" maxlength="1" inputmode="numeric" oninput="autoNext(this,'')" onkeydown="goBack(event,'o6','o5')"></div>
@@ -85,7 +85,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 4px;bord
 <p id="otpMsg" style="text-align:center;margin-top:10px;font-weight:bold;color:#e65100"></p>
 </div>
 <div id="appScreen" style="display:none">
-<div class="top"><b>Gboto<i>Pay</i> <small style="font-size:18px">🇨🇮</small></b><button onclick="doLogout()">Deconnexion</button></div>
+<div class="top"><b><img src="icon.png">Gboto<i>Pay</i> <small style="font-size:18px">🇨🇮</small></b><button onclick="doLogout()">Deconnexion</button></div>
 <div id="homeView">
 <div class="hello"><span id="greeting">Bonjour</span>, <span id="userName">Bright</span><small id="dateLine"></small></div>
 <div class="wallet"><div><small>Solde Portefeuille</small><br><b id="bal">5 000 F</b><br><small>Wave - Orange Money - MTN MoMo</small></div><button onclick="fund()">+ Recharger</button></div>
@@ -218,4 +218,6 @@ function payAppel(){doPay('phoneA','amtA','msgA','Appel');}
 function payDirect(){doPay('phoneX','amtX','msgX','Direct');}
 document.getElementById('bal').innerText=bal.toLocaleString()+' F';
 updateGreeting();
-</script></body></html>
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
+</body></html>
