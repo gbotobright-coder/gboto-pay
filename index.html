@@ -31,11 +31,21 @@ input.left{text-align:left}
 .nets{display:flex;gap:8px}.nets span{flex:1;text-align:center;padding:12px;border:1px solid #ddd;border-radius:10px;font-weight:900}.nets span.active{border-color:#0a9e4a;background:#eafff1;color:#0a7a42}
 .plan{display:flex;justify-content:space-between;border:2px solid #eee;padding:13px;border-radius:12px;margin:6px 0}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{background:#eee;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:bold}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #eee;font-weight:bold;text-align:center;font-size:13px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #eee;font-weight:bold;text-align:center;font-size:13px;z-index:10}
 .nav span{cursor:pointer}.nav span.active{color:#0a9e4a}
 table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 4px;border-bottom:1px solid #eee}td:last-child{text-align:right;font-weight:900}
 .section{display:none}.section.show{display:block}
 .soon-box{background:#fff3e0;border:1px dashed #ff9800;padding:16px;border-radius:12px;text-align:center;font-weight:bold;color:#e65100}
+/* OPay Confirmation Modal */
+.overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);display:none;z-index:100;align-items:flex-end;justify-content:center}
+.overlay.show{display:flex}
+.confirmBox{background:#fff;width:100%;max-width:420px;border-radius:24px 24px 0 0;padding:22px;padding-bottom:30px}
+.confirmBox .handle{width:50px;height:5px;background:#ddd;border-radius:10px;margin:0 auto 16px}
+.confirmAvatar{width:64px;height:64px;background:#eafff1;color:#0a9e4a;border-radius:50%;font-size:28px;line-height:64px;text-align:center;margin:0 auto 10px;font-weight:900}
+.confirmRow{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.confirmRow b{font-size:15px}
+.pinRow{display:flex;gap:10px;justify-content:center;margin:16px 0}.pinRow input{width:55px;height:58px;font-size:26px;font-weight:900;border:2px solid #ddd;border-radius:12px}
+.successBox{background:#fff;width:90%;max-width:380px;border-radius:20px;padding:26px;text-align:center;margin:auto}
 </style></head><body>
 <div id="authScreen" class="auth">
 <div class="logo"><b>Gboto<i>Pay</i></b><p>Recharge, Data, Appel &amp; Direct - Abidjan<br>Rapide - Securise - Moins cher</p></div>
@@ -112,6 +122,40 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 4px;bord
 </div>
 <div class="nav"><span class="active" id="navHome" onclick="showHome()">🏠<br>Accueil</span><span onclick="showHome()">👛<br>Portefeuille</span><span onclick="showHome()">🕐<br>Historique</span><span id="navProfile" onclick="showProfile()">👤<br>Profil</span></div>
 </div>
+
+<!-- OPAY STYLE CONFIRMATION -->
+<div id="confirmOverlay" class="overlay">
+<div class="confirmBox">
+<div class="handle"></div>
+<h3 style="text-align:center">Confirmer Paiement</h3>
+<div class="confirmAvatar" id="confirmAvatar">B</div>
+<p style="text-align:center;color:#777;font-size:13px">Credit a</p>
+<h2 style="text-align:center" id="confirmName">Bright Kouassi</h2>
+<p style="text-align:center;color:#777" id="confirmPhone">0708123456</p>
+<div class="confirmRow"><span>Type</span><b id="confirmType">Recharge</b></div>
+<div class="confirmRow"><span>Operateur</span><b id="confirmNet">Orange</b></div>
+<div class="confirmRow"><span>Montant</span><b id="confirmAmt">1 100 F</b></div>
+<div class="confirmRow"><span>Frais</span><b>0 F</b></div>
+<div class="confirmRow"><span>Total a payer</span><b style="color:#0a9e4a" id="confirmTotal">1 100 F</b></div>
+<p style="text-align:center;margin-top:14px;font-weight:bold">Entre ton Code PIN</p>
+<div class="pinRow"><input id="p1" type="password" maxlength="1"><input id="p2" type="password" maxlength="1"><input id="p3" type="password" maxlength="1"><input id="p4" type="password" maxlength="1"></div>
+<p id="pinMsg" style="text-align:center;color:#ff3b30;font-weight:bold"></p>
+<button class="btn" onclick="confirmPayment()">Confirmer Paiement</button>
+<button class="btn btnGrey" onclick="closeConfirm()">Annuler</button>
+</div>
+</div>
+
+<!-- SUCCESS -->
+<div id="successOverlay" class="overlay" style="align-items:center">
+<div class="successBox">
+<div style="font-size:60px">✅</div>
+<h2 style="margin:10px 0">Paiement Reussi !</h2>
+<p id="successText">Recharge 1 100F envoyee a 0708123456</p>
+<p style="color:#0a9e4a;font-weight:bold;margin-top:8px">Benefice Gboto Pay: +100F</p>
+<button class="btn" onclick="closeSuccess()">Terminer</button>
+</div>
+</div>
+
 <script>
 var bal = 5000;
 var net = 'Orange';
@@ -119,6 +163,7 @@ var net2 = 'Orange';
 var transCount = 0;
 var currentUser = null;
 var pendingUser = null;
+var pendingPay = null;
 function loadUsers(){try{var s=localStorage.getItem('gboto_users');if(s){return JSON.parse(s);} }catch(e){} return {'0708123456':{name:'Bright',pin:'1234',verified:true}};}
 function saveUsers(){try{localStorage.setItem('gboto_users',JSON.stringify(users));}catch(e){}}
 function loadBal(){try{var s=localStorage.getItem('gboto_bal');if(s){bal=Number(s);} }catch(e){}}
@@ -158,7 +203,10 @@ function setAmtR(a){document.getElementById('amtR').value=a;}
 function makePlans(elId,amtId,list){var h=document.getElementById(elId);h.innerHTML='';for(var i=0;i<list.length;i++){var d=list[i];var div=document.createElement('div');div.className='plan';div.innerHTML='<div><b>'+d.n+'</b></div><b>'+d.p+'F</b>';div.onclick=(function(dd){return function(){document.getElementById(amtId).value=dd.p;}})(d);h.appendChild(div);}}
 function renderAll(){makePlans('plansData','amtD',DATA[net2]);makePlans('plansAppel','amtA',APPEL[net2]);makePlans('plansDirect','amtX',DIRECT[net2]);}
 function fund(){var a=prompt('Montant a recharger ?');if(a){bal=bal+Number(a);saveBal();document.getElementById('bal').innerText=bal.toLocaleString()+' F';updateProfile();}}
-function doPay(phId,amtId,msgId,type){var ph=document.getElementById(phId).value;var amt=document.getElementById(amtId).value;var msg=document.getElementById(msgId);if(ph.length<10||amt==''){msg.innerText='Numero / Montant incorrect';return;}if(bal<Number(amt)){msg.innerText='Solde insuffisant - Recharger';return;}var pin=prompt('PIN pour confirmer '+type+' '+amt+'F vers '+ph);if(!pin){return;}bal=bal-Number(amt);saveBal();transCount=transCount+1;document.getElementById('bal').innerText=bal.toLocaleString()+' F';var hist=document.getElementById('hist');if(hist.innerText.indexOf('Aucune')>=0){hist.innerHTML='';}hist.innerHTML='<div>'+type+' - '+ph+' - <b>'+amt+'F</b></div>'+hist.innerHTML;msg.innerText='Succes ! '+type+' envoye - Benefice +100F';updateProfile();}
+function doPay(phId,amtId,msgId,type){var ph=document.getElementById(phId).value;var amt=document.getElementById(amtId).value;var msg=document.getElementById(msgId);if(ph.length<10||amt==''){msg.innerText='Numero / Montant incorrect';return;}if(bal<Number(amt)){msg.innerText='Solde insuffisant - Recharger';return;}var displayName='Client '+ph.slice(-4);var key=ph.replace(/[^0-9]/g,'').slice(-10);if(users[key]){displayName=users[key].name;}pendingPay={ph:ph,amt:Number(amt),type:type,msgId:msgId};document.getElementById('confirmName').innerText=displayName;document.getElementById('confirmPhone').innerText=ph;document.getElementById('confirmAvatar').innerText=displayName.charAt(0);document.getElementById('confirmType').innerText=type;document.getElementById('confirmNet').innerText=(type=='Recharge'?net:net2);document.getElementById('confirmAmt').innerText=Number(amt).toLocaleString()+' F';document.getElementById('confirmTotal').innerText=Number(amt).toLocaleString()+' F';document.getElementById('p1').value='';document.getElementById('p2').value='';document.getElementById('p3').value='';document.getElementById('p4').value='';document.getElementById('pinMsg').innerText='';document.getElementById('confirmOverlay').className='overlay show';}
+function closeConfirm(){document.getElementById('confirmOverlay').className='overlay';pendingPay=null;}
+function confirmPayment(){var pin=document.getElementById('p1').value+document.getElementById('p2').value+document.getElementById('p3').value+document.getElementById('p4').value;if(!pendingPay){return;}if(!currentUser || pin!=currentUser.pin){document.getElementById('pinMsg').innerText='PIN incorrect - Essaie encore';return;}bal=bal-pendingPay.amt;saveBal();transCount=transCount+1;document.getElementById('bal').innerText=bal.toLocaleString()+' F';var hist=document.getElementById('hist');if(hist.innerText.indexOf('Aucune')>=0){hist.innerHTML='';}hist.innerHTML='<div>'+pendingPay.type+' - '+pendingPay.ph+' - <b>'+pendingPay.amt+'F</b></div>'+hist.innerHTML;document.getElementById('confirmOverlay').className='overlay';document.getElementById('successText').innerText=pendingPay.type+' '+pendingPay.amt.toLocaleString()+'F envoyee a '+pendingPay.ph;document.getElementById('successOverlay').className='overlay show';var m=document.getElementById(pendingPay.msgId);if(m){m.innerText='';}pendingPay=null;updateProfile();}
+function closeSuccess(){document.getElementById('successOverlay').className='overlay';}
 function payRecharge(){doPay('phoneR','amtR','msgR','Recharge');}
 function payData(){doPay('phoneD','amtD','msgD','Data');}
 function payAppel(){doPay('phoneA','amtA','msgA','Appel');}
