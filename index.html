@@ -37,8 +37,6 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 4px;bord
 .section{display:none}.section.show{display:block}
 .soon-box{background:#fff3e0;border:1px dashed #ff9800;padding:16px;border-radius:12px;text-align:center;font-weight:bold;color:#e65100}
 </style></head><body>
-
-<!-- AUTH -->
 <div id="authScreen" class="auth">
 <div class="logo"><b>Gboto<i>Pay</i></b><p>Recharge, Data, Appel &amp; Direct - Abidjan<br>Rapide - Securise - Moins cher</p></div>
 <div class="tabs"><span class="active" id="tabLogin" onclick="switchTab('login')">Connexion</span><span id="tabReg" onclick="switchTab('reg')">Inscription</span></div>
@@ -58,21 +56,16 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 4px;bord
 <p id="regMsg" style="text-align:center;margin-top:10px;font-weight:bold;color:#e65100"></p>
 </div>
 </div>
-
-<!-- OTP VERIFICATION -->
 <div id="otpScreen" class="auth" style="display:none">
 <div class="logo"><b>Gboto<i>Pay</i></b><p>Verification</p></div>
 <h2 style="text-align:center">Code de Verification</h2>
 <p style="text-align:center;color:#777;margin:10px 0">Nous avons envoye un code SMS au <b id="otpPhoneShow"></b><br>Entre le code a 6 chiffres</p>
 <div class="otpbox"><input id="o1" maxlength="1"><input id="o2" maxlength="1"><input id="o3" maxlength="1"><input id="o4" maxlength="1"><input id="o5" maxlength="1"><input id="o6" maxlength="1"></div>
-<div style="background:#fff3e0;padding:10px;border-radius:10px;text-align:center;font-size:13px">POUR TESTER - Code Demo : <b style="font-size:18px">123456</b><br>En vrai, ce code arrive par SMS</div>
+<div style="background:#fff3e0;padding:10px;border-radius:10px;text-align:center;font-size:13px">POUR TESTER - Code Demo : <b style="font-size:18px">123456</b></div>
 <button class="btn" onclick="verifyOtp()">Verifier le Code</button>
 <button class="btn btnGrey" onclick="backToAuth()">Retour</button>
 <p id="otpMsg" style="text-align:center;margin-top:10px;font-weight:bold;color:#e65100"></p>
-<p style="text-align:center;margin-top:10px;color:#0a9e4a;font-weight:bold" onclick="alert('Nouveau code envoye: 123456')">Renvoyer le code</p>
 </div>
-
-<!-- APP -->
 <div id="appScreen" style="display:none">
 <div class="top"><b>Gboto<i>Pay</i> <small style="font-size:12px">ABIDJAN</small></b><button onclick="doLogout()">Deconnexion</button></div>
 <div id="homeView">
@@ -106,8 +99,6 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 4px;bord
 <div id="secSoon" class="section"><div class="card"><div class="soon-box">⏳ <span id="soonText"></span> arrive bientot.</div></div></div>
 <div class="card"><h3 style="padding:0">Historique</h3><div id="hist">Aucune transaction</div></div>
 </div>
-
-<!-- PROFILE VIEW -->
 <div id="profileView" style="display:none">
 <div class="hello">Mon Profil</div>
 <div class="profileHead"><div class="avatar" id="profileAvatar">B</div><h2 id="profileName">Bright</h2><p id="profilePhone">0708123456</p><p style="font-size:12px;margin-top:6px">Compte Verifie - Abidjan, Cote d'Ivoire</p></div>
@@ -119,19 +110,21 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 4px;bord
 <button class="btn btn2" onclick="showHome()">Retour a l'Accueil</button>
 <button class="btn btnRed" onclick="doLogout()">Deconnexion - Quitter le Compte</button></div>
 </div>
-
 <div class="nav"><span class="active" id="navHome" onclick="showHome()">🏠<br>Accueil</span><span onclick="showHome()">👛<br>Portefeuille</span><span onclick="showHome()">🕐<br>Historique</span><span id="navProfile" onclick="showProfile()">👤<br>Profil</span></div>
 </div>
-
 <script>
 var bal = 5000;
 var net = 'Orange';
 var net2 = 'Orange';
-var users = {};
-users['0708123456'] = {name:'Bright', pin:'1234', verified:true};
+var transCount = 0;
 var currentUser = null;
 var pendingUser = null;
-var transCount = 0;
+function loadUsers(){try{var s=localStorage.getItem('gboto_users');if(s){return JSON.parse(s);} }catch(e){} return {'0708123456':{name:'Bright',pin:'1234',verified:true}};}
+function saveUsers(){try{localStorage.setItem('gboto_users',JSON.stringify(users));}catch(e){}}
+function loadBal(){try{var s=localStorage.getItem('gboto_bal');if(s){bal=Number(s);} }catch(e){}}
+function saveBal(){try{localStorage.setItem('gboto_bal',String(bal));}catch(e){}}
+var users = loadUsers();
+loadBal();
 var DATA = {};
 DATA['Orange'] = [{n:'100 Mo - 1J',p:200},{n:'500 Mo - 7J',p:700},{n:'1 Go - 30J',p:1200},{n:'2.5 Go - 30J',p:2300}];
 DATA['MTN'] = [{n:'100 Mo - 1J',p:200},{n:'1 Go - 30J',p:1100},{n:'2.5 Go - 30J',p:2100}];
@@ -146,15 +139,15 @@ DIRECT['MTN'] = [{n:'100 SMS - 7J',p:400},{n:'Pass Direct Mixte 500F',p:600}];
 DIRECT['Moov'] = [{n:'100 SMS - 7J',p:350},{n:'Pass Direct Mixte 500F',p:600}];
 function switchTab(t){document.getElementById('loginForm').style.display = (t=='login'?'block':'none');document.getElementById('regForm').style.display = (t=='reg'?'block':'none');document.getElementById('tabLogin').className = (t=='login'?'active':'');document.getElementById('tabReg').className = (t=='reg'?'active':'');}
 function fillDemo(){document.getElementById('loginPhone').value='0708123456';document.getElementById('loginPin').value='1234';}
-function doRegister(){var name=document.getElementById('regName').value;var ph=document.getElementById('regPhone').value;var pin=document.getElementById('regPin').value;var pin2=document.getElementById('regPin2').value;var msg=document.getElementById('regMsg');if(name==''||ph.length<10){msg.innerText='Nom / Numero incorrect';return;}if(pin.length!=4||pin!=pin2){msg.innerText='PIN 4 chiffres - les 2 PIN doivent etre pareils';return;}var key=ph.replace(/[^0-9]/g,'').slice(-10);pendingUser={key:key,name:name,pin:pin};document.getElementById('authScreen').style.display='none';document.getElementById('otpScreen').style.display='block';document.getElementById('otpPhoneShow').innerText=ph;document.getElementById('otpMsg').innerText='';}
-function verifyOtp(){var code=document.getElementById('o1').value+document.getElementById('o2').value+document.getElementById('o3').value+document.getElementById('o4').value+document.getElementById('o5').value+document.getElementById('o6').value;if(code=='123456'){users[pendingUser.key]={name:pendingUser.name,pin:pendingUser.pin,verified:true};document.getElementById('otpScreen').style.display='none';document.getElementById('authScreen').style.display='block';switchTab('login');document.getElementById('loginPhone').value=pendingUser.key;document.getElementById('loginMsg').innerText='Compte verifie ! Connecte-toi maintenant.';document.getElementById('loginMsg').style.color='#0a9e4a';}else{document.getElementById('otpMsg').innerText='Code incorrect - Essaie 123456';}}
+function doRegister(){var name=document.getElementById('regName').value;var ph=document.getElementById('regPhone').value;var pin=document.getElementById('regPin').value;var pin2=document.getElementById('regPin2').value;var msg=document.getElementById('regMsg');if(name==''||ph.length<10){msg.innerText='Nom / Numero incorrect';return;}if(pin.length!=4||pin!=pin2){msg.innerText='PIN 4 chiffres - les 2 PIN doivent etre pareils';return;}var key=ph.replace(/[^0-9]/g,'').slice(-10);pendingUser={key:key,name:name,pin:pin};document.getElementById('authScreen').style.display='none';document.getElementById('otpScreen').style.display='block';document.getElementById('otpPhoneShow').innerText=ph;}
+function verifyOtp(){var code=document.getElementById('o1').value+document.getElementById('o2').value+document.getElementById('o3').value+document.getElementById('o4').value+document.getElementById('o5').value+document.getElementById('o6').value;if(code=='123456'){users[pendingUser.key]={name:pendingUser.name,pin:pendingUser.pin,verified:true};saveUsers();document.getElementById('otpScreen').style.display='none';document.getElementById('authScreen').style.display='block';switchTab('login');document.getElementById('loginPhone').value=pendingUser.key;document.getElementById('loginMsg').innerText='Compte verifie ! Connecte-toi maintenant.';document.getElementById('loginMsg').style.color='#0a9e4a';}else{document.getElementById('otpMsg').innerText='Code incorrect - Essaie 123456';}}
 function backToAuth(){document.getElementById('otpScreen').style.display='none';document.getElementById('authScreen').style.display='block';}
-function doLogin(){var ph=document.getElementById('loginPhone').value;var pin=document.getElementById('loginPin').value;var msg=document.getElementById('loginMsg');var key=ph.replace(/[^0-9]/g,'').slice(-10);if(users[key] && users[key].pin==pin){currentUser=users[key];currentUser.phone=key;document.getElementById('authScreen').style.display='none';document.getElementById('appScreen').style.display='block';showHome();document.getElementById('userName').innerText=currentUser.name.split(' ')[0];updateProfile();renderAll();}else{msg.innerText='Numero ou PIN incorrect - Essaie Demo 0708123456 / 1234';}}
-function doLogout(){var ok=confirm('Tu veux vraiment te deconnecter ?');if(!ok){return;}currentUser=null;document.getElementById('appScreen').style.display='none';document.getElementById('authScreen').style.display='block';document.getElementById('loginPin').value='';document.getElementById('loginMsg').innerText='Tu es deconnecte. Connecte-toi a nouveau.';}
+function doLogin(){var ph=document.getElementById('loginPhone').value;var pin=document.getElementById('loginPin').value;var msg=document.getElementById('loginMsg');var key=ph.replace(/[^0-9]/g,'').slice(-10);if(users[key] && users[key].pin==pin){currentUser=users[key];currentUser.phone=key;try{localStorage.setItem('gboto_session',key);}catch(e){}document.getElementById('authScreen').style.display='none';document.getElementById('appScreen').style.display='block';showHome();document.getElementById('userName').innerText=currentUser.name.split(' ')[0];document.getElementById('bal').innerText=bal.toLocaleString()+' F';updateProfile();renderAll();}else{msg.innerText='Numero ou PIN incorrect - Verifie ton numero et PIN. Si tu viens de creer, entre 123456 pour verifier d abord.';}}
+function doLogout(){var ok=confirm('Tu veux vraiment te deconnecter ?');if(!ok){return;}currentUser=null;try{localStorage.removeItem('gboto_session');}catch(e){}document.getElementById('appScreen').style.display='none';document.getElementById('authScreen').style.display='block';document.getElementById('loginPin').value='';document.getElementById('loginMsg').innerText='Tu es deconnecte. Connecte-toi a nouveau.';}
 function showHome(){document.getElementById('homeView').style.display='block';document.getElementById('profileView').style.display='none';document.getElementById('navHome').className='active';document.getElementById('navProfile').className='';}
 function showProfile(){document.getElementById('homeView').style.display='none';document.getElementById('profileView').style.display='block';document.getElementById('navHome').className='';document.getElementById('navProfile').className='active';updateProfile();}
 function updateProfile(){if(!currentUser){return;}document.getElementById('profileName').innerText=currentUser.name;document.getElementById('profilePhone').innerText=currentUser.phone;document.getElementById('profileAvatar').innerText=currentUser.name.charAt(0);document.getElementById('profileBal').innerText=bal.toLocaleString()+' F';document.getElementById('profileCount').innerText=transCount;}
-function editProfile(){var n=prompt('Nouveau Nom :',currentUser.name);if(n){currentUser.name=n;document.getElementById('userName').innerText=n.split(' ')[0];updateProfile();alert('Profil mis a jour !');}}
+function editProfile(){var n=prompt('Nouveau Nom :',currentUser.name);if(n){currentUser.name=n;users[currentUser.phone]={name:n,pin:currentUser.pin,verified:true};saveUsers();document.getElementById('userName').innerText=n.split(' ')[0];updateProfile();alert('Profil mis a jour !');}}
 function hideAll(){var s=document.querySelectorAll('.section');for(var i=0;i<s.length;i++){s[i].className='section';}}
 function openFunc(f){hideAll();if(f=='CIE'||f=='Canal'||f=='Paris'||f=='Transfert'){document.getElementById('secSoon').className='section show';document.getElementById('soonText').innerText=f;return;}document.getElementById('sec'+f).className='section show';renderAll();}
 function setNet(n){net=n;document.getElementById('nOrange').className=(n=='Orange'?'active':'');document.getElementById('nMTN').className=(n=='MTN'?'active':'');document.getElementById('nMoov').className=(n=='Moov'?'active':'');}
@@ -162,10 +155,11 @@ function setNet2(n){net2=n;document.getElementById('nOrange2').className=(n=='Or
 function setAmtR(a){document.getElementById('amtR').value=a;}
 function makePlans(elId,amtId,list){var h=document.getElementById(elId);h.innerHTML='';for(var i=0;i<list.length;i++){var d=list[i];var div=document.createElement('div');div.className='plan';div.innerHTML='<div><b>'+d.n+'</b></div><b>'+d.p+'F</b>';div.onclick=(function(dd){return function(){document.getElementById(amtId).value=dd.p;}})(d);h.appendChild(div);}}
 function renderAll(){makePlans('plansData','amtD',DATA[net2]);makePlans('plansAppel','amtA',APPEL[net2]);makePlans('plansDirect','amtX',DIRECT[net2]);}
-function fund(){var a=prompt('Montant a recharger ?');if(a){bal=bal+Number(a);document.getElementById('bal').innerText=bal.toLocaleString()+' F';updateProfile();}}
-function doPay(phId,amtId,msgId,type){var ph=document.getElementById(phId).value;var amt=document.getElementById(amtId).value;var msg=document.getElementById(msgId);if(ph.length<10||amt==''){msg.innerText='Numero / Montant incorrect';return;}if(bal<Number(amt)){msg.innerText='Solde insuffisant - Recharger';return;}var pin=prompt('PIN pour confirmer '+type+' '+amt+'F vers '+ph);if(!pin){return;}bal=bal-Number(amt);transCount=transCount+1;document.getElementById('bal').innerText=bal.toLocaleString()+' F';var hist=document.getElementById('hist');if(hist.innerText.indexOf('Aucune')>=0){hist.innerHTML='';}hist.innerHTML='<div>'+type+' - '+ph+' - <b>'+amt+'F</b></div>'+hist.innerHTML;msg.innerText='Succes ! '+type+' envoye - Benefice +100F';updateProfile();}
+function fund(){var a=prompt('Montant a recharger ?');if(a){bal=bal+Number(a);saveBal();document.getElementById('bal').innerText=bal.toLocaleString()+' F';updateProfile();}}
+function doPay(phId,amtId,msgId,type){var ph=document.getElementById(phId).value;var amt=document.getElementById(amtId).value;var msg=document.getElementById(msgId);if(ph.length<10||amt==''){msg.innerText='Numero / Montant incorrect';return;}if(bal<Number(amt)){msg.innerText='Solde insuffisant - Recharger';return;}var pin=prompt('PIN pour confirmer '+type+' '+amt+'F vers '+ph);if(!pin){return;}bal=bal-Number(amt);saveBal();transCount=transCount+1;document.getElementById('bal').innerText=bal.toLocaleString()+' F';var hist=document.getElementById('hist');if(hist.innerText.indexOf('Aucune')>=0){hist.innerHTML='';}hist.innerHTML='<div>'+type+' - '+ph+' - <b>'+amt+'F</b></div>'+hist.innerHTML;msg.innerText='Succes ! '+type+' envoye - Benefice +100F';updateProfile();}
 function payRecharge(){doPay('phoneR','amtR','msgR','Recharge');}
 function payData(){doPay('phoneD','amtD','msgD','Data');}
 function payAppel(){doPay('phoneA','amtA','msgA','Appel');}
 function payDirect(){doPay('phoneX','amtX','msgX','Direct');}
+document.getElementById('bal').innerText=bal.toLocaleString()+' F';
 </script></body></html>
