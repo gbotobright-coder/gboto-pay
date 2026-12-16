@@ -20,7 +20,7 @@ input.left{text-align:left}
 .top{background:#0a9e4a;color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center}
 .top b{font-size:24px}.top b i{color:#b7ffce;font-style:normal}
 .top button{background:#fff;color:#0a9e4a;border:0;padding:8px 12px;border-radius:20px;font-weight:900;font-size:12px}
-.hello{padding:16px;font-size:26px;font-weight:900}.hello small{display:block;font-size:13px;color:#777;font-weight:400}
+.hello{padding:16px;font-size:26px;font-weight:900}.hello small{display:block;font-size:13px;color:#777;font-weight:400;margin-top:4px}
 .wallet{background:#0a7a42;color:#fff;margin:0 16px;border-radius:16px;padding:18px;display:flex;justify-content:space-between;align-items:center}
 .wallet b{font-size:32px}.wallet button{background:#fff;color:#0a7a42;border:0;padding:11px 16px;border-radius:20px;font-weight:900}
 .icons{display:flex;gap:8px;padding:12px 16px;overflow-x:auto}
@@ -45,7 +45,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 4px;bord
 <small>Code PIN (4 chiffres)</small><input id="loginPin" type="password" placeholder="...." maxlength="4">
 <button class="btn" onclick="doLogin()">Se Connecter</button>
 <p id="loginMsg" style="text-align:center;margin-top:10px;font-weight:bold;color:#e65100"></p>
-<div style="background:#f0fff4;padding:12px;border-radius:12px;margin-top:16px;font-size:13px"><b>Compte Demo :</b><br>Tel: 0708123456 - PIN: 1234<br><button class="btn btn2" style="margin-top:8px" onclick="fillDemo()">Utiliser Compte Demo</button></div>
+<div style="background:#f0fff4;padding:12px;border-radius:12px;margin-top:16px;font-size:13px"><b>Compte Demo :</b><br>Tel: 0708123456 - PIN: 1234 - Nom: Bright<br><button class="btn btn2" style="margin-top:8px" onclick="fillDemo()">Utiliser Compte Demo</button></div>
 </div>
 <div id="regForm" style="display:none">
 <small>Nom Complet</small><input id="regName" class="left" placeholder="Ex: Bright Kouassi">
@@ -69,7 +69,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 4px;bord
 <div id="appScreen" style="display:none">
 <div class="top"><b>Gboto<i>Pay</i> <small style="font-size:12px">ABIDJAN</small></b><button onclick="doLogout()">Deconnexion</button></div>
 <div id="homeView">
-<div class="hello">Salut, <span id="userName">Bright</span><small>Tape une icone - sa fonction apparait en bas</small></div>
+<div class="hello"><span id="greeting">Bonjour</span>, <span id="userName">Bright</span><small id="dateLine"></small></div>
 <div class="wallet"><div><small>Solde Portefeuille</small><br><b id="bal">5 000 F</b><br><small>Wave - Orange Money - MTN MoMo</small></div><button onclick="fund()">+ Recharger</button></div>
 <div class="icons">
 <div class="icon active" id="icRecharge" onclick="openFunc('Recharge')"><i>📞</i><b>Recharge</b><small>Credit appel</small></div>
@@ -125,6 +125,8 @@ function loadBal(){try{var s=localStorage.getItem('gboto_bal');if(s){bal=Number(
 function saveBal(){try{localStorage.setItem('gboto_bal',String(bal));}catch(e){}}
 var users = loadUsers();
 loadBal();
+function getGreeting(){var h=new Date().getHours();if(h>=5 && h<12){return 'Bonjour ☀️';}if(h>=12 && h<18){return 'Bon après-midi 🌤️';}return 'Bonsoir 🌙';}
+function updateGreeting(){document.getElementById('greeting').innerText=getGreeting();var d=new Date();var days=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];var months=['Janvier','Fevrier','Mars','Avril','Mai','Juin','Juillet','Aout','Septembre','Octobre','Novembre','Decembre'];document.getElementById('dateLine').innerText=days[d.getDay()]+' '+d.getDate()+' '+months[d.getMonth()]+' - Abidjan';}
 var DATA = {};
 DATA['Orange'] = [{n:'100 Mo - 1J',p:200},{n:'500 Mo - 7J',p:700},{n:'1 Go - 30J',p:1200},{n:'2.5 Go - 30J',p:2300}];
 DATA['MTN'] = [{n:'100 Mo - 1J',p:200},{n:'1 Go - 30J',p:1100},{n:'2.5 Go - 30J',p:2100}];
@@ -142,8 +144,8 @@ function fillDemo(){document.getElementById('loginPhone').value='0708123456';doc
 function doRegister(){var name=document.getElementById('regName').value;var ph=document.getElementById('regPhone').value;var pin=document.getElementById('regPin').value;var pin2=document.getElementById('regPin2').value;var msg=document.getElementById('regMsg');if(name==''||ph.length<10){msg.innerText='Nom / Numero incorrect';return;}if(pin.length!=4||pin!=pin2){msg.innerText='PIN 4 chiffres - les 2 PIN doivent etre pareils';return;}var key=ph.replace(/[^0-9]/g,'').slice(-10);pendingUser={key:key,name:name,pin:pin};document.getElementById('authScreen').style.display='none';document.getElementById('otpScreen').style.display='block';document.getElementById('otpPhoneShow').innerText=ph;}
 function verifyOtp(){var code=document.getElementById('o1').value+document.getElementById('o2').value+document.getElementById('o3').value+document.getElementById('o4').value+document.getElementById('o5').value+document.getElementById('o6').value;if(code=='123456'){users[pendingUser.key]={name:pendingUser.name,pin:pendingUser.pin,verified:true};saveUsers();document.getElementById('otpScreen').style.display='none';document.getElementById('authScreen').style.display='block';switchTab('login');document.getElementById('loginPhone').value=pendingUser.key;document.getElementById('loginMsg').innerText='Compte verifie ! Connecte-toi maintenant.';document.getElementById('loginMsg').style.color='#0a9e4a';}else{document.getElementById('otpMsg').innerText='Code incorrect - Essaie 123456';}}
 function backToAuth(){document.getElementById('otpScreen').style.display='none';document.getElementById('authScreen').style.display='block';}
-function doLogin(){var ph=document.getElementById('loginPhone').value;var pin=document.getElementById('loginPin').value;var msg=document.getElementById('loginMsg');var key=ph.replace(/[^0-9]/g,'').slice(-10);if(users[key] && users[key].pin==pin){currentUser=users[key];currentUser.phone=key;try{localStorage.setItem('gboto_session',key);}catch(e){}document.getElementById('authScreen').style.display='none';document.getElementById('appScreen').style.display='block';showHome();document.getElementById('userName').innerText=currentUser.name.split(' ')[0];document.getElementById('bal').innerText=bal.toLocaleString()+' F';updateProfile();renderAll();}else{msg.innerText='Numero ou PIN incorrect - Verifie ton numero et PIN. Si tu viens de creer, entre 123456 pour verifier d abord.';}}
-function doLogout(){var ok=confirm('Tu veux vraiment te deconnecter ?');if(!ok){return;}currentUser=null;try{localStorage.removeItem('gboto_session');}catch(e){}document.getElementById('appScreen').style.display='none';document.getElementById('authScreen').style.display='block';document.getElementById('loginPin').value='';document.getElementById('loginMsg').innerText='Tu es deconnecte. Connecte-toi a nouveau.';}
+function doLogin(){var ph=document.getElementById('loginPhone').value;var pin=document.getElementById('loginPin').value;var msg=document.getElementById('loginMsg');var key=ph.replace(/[^0-9]/g,'').slice(-10);if(users[key] && users[key].pin==pin){currentUser=users[key];currentUser.phone=key;try{localStorage.setItem('gboto_session',key);}catch(e){}document.getElementById('authScreen').style.display='none';document.getElementById('appScreen').style.display='block';showHome();document.getElementById('userName').innerText=currentUser.name.split(' ')[0];updateGreeting();document.getElementById('bal').innerText=bal.toLocaleString()+' F';updateProfile();renderAll();}else{msg.innerText='Numero ou PIN incorrect';}}
+function doLogout(){var ok=confirm('Tu veux vraiment te deconnecter ?');if(!ok){return;}currentUser=null;try{localStorage.removeItem('gboto_session');}catch(e){}document.getElementById('appScreen').style.display='none';document.getElementById('authScreen').style.display='block';document.getElementById('loginPin').value='';document.getElementById('loginMsg').innerText='Tu es deconnecte.';}
 function showHome(){document.getElementById('homeView').style.display='block';document.getElementById('profileView').style.display='none';document.getElementById('navHome').className='active';document.getElementById('navProfile').className='';}
 function showProfile(){document.getElementById('homeView').style.display='none';document.getElementById('profileView').style.display='block';document.getElementById('navHome').className='';document.getElementById('navProfile').className='active';updateProfile();}
 function updateProfile(){if(!currentUser){return;}document.getElementById('profileName').innerText=currentUser.name;document.getElementById('profilePhone').innerText=currentUser.phone;document.getElementById('profileAvatar').innerText=currentUser.name.charAt(0);document.getElementById('profileBal').innerText=bal.toLocaleString()+' F';document.getElementById('profileCount').innerText=transCount;}
@@ -162,4 +164,5 @@ function payData(){doPay('phoneD','amtD','msgD','Data');}
 function payAppel(){doPay('phoneA','amtA','msgA','Appel');}
 function payDirect(){doPay('phoneX','amtX','msgX','Direct');}
 document.getElementById('bal').innerText=bal.toLocaleString()+' F';
+updateGreeting();
 </script></body></html>
