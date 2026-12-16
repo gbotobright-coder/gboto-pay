@@ -1,0 +1,14 @@
+{
+  "name": "Gboto Pay - Cote d'Ivoire",
+  "short_name": "Gboto Pay",
+  "description": "Recharge, Data, Appel & Direct - Cote d'Ivoire",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0a9e4a",
+  "theme_color": "#0a9e4a",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icon.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
