@@ -24,13 +24,14 @@ input.left{text-align:left}
 .top b{font-size:24px}.top b i{color:#b7ffce;font-style:normal}
 .top button{background:#fff;color:#0a9e4a;border:0;padding:8px 12px;border-radius:20px;font-weight:900;font-size:12px}
 .hello{padding:16px;font-size:26px;font-weight:900}.hello small{display:block;font-size:13px;color:#777;font-weight:400;margin-top:4px}
-.wallet{background:#0a7a42;color:#fff;margin:0 16px;border-radius:16px;padding:18px;display:flex;justify-content:space-between;align-items:center}
-.wallet b{font-size:32px}.wallet button{background:#fff;color:#0a7a42;border:0;padding:11px 16px;border-radius:20px;font-weight:900}
-.eyeBtn{background:rgba(255,255,255,.2)!important;color:#fff!important;padding:6px 10px!important;border-radius:50%!important;font-size:20px!important;cursor:pointer;margin-left:8px}
-.balRow{display:flex;align-items:center}
+.wallet{background:#00b14f;color:#fff;margin:0 16px;border-radius:18px;padding:16px 18px}
+.wallet .row1{display:flex;justify-content:space-between;font-size:14px}
+.wallet .row2{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.wallet b{font-size:28px;white-space:nowrap}
+.wallet button{background:#fff;color:#00a651;border:0;padding:11px 18px;border-radius:25px;font-weight:900;white-space:nowrap}
 .icons{display:flex;gap:8px;padding:12px 16px;overflow-x:auto}
 .icon{flex:1;min-width:78px;text-align:center;background:#fff;border:2px solid #eee;border-radius:14px;padding:12px 4px;cursor:pointer}
-.icon.active{border-color:#0a9e4a;background:#eafff1}.icon i{font-size:30px;display:block;margin-bottom:6px;font-style:normal}.icon b{font-size:11px;display:block}.icon small{font-size:10px;color:#888;display:block}
+.icon i{font-size:30px;display:block;margin-bottom:6px;font-style:normal}.icon b{font-size:11px;display:block}.icon small{font-size:10px;color:#888;display:block}
 .icon.soon{opacity:.5}.icon.soon small{color:#ff9800;font-weight:900}
 .card{margin:0 16px 16px;background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 15px rgba(0,0,0,.06)}
 .nets{display:flex;gap:8px}.nets span{flex:1;text-align:center;padding:12px;border:1px solid #ddd;border-radius:10px;font-weight:900}.nets span.active{border-color:#0a9e4a;background:#eafff1;color:#0a7a42}
@@ -66,7 +67,10 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 4px;bord
 <div class="top"><b>Gboto<i>Pay</i> 🇨🇮</b><button onclick="doLogout()">Deconnexion</button></div>
 <div id="homeView">
 <div class="hello"><span id="greeting">Bonjour</span>, <span id="userName">Bright</span><small id="dateLine"></small></div>
-<div class="wallet"><div><small>Solde Portefeuille</small><br><div class="balRow"><b id="bal">0 F</b><span class="eyeBtn" onclick="toggleEye()">👁️</span></div><br><small>Wave - Orange Money - MTN MoMo</small></div><button onclick="fund()">+ Recharger</button></div>
+<div class="wallet">
+<div class="row1"><span>🛡️ Solde Disponible <span onclick="toggleEye()">👁️</span></span><span onclick="openHistory()">Historique &gt;</span></div>
+<div class="row2"><b><span id="bal">0 F</span> &gt;</b><button onclick="fund()">+ Recharger</button></div>
+</div>
 <div class="icons"><div class="icon" onclick="openFunc('Recharge')"><i>📞</i><b>Recharge</b><small>Credit appel</small></div><div class="icon" onclick="openFunc('Data')"><i>📶</i><b>Data</b><small>Internet</small></div><div class="icon" onclick="openFunc('Appel')"><i>📲</i><b>Appel</b><small>Pass Appel</small></div><div class="icon" onclick="openFunc('Direct')"><i>📩</i><b>Direct</b><small>SMS + Mixte</small></div></div>
 <div class="icons"><div class="icon soon" onclick="openFunc('CIE')"><i>💡</i><b>CIE</b><small>BIENTOT</small></div><div class="icon soon" onclick="openFunc('Canal')"><i>📺</i><b>Canal+</b><small>BIENTOT</small></div><div class="icon soon" onclick="openFunc('Paris')"><i>⚽</i><b>Paris</b><small>BIENTOT</small></div><div class="icon soon" onclick="openFunc('Transfert')"><i>↔️</i><b>Transfert</b><small>BIENTOT</small></div></div>
 <div id="secRecharge" class="section"><div class="card"><h2>📞 Recharge</h2><div class="nets"><span class="active" id="nOrange" onclick="setNet('Orange')">Orange</span><span id="nMTN" onclick="setNet('MTN')">MTN</span><span id="nMoov" onclick="setNet('Moov')">Moov</span></div><small>Numero</small><input id="phoneR" class="left" placeholder="+225 07 08 12 34 56"><table><tr><td>Recharge 500F</td><td>600 F</td></tr><tr><td>Recharge 1000F</td><td>1100 F</td></tr><tr><td>Recharge 2000F</td><td>2100 F</td></tr></table><small>Montant (FCFA)</small><input id="amtR" type="number"><div class="chips"><span onclick="setAmtR(600)">500 - 600F</span><span onclick="setAmtR(1100)">1000 - 1100F</span></div><button class="btn" onclick="payRecharge()">Payer Recharge</button><p id="msgR" style="text-align:center;margin-top:10px;font-weight:bold"></p></div></div>
