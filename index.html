@@ -124,7 +124,20 @@ function setNet2(n){net2=n;selectedPlan='';['Orange','MTN','Moov'].forEach(funct
 function setAmtR(a){document.getElementById('amtR').value=a;}
 function makePlans(id,amt,list){var h=document.getElementById(id);h.innerHTML='';list.forEach(function(d){var div=document.createElement('div');div.className='plan';div.innerHTML='<b>'+d.n+'</b><b>'+d.p+'F</b>';div.onclick=function(){document.getElementById(amt).value=d.p;selectedPlan=d.n;};h.appendChild(div);});}
 function renderAll(){makePlans('plansData','amtD',DATA[net2]);makePlans('plansAppel','amtA',APPEL[net2]);makePlans('plansDirect','amtX',DIRECT[net2]);}
-async function fund(){var a=prompt('Montant fake a ajouter ? Ex: 10000');if(a){bal+=Number(a);await supa.from('wallets').update({balance:bal}).eq('user_id',currentUser.id);await supa.from('transactions').insert({user_id:currentUser.id,type:'Fund',operator:'Test',target_phone:currentUser.phone,amount:Number(a),profit:0});updateBalDisplay();loadHistory();}}
+async function fund(){
+  var a=prompt('Montant a recharger ? Ex: 1000');
+  if(!a||Number(a)<200){alert('Minimum 200F');return;}
+  try{
+    var res=await fetch(SUPA_URL+'/functions/v1/create-payment',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY},
+      body:JSON.stringify({amount:Number(a),phone:currentUser.phone,description:'Recharge GbotoPay'})
+    });
+    var d=await res.json();
+    if(d.payment_url){location.href=d.payment_url;}
+    else alert('CinetPay: '+JSON.stringify(d));
+  }catch(e){alert('Erreur: '+e.message);}
+}
 async function doPay(phId,amtId,msgId,type){var ph=isCINumber(document.getElementById(phId).value),amt=Number(document.getElementById(amtId).value),msg=document.getElementById(msgId);if(!ph||!amt){msg.innerText='Numero CI ou montant incorrect';return;}if(bal<amt){msg.innerText='Solde insuffisant';return;}pendingPay={ph:ph,amt:amt,type:type,operator:type=='Recharge'?net:net2,plan:selectedPlan};document.getElementById('confirmName').innerText='Client '+ph.slice(-4);document.getElementById('confirmPhone').innerText=ph;document.getElementById('confirmAvatar').innerText=ph.charAt(1);document.getElementById('confirmType').innerText=type+(selectedPlan?' - '+selectedPlan:'');document.getElementById('confirmNet').innerText=pendingPay.operator;document.getElementById('confirmTotal').innerText=amt.toLocaleString()+' F';['p1','p2','p3','p4'].forEach(function(id){document.getElementById(id).value='';});document.getElementById('pinMsg').innerText='';document.getElementById('confirmOverlay').className='overlay show';}
 function closeConfirm(){document.getElementById('confirmOverlay').className='overlay';pendingPay=null;}
 async function confirmPayment(){var pin='';for(var i=1;i<=4;i++)pin+=document.getElementById('p'+i).value;if(!pendingPay)return;if(pin!=currentUser.pin_hash){document.getElementById('pinMsg').innerText='PIN incorrect';return;}var pay=pendingPay;if(pay.type=='Data'){document.getElementById('pinMsg').innerText='Envoi Zendit...';try{var res=await fetch(SUPA_URL+'/functions/v1/zendit-test',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY},body:JSON.stringify({phone:pay.ph,amount:pay.amt,operator:pay.operator,plan:pay.plan,type:pay.type})});var z=await res.json();if(z.status!='ACCEPTED'&&!z.transactionId){document.getElementById('pinMsg').innerText='Zendit refuse: '+JSON.stringify(z);return;}}catch(e){document.getElementById('pinMsg').innerText='Erreur Zendit: '+e.message;return;}}bal-=pay.amt;await supa.from('wallets').update({balance:bal}).eq('user_id',currentUser.id);var ins=await supa.from('transactions').insert({user_id:currentUser.id,type:pay.type,operator:pay.operator,target_phone:pay.ph,amount:pay.amt,profit:100}).select().single();updateBalDisplay();document.getElementById('confirmOverlay').className='overlay';pendingPay=null;await loadHistory();showReceipt(ins.data||{type:pay.type,operator:pay.operator,target_phone:pay.ph,amount:pay.amt,created_at:new Date().toISOString(),id:Date.now()});}
