@@ -28,10 +28,11 @@ input.left{text-align:left}
 .wallet b{font-size:32px}.wallet button{background:#fff;color:#0a7a42;border:0;padding:11px 16px;border-radius:20px;font-weight:900}
 .eyeBtn{background:rgba(255,255,255,.2)!important;color:#fff!important;padding:6px 10px!important;border-radius:50%!important;font-size:20px!important;cursor:pointer;margin-left:8px}
 .balRow{display:flex;align-items:center}
-.icons{display:flex;gap:8px;padding:12px 16px;overflow-x:auto}
-.icon{flex:1;min-width:78px;text-align:center;background:#fff;border:2px solid #eee;border-radius:14px;padding:12px 4px;cursor:pointer}
-.icon.active{border-color:#0a9e4a;background:#eafff1}.icon i{font-size:30px;display:block;margin-bottom:6px;font-style:normal}.icon b{font-size:11px;display:block}.icon small{font-size:10px;color:#888;display:block}
-.icon.soon{opacity:.5}.icon.soon small{color:#ff9800;font-weight:900}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 8px;margin:12px 16px;background:#fff;border-radius:16px;padding:20px 10px}
+.icon{text-align:center;cursor:pointer}
+.icon i{width:52px;height:52px;margin:0 auto 7px;border-radius:50%;background:#e6f7ee;display:flex;align-items:center;justify-content:center;font-size:23px;font-style:normal}
+.icon b{font-size:13px;font-weight:400;display:block}
+.icon small{display:none}
 .card{margin:0 16px 16px;background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 15px rgba(0,0,0,.06)}
 .nets{display:flex;gap:8px}.nets span{flex:1;text-align:center;padding:12px;border:1px solid #ddd;border-radius:10px;font-weight:900}.nets span.active{border-color:#0a9e4a;background:#eafff1;color:#0a7a42}
 .plan{display:flex;justify-content:space-between;border:2px solid #eee;padding:13px;border-radius:12px;margin:6px 0}
@@ -67,8 +68,20 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:8px 4px;bord
 <div id="homeView">
 <div class="hello"><span id="greeting">Bonjour</span>, <span id="userName">Bright</span><small id="dateLine"></small></div>
 <div class="wallet"><div><small>Solde Portefeuille</small><br><div class="balRow"><b id="bal">0 F</b><span class="eyeBtn" onclick="toggleEye()">👁️</span></div><br><small>Wave - Orange Money - MTN MoMo</small></div><button onclick="fund()">+ Recharger</button></div>
-<div class="icons"><div class="icon active" onclick="openFunc('Recharge')"><i>📞</i><b>Recharge</b><small>Credit appel</small></div><div class="icon" onclick="openFunc('Data')"><i>📶</i><b>Data</b><small>Internet</small></div><div class="icon" onclick="openFunc('Appel')"><i>📲</i><b>Appel</b><small>Pass Appel</small></div><div class="icon" onclick="openFunc('Direct')"><i>📩</i><b>Direct</b><small>SMS + Mixte</small></div></div>
-<div class="icons"><div class="icon soon" onclick="openFunc('CIE')"><i>💡</i><b>CIE</b><small>BIENTOT</small></div><div class="icon soon" onclick="openFunc('Canal')"><i>📺</i><b>Canal+</b><small>BIENTOT</small></div><div class="icon soon" onclick="openFunc('Paris')"><i>⚽</i><b>Paris</b><small>BIENTOT</small></div><div class="icon soon" onclick="openFunc('Transfert')"><i>↔️</i><b>Transfert</b><small>BIENTOT</small></div></div>
+<div class="icons">
+<div class="icon" onclick="openFunc('Transfert')"><i>⇄</i><b>Transfert</b></div>
+<div class="icon" onclick="openFunc('Recharge')"><i>📱</i><b>Recharge</b></div>
+<div class="icon" onclick="openFunc('Data')"><i>📶</i><b>Data</b></div>
+<div class="icon" onclick="openFunc('Appel')"><i>📞</i><b>Appel</b></div>
+<div class="icon" onclick="openFunc('Direct')"><i>✉️</i><b>Direct</b></div>
+<div class="icon" onclick="openFunc('CIE')"><i>💡</i><b>CIE</b></div>
+<div class="icon" onclick="openFunc('Canal')"><i>📺</i><b>Canal+</b></div>
+<div class="icon" onclick="openFunc('Paris')"><i>⚽</i><b>Paris</b></div>
+<div class="icon" onclick="fund()"><i>👛</i><b>Solde</b></div>
+<div class="icon" onclick="document.getElementById('hist').scrollIntoView({behavior:'smooth'})"><i>🕐</i><b>Historique</b></div>
+<div class="icon" onclick="openFunc('Support')"><i>🎧</i><b>Support</b></div>
+<div class="icon" onclick="openFunc('Plus')"><i>•••</i><b>Plus</b></div>
+</div>
 <div id="secRecharge" class="section show"><div class="card"><h2>📞 Recharge</h2><div class="nets"><span class="active" id="nOrange" onclick="setNet('Orange')">Orange</span><span id="nMTN" onclick="setNet('MTN')">MTN</span><span id="nMoov" onclick="setNet('Moov')">Moov</span></div><small>Numero</small><input id="phoneR" class="left" placeholder="+225 07 08 12 34 56"><table><tr><td>Recharge 500F</td><td>600 F</td></tr><tr><td>Recharge 1000F</td><td>1100 F</td></tr><tr><td>Recharge 2000F</td><td>2100 F</td></tr></table><small>Montant (FCFA)</small><input id="amtR" type="number"><div class="chips"><span onclick="setAmtR(600)">500 - 600F</span><span onclick="setAmtR(1100)">1000 - 1100F</span></div><button class="btn" onclick="payRecharge()">Payer Recharge</button><p id="msgR" style="text-align:center;margin-top:10px;font-weight:bold"></p></div></div>
 <div id="secData" class="section"><div class="card"><h2>📶 Data - Internet</h2><div class="nets"><span class="active" id="nOrange2" onclick="setNet2('Orange')">Orange</span><span id="nMTN2" onclick="setNet2('MTN')">MTN</span><span id="nMoov2" onclick="setNet2('Moov')">Moov</span></div><small>Numero</small><input id="phoneD" class="left" placeholder="0102030405"><div id="plansData"></div><small>Montant</small><input id="amtD" type="number"><button class="btn" onclick="payData()">Payer Data</button><p id="msgD" style="text-align:center;margin-top:10px;font-weight:bold"></p></div></div>
 <div id="secAppel" class="section"><div class="card"><h2>📲 Appel</h2><small>Numero</small><input id="phoneA" class="left"><div id="plansAppel"></div><small>Montant</small><input id="amtA" type="number"><button class="btn" onclick="payAppel()">Payer Appel</button><p id="msgA"></p></div></div>
@@ -107,7 +120,7 @@ function showHome(){document.getElementById('homeView').style.display='block';do
 function showProfile(){document.getElementById('homeView').style.display='none';document.getElementById('profileView').style.display='block';updateProfile();}
 function updateProfile(){if(!currentUser)return;document.getElementById('profileName').innerText=currentUser.name;document.getElementById('profilePhone').innerText=currentUser.phone;document.getElementById('profileAvatar').innerText=currentUser.name.charAt(0);document.getElementById('profileCount').innerText=transCount;updateBalDisplay();}
 async function editProfile(){var n=prompt('Nouveau Nom',currentUser.name);if(n){await supa.from('users').update({name:n}).eq('id',currentUser.id);currentUser.name=n;updateProfile();}}
-function openFunc(f){document.querySelectorAll('.section').forEach(function(s){s.className='section';});if(['CIE','Canal','Paris','Transfert'].includes(f)){document.getElementById('secSoon').className='section show';document.getElementById('soonText').innerText=f;return;}document.getElementById('sec'+f).className='section show';renderAll();}
+function openFunc(f){document.querySelectorAll('.section').forEach(function(s){s.className='section';});if(['CIE','Canal','Paris','Transfert','Support','Plus'].includes(f)){document.getElementById('secSoon').className='section show';document.getElementById('soonText').innerText=f;return;}document.getElementById('sec'+f).className='section show';renderAll();}
 function setNet(n){net=n;['Orange','MTN','Moov'].forEach(function(x){document.getElementById('n'+x).className=x==n?'active':'';});}
 function setNet2(n){net2=n;selectedPlan='';['Orange','MTN','Moov'].forEach(function(x){document.getElementById('n'+x+'2').className=x==n?'active':'';});renderAll();}
 function setAmtR(a){document.getElementById('amtR').value=a;}
