@@ -1,128 +1,67 @@
-<!DOCTYPE html>
-<html lang="fr" translate="no"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="google" content="notranslate">
-<title>Gboto Pay</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#00b14f">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GbotoPay</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#00b14f"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
-body{background:#f5f6f5;padding-bottom:95px}
-.auth{max-width:420px;margin:auto;padding:20px;min-height:100vh;background:#fff}
-.logo{text-align:center;padding:20px 0}.logo svg{width:85px;height:85px;margin:auto;display:block}.logo b{font-size:42px;color:#00b14f}.logo b i{color:#0a7a42;font-style:normal}
-.tabs{display:flex;background:#eee;border-radius:25px;padding:4px;margin:20px 0}.tabs span{flex:1;text-align:center;padding:12px;border-radius:20px;font-weight:900;cursor:pointer}.tabs span.active{background:#00b14f;color:#fff}
-input{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #ddd;font-size:16px;text-align:center}input.left{text-align:left}
-.pinWrap{position:relative}.eyePin{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px}
-.btn{width:100%;padding:15px;border:0;border-radius:12px;background:#00b14f;color:#fff;font-weight:900;font-size:18px;margin-top:12px}
-.btn2{background:#fff;color:#00b14f;border:2px solid #00b14f}.btnRed{background:#ff3b30}.btnGrey{background:#eee;color:#333}
-.otpbox{display:flex;gap:8px;justify-content:center}.otpbox input{width:50px;height:55px;font-size:24px;font-weight:900}
-.profileHead{text-align:center;padding:20px;background:#00b14f;color:#fff;border-radius:16px;margin:0 16px}.avatar{width:80px;height:80px;background:#fff;color:#00b14f;border-radius:50%;font-size:40px;line-height:80px;margin:auto}
-.prow{display:flex;justify-content:space-between;background:#fff;margin:10px 16px;padding:14px;border-radius:12px}
-.top{background:#fff;padding:12px 16px;display:flex;justify-content:space-between}.top b{font-size:24px}.top b i{color:#00b14f;font-style:normal}.top button{background:#e6f7ee;color:#00a651;border:0;padding:8px 12px;border-radius:20px;font-weight:900}
-.hello{padding:14px 16px 10px;font-size:20px;font-weight:900}.hello small{display:block;font-size:13px;color:#777;font-weight:400}
-.wallet{background:#00b14f;color:#fff;margin:0 16px;border-radius:18px;padding:16px 18px}
-.wallet .row1{display:flex;justify-content:space-between;font-size:14px}
-.wallet .row2{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.wallet b{font-size:28px;white-space:nowrap}.wallet button{background:#fff;color:#00a651;border:0;padding:11px 18px;border-radius:25px;font-weight:900}
-.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 8px;margin:12px 16px;background:#fff;border-radius:16px;padding:20px 10px}
-.icon{text-align:center;cursor:pointer}.icon i{width:52px;height:52px;margin:0 auto 7px;border-radius:50%;background:#e6f7ee;display:flex;align-items:center;justify-content:center;font-size:23px;font-style:normal}.icon b{font-size:13px;font-weight:400}
-.card{margin:0 16px 16px;background:#fff;border-radius:16px;padding:16px}
-.nets{display:flex;gap:8px}.nets span{flex:1;text-align:center;padding:12px;border:1px solid #ddd;border-radius:10px;font-weight:900}.nets span.active{border-color:#00b14f;background:#eafff1}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}body{background:#f5f6f5;padding-bottom:95px}
+.auth{max-width:420px;margin:auto;padding:20px;min-height:100vh;background:#fff}.logo{text-align:center;padding:20px}.logo b{font-size:42px;color:#00b14f}
+.tabs{display:flex;background:#eee;border-radius:25px;padding:4px;margin:20px 0}.tabs span{flex:1;text-align:center;padding:12px;border-radius:20px;font-weight:900}.tabs .active{background:#00b14f;color:#fff}
+input{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #ddd;font-size:16px}.btn{width:100%;padding:15px;border:0;border-radius:12px;background:#00b14f;color:#fff;font-weight:900;margin-top:12px}.btnGrey{background:#eee;color:#333}.btnRed{background:red}
+.top{background:#fff;padding:12px 16px;display:flex;justify-content:space-between}.top b{font-size:24px}.top button{background:#e6f7ee;border:0;padding:8px 12px;border-radius:20px;font-weight:900;color:#00a651}
+.hello{padding:14px 16px;font-size:20px;font-weight:900}.hello small{display:block;color:#777;font-size:13px}
+.wallet{background:#00b14f;color:#fff;margin:0 16px;border-radius:18px;padding:16px}.row1,.row2{display:flex;justify-content:space-between;align-items:center}.row2{margin-top:10px}.wallet b{font-size:28px}.wallet button{background:#fff;color:#00a651;border:0;padding:11px 18px;border-radius:25px;font-weight:900}
+.card{margin:12px 16px;background:#fff;border-radius:16px;padding:16px}.histRow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}.histRow small{display:block;color:#888}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 8px;margin:12px 16px;background:#fff;border-radius:16px;padding:20px 10px}.icon{text-align:center}.icon i{width:52px;height:52px;margin:0 auto 7px;border-radius:50%;background:#e6f7ee;display:flex;align-items:center;justify-content:center;font-size:23px;font-style:normal}.icon b{font-size:13px;font-weight:400}
+.section{display:none}.section.show{display:block}.nets{display:flex;gap:8px}.nets span{flex:1;text-align:center;padding:12px;border:1px solid #ddd;border-radius:10px;font-weight:900}.nets .active{background:#eafff1;border-color:#00b14f}
 .plan{display:flex;justify-content:space-between;border:2px solid #eee;padding:13px;border-radius:12px;margin:6px 0}
-.chips{display:flex;gap:8px}.chips span{background:#eee;padding:8px 14px;border-radius:20px;font-weight:bold}
-.nav{display:flex!important;position:fixed!important;bottom:0!important;left:0;right:0;z-index:999;background:#fff;justify-content:space-around;padding:10px 10px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #eee;text-align:center;font-size:13px;font-weight:bold}
-.nav span{cursor:pointer}.nav span.active{color:#00b14f}
-table{width:100%}td{padding:8px;border-bottom:1px solid #eee}td:last-child{text-align:right;font-weight:900}
-.section{display:none}.section.show{display:block}
-.soon-box{background:#fff3e0;padding:16px;border-radius:12px;text-align:center;font-weight:bold;color:#e65100}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:1000;align-items:flex-end;justify-content:center}.overlay.show{display:flex}
-.confirmBox{background:#fff;width:100%;max-width:420px;border-radius:24px 24px 0 0;padding:22px;max-height:92vh;overflow:auto}
-.handle{width:50px;height:5px;background:#ddd;border-radius:10px;margin:0 auto 16px}
-.confirmAvatar{width:64px;height:64px;background:#eafff1;color:#00b14f;border-radius:50%;font-size:28px;line-height:64px;text-align:center;margin:auto;font-weight:900}
-.confirmRow{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #eee}
-.pinRow{display:flex;gap:10px;justify-content:center}.pinRow input{width:55px;height:58px;font-size:26px;font-weight:900}
-.histRow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;cursor:pointer}.histRow small{display:block;color:#888}
-.receipt{border:2px dashed #00b14f;border-radius:16px;padding:18px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #eee;text-align:center;font-size:13px;font-weight:bold;z-index:99}.nav .active{color:#00b14f}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:100;align-items:flex-end}.overlay.show{display:flex}.box{background:#fff;width:100%;border-radius:24px 24px 0 0;padding:22px}.pinRow{display:flex;gap:10px;justify-content:center}.pinRow input{width:55px;text-align:center;font-size:24px}
 </style></head><body>
-<div id="authScreen" class="auth">
-<div class="logo"><svg viewBox="0 0 200 200"><rect width="200" height="200" rx="44" fill="#00b14f"/><path d="M150 66 A64 64 0 1 0 150 134" fill="none" stroke="#fff" stroke-width="22"/><rect x="118" y="100" width="34" height="22" fill="#fff"/></svg><b>Gboto<i>Pay</i></b><p>🇨🇮 Recharge Data Appel Direct</p></div>
-<div class="tabs"><span class="active" id="tabLogin" onclick="switchTab('login')">Connexion</span><span id="tabReg" onclick="switchTab('reg')">Inscription</span></div>
-<div id="loginForm"><small>Numero</small><input id="loginPhone" class="left"><small>PIN</small><div class="pinWrap"><input id="loginPin" type="password" maxlength="4"><button class="eyePin" onclick="togglePin('loginPin')">👁️</button></div><button class="btn" onclick="doLogin()">Se Connecter</button><p id="loginMsg" style="color:red;text-align:center;font-weight:bold"></p><p id="supaStatus" style="text-align:center;color:#777;font-size:12px"></p></div>
-<div id="regForm" style="display:none"><small>Nom</small><input id="regName" class="left"><small>Numero</small><input id="regPhone" class="left"><small>PIN</small><div class="pinWrap"><input id="regPin" type="password" maxlength="4"><button class="eyePin" onclick="togglePin('regPin')">👁️</button></div><small>Confirmer</small><div class="pinWrap"><input id="regPin2" type="password" maxlength="4"><button class="eyePin" onclick="togglePin('regPin2')">👁️</button></div><button class="btn" onclick="doRegister()">Creer Compte</button><p id="regMsg" style="color:red;text-align:center"></p></div>
-</div>
-<div id="otpScreen" class="auth" style="display:none"><h2 style="text-align:center">Verification</h2><p style="text-align:center" id="otpPhoneShow"></p><div class="otpbox"><input id="o1" maxlength="1" oninput="autoNext(this,'o2')"><input id="o2" maxlength="1" oninput="autoNext(this,'o3')"><input id="o3" maxlength="1" oninput="autoNext(this,'o4')"><input id="o4" maxlength="1" oninput="autoNext(this,'o5')"><input id="o5" maxlength="1" oninput="autoNext(this,'o6')"><input id="o6" maxlength="1"></div><p style="text-align:center;background:#fff3e0;padding:10px">TEST: <b id="demoOtpCode"></b></p><button class="btn" onclick="verifyOtp()">Verifier</button><button class="btn btnGrey" onclick="backToAuth()">Retour</button><p id="otpMsg"></p></div>
+<div id="authScreen" class="auth"><div class="logo"><b>GbotoPay</b><p>🇨🇮 Recharge Data Appel</p></div>
+<div class="tabs"><span class="active" id="tabLogin" onclick="switchTab(1)">Connexion</span><span id="tabReg" onclick="switchTab(0)">Inscription</span></div>
+<div id="loginForm"><input id="loginPhone" placeholder="Numero"><input id="loginPin" type="password" maxlength="4" placeholder="PIN"><button class="btn" onclick="doLogin()">Se Connecter</button><p id="loginMsg"></p><p id="supaStatus"></p></div>
+<div id="regForm" style="display:none"><input id="regName" placeholder="Nom"><input id="regPhone" placeholder="Numero"><input id="regPin" type="password" maxlength="4" placeholder="PIN"><input id="regPin2" type="password" maxlength="4" placeholder="Confirmer"><button class="btn" onclick="doRegister()">Creer</button><p id="regMsg"></p></div></div>
+<div id="otpScreen" class="auth" style="display:none"><h2>Verification</h2><p id="otpPhoneShow"></p><input id="otpInput" placeholder="Code 6 chiffres"><p>TEST: <b id="demoOtpCode"></b></p><button class="btn" onclick="verifyOtp()">Verifier</button><p id="otpMsg"></p></div>
 <div id="appScreen" style="display:none">
-<div class="top"><b>Gboto<i>Pay</i> 🇨🇮</b><button onclick="doLogout()">Deconnexion</button></div>
+<div class="top"><b>GbotoPay 🇨🇮</b><button onclick="doLogout()">Deconnexion</button></div>
 <div id="homeView">
 <div class="hello"><span id="greeting"></span>, <span id="userName"></span><small id="dateLine"></small></div>
-<div class="wallet"><div class="row1"><span>🛡️ Solde Disponible <span onclick="toggleEye()">👁️</span></span><span onclick="hist.scrollIntoView({behavior:'smooth'})">Historique &gt;</span></div><div class="row2"><b id="bal">0 F</b><button onclick="fund()">+ Recharger</button></div></div>
+<div class="wallet"><div class="row1"><span>🛡️ Solde <span onclick="toggleEye()">👁️</span></span><span>Historique &gt;</span></div><div class="row2"><b id="bal">0 F</b><button onclick="fund()">+ Recharger</button></div></div>
+<div class="card"><h3>Historique</h3><div id="hist">Aucune</div></div>
 <div class="icons">
-<div class="icon" onclick="openFunc('Transfert')"><i>⇄</i><b>Transfert</b></div>
-<div class="icon" onclick="openFunc('Recharge')"><i>📱</i><b>Recharge</b></div>
-<div class="icon" onclick="openFunc('Data')"><i>📶</i><b>Data</b></div>
-<div class="icon" onclick="openFunc('Appel')"><i>📞</i><b>Appel</b></div>
-<div class="icon" onclick="openFunc('Direct')"><i>✉️</i><b>Direct</b></div>
-<div class="icon" onclick="openFunc('CIE')"><i>💡</i><b>CIE</b></div>
-<div class="icon" onclick="openFunc('Canal')"><i>📺</i><b>Canal+</b></div>
-<div class="icon" onclick="openFunc('Paris')"><i>⚽</i><b>Paris</b></div>
-<div class="icon" onclick="fund()"><i>👛</i><b>Solde</b></div>
-<div class="icon" onclick="hist.scrollIntoView({behavior:'smooth'})"><i>🕐</i><b>Historique</b></div>
-<div class="icon" onclick="openFunc('Support')"><i>🎧</i><b>Support</b></div>
-<div class="icon" onclick="openFunc('Plus')"><i>•••</i><b>Plus</b></div>
+<div class="icon" onclick="openFunc('Transfert')"><i>⇄</i><b>Transfert</b></div><div class="icon" onclick="openFunc('Recharge')"><i>📱</i><b>Recharge</b></div><div class="icon" onclick="openFunc('Data')"><i>📶</i><b>Data</b></div><div class="icon" onclick="openFunc('Appel')"><i>📞</i><b>Appel</b></div>
+<div class="icon" onclick="openFunc('Direct')"><i>✉️</i><b>Direct</b></div><div class="icon" onclick="openFunc('CIE')"><i>💡</i><b>CIE</b></div><div class="icon" onclick="openFunc('Canal')"><i>📺</i><b>Canal+</b></div><div class="icon" onclick="openFunc('Paris')"><i>⚽</i><b>Paris</b></div>
+<div class="icon" onclick="fund()"><i>👛</i><b>Solde</b></div><div class="icon" onclick="hist.scrollIntoView({behavior:'smooth'})"><i>🕐</i><b>Historique</b></div><div class="icon" onclick="openFunc('Support')"><i>🎧</i><b>Support</b></div><div class="icon" onclick="openFunc('Plus')"><i>•••</i><b>Plus</b></div></div>
+<div id="secRecharge" class="section"><div class="card"><h2>Recharge</h2><div class="nets"><span class="active" id="nOrange" onclick="setNet('Orange')">Orange</span><span id="nMTN" onclick="setNet('MTN')">MTN</span><span id="nMoov" onclick="setNet('Moov')">Moov</span></div><input id="phoneR" placeholder="Numero"><p>500F=600F | 1000F=1100F</p><input id="amtR" type="number" placeholder="Montant"><button class="btn" onclick="payRecharge()">Payer</button><p id="msgR"></p></div></div>
+<div id="secData" class="section"><div class="card"><h2>Data</h2><div class="nets"><span class="active" id="nOrange2" onclick="setNet2('Orange')">Orange</span><span id="nMTN2" onclick="setNet2('MTN')">MTN</span><span id="nMoov2" onclick="setNet2('Moov')">Moov</span></div><input id="phoneD" placeholder="Numero"><div id="plansData"></div><input id="amtD" type="number"><button class="btn" onclick="payData()">Payer</button><p id="msgD"></p></div></div>
+<div id="secAppel" class="section"><div class="card"><h2>Appel</h2><input id="phoneA"><div id="plansAppel"></div><input id="amtA" type="number"><button class="btn" onclick="payAppel()">Payer</button><p id="msgA"></p></div></div>
+<div id="secDirect" class="section"><div class="card"><h2>Direct</h2><input id="phoneX"><div id="plansDirect"></div><input id="amtX" type="number"><button class="btn" onclick="payDirect()">Payer</button><p id="msgX"></p></div></div>
+<div id="secSoon" class="section"><div class="card">⏳ <span id="soonText"></span> bientot</div></div>
 </div>
-<div id="secRecharge" class="section show"><div class="card"><h2>Recharge</h2><div class="nets"><span class="active" id="nOrange" onclick="setNet('Orange')">Orange</span><span id="nMTN" onclick="setNet('MTN')">MTN</span><span id="nMoov" onclick="setNet('Moov')">Moov</span></div><input id="phoneR" class="left" placeholder="Numero"><table><tr><td>500F</td><td>600F</td></tr><tr><td>1000F</td><td>1100F</td></tr></table><input id="amtR" type="number" placeholder="Montant"><div class="chips"><span onclick="amtR.value=600">600F</span><span onclick="amtR.value=1100">1100F</span></div><button class="btn" onclick="payRecharge()">Payer</button><p id="msgR"></p></div></div>
-<div id="secData" class="section"><div class="card"><h2>Data</h2><div class="nets"><span class="active" id="nOrange2" onclick="setNet2('Orange')">Orange</span><span id="nMTN2" onclick="setNet2('MTN')">MTN</span><span id="nMoov2" onclick="setNet2('Moov')">Moov</span></div><input id="phoneD" class="left"><div id="plansData"></div><input id="amtD" type="number"><button class="btn" onclick="payData()">Payer</button><p id="msgD"></p></div></div>
-<div id="secAppel" class="section"><div class="card"><h2>Appel</h2><input id="phoneA" class="left"><div id="plansAppel"></div><input id="amtA" type="number"><button class="btn" onclick="payAppel()">Payer</button><p id="msgA"></p></div></div>
-<div id="secDirect" class="section"><div class="card"><h2>Direct</h2><input id="phoneX" class="left"><div id="plansDirect"></div><input id="amtX" type="number"><button class="btn" onclick="payDirect()">Payer</button><p id="msgX"></p></div></div>
-<div id="secSoon" class="section"><div class="card"><div class="soon-box">⏳ <span id="soonText"></span> bientot</div></div></div>
-<div class="card"><h3>Historique</h3><div id="hist"></div></div>
+<div id="profileView" style="display:none"><div class="card"><h2 id="profileName"></h2><p id="profilePhone"></p><p>Solde: <b id="profileBal"></b></p><button class="btn" onclick="showHome()">Retour</button><button class="btn btnRed" onclick="doLogout()">Deconnexion</button></div></div>
+<div class="nav"><span class="active" onclick="showHome()">🏠<br>Accueil</span><span onclick="showHome()">👛<br>Portefeuille</span><span onclick="hist.scrollIntoView()">🕐<br>Historique</span><span onclick="showProfile()">👤<br>Profil</span></div>
 </div>
-<div id="profileView" style="display:none"><div class="hello">Profil</div><div class="profileHead"><div class="avatar" id="profileAvatar"></div><h2 id="profileName"></h2><p id="profilePhone"></p></div><div class="prow"><span>Solde</span><b id="profileBal"></b></div><div class="prow"><span>Transactions</span><b id="profileCount"></b></div><div style="margin:0 16px"><button class="btn" onclick="editProfile()">Modifier</button><button class="btn btn2" onclick="showHome()">Retour</button><button class="btn btnRed" onclick="doLogout()">Deconnexion</button></div></div>
-<div class="nav"><span class="active" onclick="showHome()">🏠<br>Accueil</span><span onclick="showHome()">👛<br>Portefeuille</span><span onclick="hist.scrollIntoView({behavior:'smooth'})">🕐<br>Historique</span><span onclick="showProfile()">👤<br>Profil</span></div>
-</div>
-<div id="confirmOverlay" class="overlay"><div class="confirmBox"><div class="handle"></div><h3 style="text-align:center">Confirmer</h3><div class="confirmAvatar" id="confirmAvatar"></div><h2 style="text-align:center" id="confirmName"></h2><p style="text-align:center" id="confirmPhone"></p><div class="confirmRow"><span>Type</span><b id="confirmType"></b></div><div class="confirmRow"><span>Operateur</span><b id="confirmNet"></b></div><div class="confirmRow"><span>Total</span><b id="confirmTotal"></b></div><div class="pinRow"><input id="p1" type="password" maxlength="1" oninput="autoNext(this,'p2')"><input id="p2" type="password" maxlength="1" oninput="autoNext(this,'p3')"><input id="p3" type="password" maxlength="1" oninput="autoNext(this,'p4')"><input id="p4" type="password" maxlength="1"></div><p id="pinMsg" style="color:red;text-align:center;word-break:break-all"></p><button class="btn" onclick="confirmPayment()">Confirmer</button><button class="btn btnGrey" onclick="closeConfirm()">Annuler</button></div></div>
-<div id="receiptOverlay" class="overlay"><div class="confirmBox"><div class="handle"></div><h2 style="text-align:center">✅ Reussi</h2><div class="receipt" id="receiptBox"></div><button class="btn" onclick="shareReceipt()">Partager</button><button class="btn btnGrey" onclick="closeReceipt()">Terminer</button></div></div>
+<div id="confirmOverlay" class="overlay"><div class="box"><h3>Confirmer</h3><p id="confirmText"></p><div class="pinRow"><input id="pinInput" type="password" maxlength="4" placeholder="PIN"></div><p id="pinMsg"></p><button class="btn" onclick="confirmPayment()">Confirmer</button><button class="btn btnGrey" onclick="confirmOverlay.className='overlay'">Annuler</button></div></div>
 <script>
-var SUPA_URL="https://zilreiiexsxswhmfpcqy.supabase.co",SUPA_KEY="sb_publishable_1eQrkTZIdEDmac122zRQjQ_qVrUTALM";
-var supa=window.supabase.createClient(SUPA_URL,SUPA_KEY);
-var bal=0,showBal=true,net='Orange',net2='Orange',transCount=0,currentUser=null,pendingUser=null,pendingPay=null,otpCode='',selectedPlan='',historyData=[],currentReceipt=null;
-function isCINumber(ph){var c=ph.replace(/[^0-9]/g,'');if(c.length==13&&c.startsWith('225'))c=c.slice(3);return(c.length==10&&['01','05','07'].includes(c.slice(0,2)))?c:null;}
-function togglePin(id){var e=document.getElementById(id);e.type=e.type=='password'?'text':'password';}
-function toggleEye(){showBal=!showBal;updateBalDisplay();}
-function updateBalDisplay(){var t=showBal?bal.toLocaleString()+' F':'••••••';balEl=document.getElementById('bal');balEl.innerText=t;profileBal.innerText=t;}
-function autoNext(e,n){if(e.value)document.getElementById(n).focus();}
-function updateGreeting(){var h=new Date().getHours();greeting.innerText=h<12?'Bonjour ☀️':h<18?'Bon après-midi':'Bonsoir 🌙';dateLine.innerText=new Date().toDateString();}
-var DATA={'Orange':[{n:'1 Go 30J',p:1200}],'MTN':[{n:'1 Go 30J',p:1100}],'Moov':[{n:'1 Go 7J',p:1000},{n:'2.5 Go 30J',p:2000}]},APPEL={'Orange':[{n:'60 Min',p:600}],'MTN':[{n:'60 Min',p:600}],'Moov':[{n:'60 Min',p:550}]},DIRECT={'Orange':[{n:'Direct',p:600}],'MTN':[{n:'Direct',p:600}],'Moov':[{n:'Direct',p:600}]};
-function switchTab(t){loginForm.style.display=t=='login'?'block':'none';regForm.style.display=t=='reg'?'block':'none';tabLogin.className=t=='login'?'active':'';tabReg.className=t=='reg'?'active':'';}
-async function doRegister(){var key=isCINumber(regPhone.value);if(!regName.value||!key){regMsg.innerText='Incorrect';return;}if(regPin.value.length!=4||regPin.value!=regPin2.value){regMsg.innerText='PIN incorrect';return;}var chk=await supa.from('users').select('phone').eq('phone',key).maybeSingle();if(chk.data){regMsg.innerText='Existe';return;}pendingUser={key,name:regName.value,pin:regPin.value};otpCode=String(Math.floor(100000+Math.random()*900000));await supa.from('otps').insert({phone:key,code:otpCode});authScreen.style.display='none';otpScreen.style.display='block';otpPhoneShow.innerText=key;demoOtpCode.innerText=otpCode;}
-async function verifyOtp(){if(o1.value+o2.value+o3.value+o4.value+o5.value+o6.value!=otpCode){otpMsg.innerText='Incorrect';return;}var u=await supa.from('users').insert({phone:pendingUser.key,name:pendingUser.name,pin_hash:pendingUser.pin,verified:true}).select().single();if(u.error){otpMsg.innerText=u.error.message;return;}await supa.from('wallets').insert({user_id:u.data.id,balance:0});otpScreen.style.display='none';authScreen.style.display='block';loginPhone.value=pendingUser.key;}
-function backToAuth(){otpScreen.style.display='none';authScreen.style.display='block';}
-async function doLogin(){var key=isCINumber(loginPhone.value);var r=await supa.from('users').select('*').eq('phone',key).eq('pin_hash',loginPin.value).maybeSingle();if(!r.data){loginMsg.innerText='Numero ou PIN incorrect';return;}currentUser=r.data;currentUser.phone=key;var w=await supa.from('wallets').select('balance').eq('user_id',currentUser.id).maybeSingle();bal=w.data?w.data.balance:0;authScreen.style.display='none';appScreen.style.display='block';userName.innerText=currentUser.name.split(' ')[0];updateGreeting();updateBalDisplay();updateProfile();renderAll();loadHistory();}
-async function loadHistory(){var r=await supa.from('transactions').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(20);historyData=r.data||[];hist.innerHTML=historyData.map((x,i)=>'<div class="histRow" onclick="openReceipt('+i+')"><div><b>'+x.type+'</b> '+x.target_phone+'<small>'+new Date(x.created_at).toLocaleString()+'</small></div><b>'+Number(x.amount).toLocaleString()+'F</b></div>').join('')||'Aucune';transCount=historyData.length;updateProfile();}
-function doLogout(){if(confirm('Deconnecter ?')){appScreen.style.display='none';authScreen.style.display='block';}}
-function showHome(){homeView.style.display='block';profileView.style.display='none';window.scrollTo(0,0);}
-function showProfile(){homeView.style.display='none';profileView.style.display='block';updateProfile();}
-function updateProfile(){if(!currentUser)return;profileName.innerText=currentUser.name;profilePhone.innerText=currentUser.phone;profileAvatar.innerText=currentUser.name[0];profileCount.innerText=transCount;updateBalDisplay();}
-async function editProfile(){var n=prompt('Nom',currentUser.name);if(n){await supa.from('users').update({name:n}).eq('id',currentUser.id);currentUser.name=n;updateProfile();}}
-function openFunc(f){document.querySelectorAll('.section').forEach(s=>s.className='section');if(['CIE','Canal','Paris','Transfert','Support','Plus'].includes(f)){secSoon.className='section show';soonText.innerText=f;}else{document.getElementById('sec'+f).className='section show';renderAll();}}
+var U="https://zilreiiexsxswhmfpcqy.supabase.co",K="sb_publishable_1eQrkTZIdEDmac122zRQjQ_qVrUTALM",supa=supabase.createClient(U,K);
+var bal=0,showBal=1,net='Orange',net2='Orange',currentUser=null,pendingUser=null,pendingPay=null,otpCode='',selectedPlan='';
+function ci(ph){var c=ph.replace(/\D/g,'');if(c.length==13)c=c.slice(3);return c.length==10&&['01','05','07'].includes(c.slice(0,2))?c:null;}
+function switchTab(l){loginForm.style.display=l?'block':'none';regForm.style.display=l?'none':'block';tabLogin.className=l?'active':'';tabReg.className=l?'':'active';}
+function toggleEye(){showBal=!showBal;upd();}
+function upd(){var t=showBal?bal.toLocaleString()+' F':'••••';document.getElementById('bal').innerText=t;profileBal.innerText=t;}
+async function doRegister(){var key=ci(regPhone.value);if(!key||regPin.value!=regPin2.value){regMsg.innerText='Incorrect';return;}pendingUser={key,name:regName.value,pin:regPin.value};otpCode=String(Math.floor(100000+Math.random()*900000));await supa.from('otps').insert({phone:key,code:otpCode});authScreen.style.display='none';otpScreen.style.display='block';otpPhoneShow.innerText=key;demoOtpCode.innerText=otpCode;}
+async function verifyOtp(){if(otpInput.value!=otpCode){otpMsg.innerText='Incorrect';return;}var u=await supa.from('users').insert({phone:pendingUser.key,name:pendingUser.name,pin_hash:pendingUser.pin,verified:true}).select().single();if(u.error){otpMsg.innerText=u.error.message;return;}await supa.from('wallets').insert({user_id:u.data.id,balance:0});otpScreen.style.display='none';authScreen.style.display='block';loginPhone.value=pendingUser.key;}
+async function doLogin(){var key=ci(loginPhone.value),r=await supa.from('users').select('*').eq('phone',key).eq('pin_hash',loginPin.value).maybeSingle();if(!r.data){loginMsg.innerText='Incorrect';return;}currentUser=r.data;currentUser.phone=key;var w=await supa.from('wallets').select('balance').eq('user_id',currentUser.id).maybeSingle();bal=w.data?w.data.balance:0;authScreen.style.display='none';appScreen.style.display='block';userName.innerText=currentUser.name.split(' ')[0];greeting.innerText='Bonjour';dateLine.innerText=new Date().toDateString();upd();renderAll();loadHistory();}
+async function loadHistory(){var r=await supa.from('transactions').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(5);hist.innerHTML=(r.data||[]).map(x=>'<div class="histRow"><div><b>'+x.type+'</b> '+x.target_phone+'<small>'+new Date(x.created_at).toLocaleString()+'</small></div><b>'+Number(x.amount).toLocaleString()+'F</b></div>').join('')||'Aucune';}
+function doLogout(){appScreen.style.display='none';authScreen.style.display='block';}
+function showHome(){homeView.style.display='block';profileView.style.display='none';}
+function showProfile(){homeView.style.display='none';profileView.style.display='block';profileName.innerText=currentUser.name;profilePhone.innerText=currentUser.phone;upd();}
+function openFunc(f){document.querySelectorAll('.section').forEach(s=>s.className='section');var id=['CIE','Canal','Paris','Transfert','Support','Plus'].includes(f)?'secSoon':'sec'+f;if(id=='secSoon')soonText.innerText=f;var el=document.getElementById(id);el.className='section show';renderAll();setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),100);}
 function setNet(n){net=n;['Orange','MTN','Moov'].forEach(x=>document.getElementById('n'+x).className=x==n?'active':'');}
 function setNet2(n){net2=n;['Orange','MTN','Moov'].forEach(x=>document.getElementById('n'+x+'2').className=x==n?'active':'');renderAll();}
-function makePlans(id,amt,list){var h=document.getElementById(id);h.innerHTML='';list.forEach(d=>{var div=document.createElement('div');div.className='plan';div.innerHTML='<b>'+d.n+'</b><b>'+d.p+'F</b>';div.onclick=()=>{document.getElementById(amt).value=d.p;selectedPlan=d.n;};h.appendChild(div);});}
-function renderAll(){makePlans('plansData','amtD',DATA[net2]);makePlans('plansAppel','amtA',APPEL[net2]);makePlans('plansDirect','amtX',DIRECT[net2]);}
-async function fund(){var a=prompt('Montant fake ?');if(a){bal+=Number(a);await supa.from('wallets').update({balance:bal}).eq('user_id',currentUser.id);await supa.from('transactions').insert({user_id:currentUser.id,type:'Fund',operator:'Test',target_phone:currentUser.phone,amount:Number(a),profit:0});updateBalDisplay();loadHistory();}}
-function doPay(phId,amtId,msgId,type){var ph=isCINumber(document.getElementById(phId).value),amt=Number(document.getElementById(amtId).value);if(!ph||!amt||bal<amt){document.getElementById(msgId).innerText='Incorrect ou solde insuffisant';return;}pendingPay={ph,amt,type,operator:type=='Recharge'?net:net2,plan:selectedPlan};confirmName.innerText='Client '+ph.slice(-4);confirmPhone.innerText=ph;confirmAvatar.innerText=ph[1];confirmType.innerText=type;confirmNet.innerText=pendingPay.operator;confirmTotal.innerText=amt.toLocaleString()+' F';p1.value=p2.value=p3.value=p4.value='';pinMsg.innerText='';confirmOverlay.className='overlay show';}
-function closeConfirm(){confirmOverlay.className='overlay';}
-async function confirmPayment(){if(p1.value+p2.value+p3.value+p4.value!=currentUser.pin_hash){pinMsg.innerText='PIN incorrect';return;}var pay=pendingPay;if(pay.type=='Data'){try{var res=await fetch(SUPA_URL+'/functions/v1/zendit-test',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY},body:JSON.stringify({phone:pay.ph,amount:pay.amt,operator:pay.operator,plan:pay.plan,type:pay.type})});var z=await res.json();if(z.status!='ACCEPTED'&&!z.transactionId){pinMsg.innerText=JSON.stringify(z);return;}}catch(e){pinMsg.innerText=e.message;return;}}bal-=pay.amt;await supa.from('wallets').update({balance:bal}).eq('user_id',currentUser.id);var ins=await supa.from('transactions').insert({user_id:currentUser.id,type:pay.type,operator:pay.operator,target_phone:pay.ph,amount:pay.amt,profit:100}).select().single();updateBalDisplay();closeConfirm();await loadHistory();showReceipt(ins.data);}
-function showReceipt(x){currentReceipt=x;receiptBox.innerHTML='<h2>GbotoPay</h2><div class="confirmRow"><span>Type</span><b>'+x.type+'</b></div><div class="confirmRow"><span>Numero</span><b>'+x.target_phone+'</b></div><div class="confirmRow"><span>Montant</span><b>'+Number(x.amount).toLocaleString()+' F</b></div>';receiptOverlay.className='overlay show';}
-function openReceipt(i){showReceipt(historyData[i]);}
-function closeReceipt(){receiptOverlay.className='overlay';}
-function shareReceipt(){window.open('https://wa.me/?text='+encodeURIComponent('GbotoPay '+currentReceipt.type+' '+currentReceipt.amount+'F'));}
-function payRecharge(){doPay('phoneR','amtR','msgR','Recharge');}
-function payData(){doPay('phoneD','amtD','msgD','Data');}
-function payAppel(){doPay('phoneA','amtA','msgA','Appel');}
-function payDirect(){doPay('phoneX','amtX','msgX','Direct');}
-updateGreeting();supa.from('users').select('id').limit(1).then(()=>supaStatus.innerText='✅ Supabase');
-</script>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
-</body></html>
+var DATA={'Orange':[['1 Go',1200]],'MTN':[['1 Go',1100]],'Moov':[['1 Go',1000],['2.5 Go',2000]]};
+function plans(id,amt,list){var h=document.getElementById(id);h.innerHTML='';list.forEach(d=>{var v=document.createElement('div');v.className='plan';v.innerHTML='<b>'+d[0]+'</b><b>'+d[1]+'F</b>';v.onclick=()=>{document.getElementById(amt).value=d[1];selectedPlan=d[0];};h.appendChild(v);});}
+function renderAll(){plans('plansData','amtD',DATA[net2]);plans('plansAppel','amtA',[['60 Min',600]]);plans('plansDirect','amtX',[['Direct',600]]);}
+async function fund(){var a=prompt('Montant fake?');if(!a)return;bal+=Number(a);await supa.from('wallets').update({balance:bal}).eq('user_id',currentUser.id);await supa.from('transactions').insert({user_id:currentUser.id,type:'Fund',operator:'Test',target_phone:currentUser.phone,amount:Number(a),profit:0});upd();loadHistory();}
+function doPay(p,a,m,type){var ph=ci(document.getElementById(p).value),amt=Number(document.getElementById(a).value);if(!ph||!amt||bal<amt){document.getElementById(m).innerText='Incorrect/solde';return;}pendingPay={ph,amt,type,operator:type=='Recharge'?net:net2};confirmText.innerText=type+' '+ph+' '+amt+'F';pinInput.value='';pinMsg.innerText='';confirmOverlay.className='overlay show';}
+async function confirmPayment(){if(pinInput.value!=currentUser.pin_hash){pinMsg.innerText='PIN incorrect';return;}var pay=pendingPay;if(pay.type=='Data'){var res=await fetch(U+'/functions/v1/zendit-test',{method:'POST',headers:{'Content-Type':'application/json','apikey':K,'Authorization':'Bearer '+K},body:JSON.stringify({phone:pay.ph,amount:pay.amt,operator:pay.operator,plan:selectedPlan,type:pay.type})});var z=await res.json();if(z.status!='ACCEPTED'&&!z.transactionId){pinMsg.innerText=JSON.stringify(z);return;}}bal-=pay.amt;await supa.from('wallets').update({balance:bal}).eq('user_id',currentUser.id);await supa.from('transactions').insert({user_id:currentUser.id,type:pay.type,operator:pay.operator,target_phone:pay.ph,amount:pay.amt,profit:100});upd();confirmOverlay.className='overlay';loadHistory();alert('✅ Reussi');}
+function payRecharge(){doPay('phoneR','amtR','msgR','Recharge');}function payData(){doPay('phoneD','amtD','msgD','Data');}function payAppel(){doPay('phoneA','amtA','msgA','Appel');}function payDirect(){doPay('phoneX','amtX','msgX','Direct');}
+supa.from('users').select('id').limit(1).then(()=>supaStatus.innerText='✅ Supabase');
+</script></body></html>
